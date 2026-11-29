@@ -50,22 +50,32 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 - Răspuns corect: sunet + piesele câștigate „zboară” într-o **cutie cu piese** sub casă.
 - Butonul **„Construiește!”** (sau tasta **B**) pune piesele pe casă, cu animația de cădere și
   click de cărămidă. Sof alege: după fiecare exercițiu sau mai multe deodată. Butonul pulsează
-  discret cât timp sunt piese în cutie.
-- La finalul seriei, piesele rămase în cutie se pun automat.
+  discret cât timp sunt piese în cutie. Piesele câștigate din prima **strălucesc auriu** la
+  aterizare, cu scântei. Camera se apropie de piesele construite și se depărtează lin pe măsură
+  ce casa crește.
+- La finalul seriei, piesele rămase în cutie se pun automat (cad pe casă odată cu surpriza).
 - **✕ Ieșire:** „Vrei să te oprești? Seria rămâne salvată.” Seria se reia exact de unde a rămas.
 - Butonul de **sunet** e vizibil pe toate ecranele.
 
-## ⑤ Surpriza (după fiecare serie de 20)
+## ⑤ Surpriza (după seriile 1–3)
 
 - Full screen, fundal întunecat, **confetti**, animație fină.
 - Surpriza **în 3D, rotindu-se**: seria 1 femeia, seria 2 papagalul, seria 3 bărbatul.
 - Mesaj: „Ai deblocat: Papagalul!” + sunet de sclipici.
-- Butonul **„Pune-o în casă”**: surpriza zboară la locul ei pe model.
+- Butonul **„Pune-o / Pune-l în casă”**: surpriza zboară la locul ei pe model; dacă acolo încă
+  nu e construit, stă pe cea mai înaltă piesă de sub locul ei (sau pe sol) și urcă singură când
+  casa crește. Apoi **„Continuă”** → ⑥.
+- Surpriza se salvează în momentul în care se termină seria: un reload pe ecranul ăsta duce la
+  „Continuă”, iar surpriza e deja în casă.
+- După seria 4 nu e surpriză: casa completă e ⑦ (PR D); până atunci, direct la ⑥.
 
 ## ⑥ Rezumatul seriei
 
-- 3 carduri: pași câștigați, % din prima, timp.
-- **Încă o serie** sau **Gata pe azi**.
+- Titlu după cât a rezolvat din prima (mereu încurajator: „Perfect!”, „Ești în formă!”,
+  „Foarte bine!”, „Ai reușit!”), fanfară, confetti dacă n-a fost surpriză înainte.
+- 3 carduri cu count-up: **pași câștigați**, **% din prima**, **timp de lucru**
+  (timpul dintre acțiuni; o pauză contează cel mult 2 minute).
+- **Încă o serie** sau **Gata pe azi** (după seria 4, doar „Gata pe azi”).
 
 ## ⑦ Casa terminată (după 80 de exerciții)
 
@@ -80,5 +90,5 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 |---|---|
 | A ✅ | ①, ②, ③, Continuă (+ ecran temporar în locul exercițiilor) |
 | B ✅ | ④ Exerciții, cutia cu piese, sunete, ieșirea din serie (+ final de serie temporar) |
-| C | ⑤ Surpriza, ⑥ Rezumatul seriei |
+| C ✅ | ⑤ Surpriza, ⑥ Rezumatul seriei (+ camera pe piesele construite, strălucirea pieselor din prima) |
 | D | ⑦ Casa terminată |

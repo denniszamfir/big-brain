@@ -46,6 +46,8 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 - Construcția 3D: modele LDraw afișate cu three.js (`LDrawLoader`), pas cu pas.
   Viewer-ul e în `src/build/ldrawViewer.js`; surprizele (minifigurine, papagal) se ascund după
   numele sub-modelului (`catalog.js`), iar casa arată doar pașii obișnuiți (`src/build/steps.js`).
+  O surpriză câștigată stă la locul ei sau pe cea mai înaltă piesă de sub el (`landing.js`);
+  camera se încadrează pe piesele construite (`framing.js`). Culorile scenei vin din tokeni (`tokens.js`).
 - Sunete: generate în cod cu Web Audio (`src/sound/sounds.js`), fără fișiere audio.
 - Hosting planificat: Netlify (sau alternativă cu protecție prin parolă), deploy automat din GitHub.
 
@@ -55,16 +57,19 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 src/
   App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
   app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie
-  screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, SeriesDone) + Screen.css
+  screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, Surprise, SeriesSummary)
+                + Screen.css
   components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
-                FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, icons (fiecare cu CSS-ul ei)
+                FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
+                icons (fiecare cu CSS-ul ei)
   catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
   skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei
   i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
-  build/        ldrawViewer.js (three.js), BuildStage.jsx (casa, încărcată separat), steps.js
+  build/        ldrawViewer.js (three.js), BuildStage.jsx (casa) și SurpriseStage.jsx (surpriza),
+                încărcate separat; calcule pure: steps.js, framing.js, landing.js
   sound/        sounds.js: sunetele generate în cod
   spike/        pagina de test 3D, la #spike (folosește viewer-ul din build/)
 scripts/        unelte de dezvoltare (sample-series.mjs)

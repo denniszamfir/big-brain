@@ -34,6 +34,10 @@ Toate culorile se folosesc prin tokeni (variabile CSS), niciodată ca valori scr
 | `--retry-bg` | `#FFEED9` | fundalul panoului „Mai încearcă” |
 | `--retry-ink` | `#8C480A` | textul din panoul „Mai încearcă” |
 | `--stage` | `#E6E9FF` | fundalul zonei 3D (casa) |
+| `--stage-ground` | `#D3D8F5` | discul de sol de sub casă, în scena 3D |
+| `--night` | `#14162E` | fundalul ecranului surprizei (text alb) |
+| `--night-muted` | `#B9BDE6` | text secundar pe `--night` |
+| `--night-ground` | `#2C2F57` | discul de sol de sub casă, pe ecranul surprizei |
 
 **Regula textului alb:** text alb doar pe `--primary`, `--success-strong`, `--retry-strong`,
 `--secondary-strong`. Culorile vii (`--success`, `--retry`, `--secondary`) sunt pentru
@@ -41,7 +45,8 @@ iconițe, contururi și umpleri, nu pentru fundal sub text mic.
 
 Contrast verificat (WCAG): text pe fundal 14,9 · alb pe principală 6,5 · alb pe
 `--success-strong` 5,1 · alb pe `--retry-strong` 4,9 · alb pe `--secondary-strong` 4,9 ·
-text pe accent 11,3 · text secundar pe fundal 4,8. Toate ≥ 4,5 (AA).
+text pe accent 11,3 · text secundar pe fundal 4,8 · alb pe `--night` 17,7 ·
+`--night-muted` pe `--night` 9,7. Toate ≥ 4,5 (AA).
 
 ## Fonturi
 
@@ -81,7 +86,8 @@ etichete `0.75rem` majuscule, cu spațiere `0.06em`. Cifrele aliniate folosesc `
 | Bara seriei | 20 de exerciții, gradient `--primary` → `--secondary`, eticheta „N la rând” deasupra |
 | Progresul setului | „Exercițiul 34 din 80”, bară `--accent`, „Pasul 116 din 272” |
 | Nodurile seriilor | 4 pătrate-cărămidă: terminat (verde ✓), curent (`--primary`), viitor (alb) |
-| Carduri statistici | 3 carduri: pași câștigați, % din prima, timp |
+| Carduri statistici | 3 carduri: pași câștigați (`--accent`), % din prima (`--success-strong`), timp (`--primary`); eticheta colorată sus, cifra cu count-up (`StatCard`) |
+| Confetti | cărămizi mici (cu știft) în culorile din tokeni, doar CSS, cad o dată; ascuns la `prefers-reduced-motion` |
 
 ## Layout (laptop)
 
@@ -96,6 +102,13 @@ Două coloane: **exercițiul în stânga** (~1,05 fracțiuni) și **casa 3D în 
 | Seria 2 | papagalul |
 | Seria 3 | minifigurina bărbat |
 | Seria 4 | casa completă + rotire de sărbătoare |
+
+**Unde stă surpriza** (decis 29.11.2026): la locul ei din model dacă acolo e construit; altfel pe
+cea mai înaltă piesă construită de sub locul ei, ori pe sol (`src/build/landing.js`). Când casa
+crește sub ea, urcă singură la locul ei.
+
+**Piesele „din prima”** (răspuns corect fără greșeală și fără indiciu) strălucesc auriu (`--accent`)
+~1,5 s la aterizare, cu scântei; apoi revin la culoarea lor.
 
 ## Animații
 
