@@ -1,6 +1,10 @@
 // Ce poate alege Sof: clasele, seturile, subiectele. Etichetele sunt în src/i18n/ro.js.
 import { CHAPTERS } from '../skills/taxonomy.js'
 
+// Calea unui fișier din public/. Pe GitHub Pages site-ul stă la /big-brain/, nu la /,
+// iar Vite pune prefixul potrivit în BASE_URL (vezi vite.config.js).
+export const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`
+
 export const GRADES = [
   { id: 1, available: false },
   { id: 2, available: true },
@@ -13,8 +17,8 @@ export const SETS = [
   {
     id: '31153',
     available: true,
-    image: '/sets/31153.jpg',
-    model: '/models/31153-1-ModernHouse.mpd_Packed.mpd',
+    image: assetUrl('sets/31153.jpg'),
+    model: assetUrl('models/31153-1-ModernHouse.mpd_Packed.mpd'),
     exercises: 80,
     // Surprizele, în ordinea seriilor 1–3; `submodel` e numele sub-modelului din fișierul LDraw.
     surprises: [

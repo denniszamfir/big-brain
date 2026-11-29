@@ -1,6 +1,7 @@
 // Pagina de test a spike-ului LDraw: afișează un model 3D și îl construiește pas cu pas.
 import { useEffect, useRef, useState } from 'react'
 import { createLDrawViewer } from '../build/ldrawViewer.js'
+import { assetUrl } from '../catalog/catalog.js'
 import './LDrawSpike.css'
 
 // Câte exerciții are un set în conceptul big-brain (3–4 serii de 20).
@@ -10,9 +11,9 @@ const EXERCISES_PER_SET = 80
 const stepAfterExercise = (k, numSteps) => Math.round((k / EXERCISES_PER_SET) * numSteps) - 1
 
 const MODELS = [
-  { id: 'house', label: 'Modern House 31153 (setul ales)', url: '/models/31153-1-ModernHouse.mpd_Packed.mpd' },
-  { id: 'atst', label: 'AT-ST UCS (mare)', url: '/models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd' },
-  { id: 'xwing', label: 'X-wing (mediu)', url: '/models/7140-1-X-wingFighter.mpd_Packed.mpd' },
+  { id: 'house', label: 'Modern House 31153 (setul ales)', url: assetUrl('models/31153-1-ModernHouse.mpd_Packed.mpd') },
+  { id: 'atst', label: 'AT-ST UCS (mare)', url: assetUrl('models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd') },
+  { id: 'xwing', label: 'X-wing (mediu)', url: assetUrl('models/7140-1-X-wingFighter.mpd_Packed.mpd') },
 ]
 
 export default function LDrawSpike() {

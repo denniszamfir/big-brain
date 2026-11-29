@@ -2,7 +2,7 @@
 
 Platformă web de exerciții pentru copii, gamificată, în care fiecare exercițiu rezolvat
 avansează construcția digitală a unui set de cărămizi. Primul utilizator: Sof (clasa a II-a).
-Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasamente.
+Fără reclame, fără monetizare, fără clasamente. Site-ul e public (link de trimis oricui, pe GitHub Pages).
 
 ## Cum lucrăm (obligatoriu)
 
@@ -30,7 +30,7 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 - Un branch per feature, cu prefix: `feat/…`, `fix/…`, `docs/…`, `chore/…`, `spike/…`.
 - Mesaje de commit clare, în română, la imperativ sau descriptiv („Adaugă generatorul de adunări”).
 - După commit: push pe GitHub. Branch-ul ajunge în `main` prin merge (de preferat prin pull request).
-- Repository: `github.com/denniszamfir/big-brain` (privat).
+- Repository: `github.com/denniszamfir/big-brain` (public).
 
 ## Tech stack și comenzi
 
@@ -49,7 +49,9 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
   O surpriză câștigată stă la locul ei sau pe cea mai înaltă piesă de sub el (`landing.js`);
   camera se încadrează pe piesele construite (`framing.js`). Culorile scenei vin din tokeni (`tokens.js`).
 - Sunete: generate în cod cu Web Audio (`src/sound/sounds.js`), fără fișiere audio.
-- Hosting planificat: Netlify (sau alternativă cu protecție prin parolă), deploy automat din GitHub.
+- Hosting: **GitHub Pages**, la https://denniszamfir.github.io/big-brain/ (public). Deploy automat
+  la fiecare push pe `main` (`.github/workflows/pages.yml`); site-ul stă la `/big-brain/`, deci
+  fișierele din `public/` se folosesc prin `assetUrl()` din `catalog.js`, nu cu căi absolute.
 
 ## Structura
 
@@ -143,7 +145,8 @@ traducerea interfeței în engleză, versiune de telefon.
 
 ## Constrângeri
 
-- Nu folosim numele sau logoul LEGO în aplicație; doar modele digitale, uz privat, necomercial.
-- Subiectele Comper sunt ale organizatorilor: site-ul rămâne privat (familie), nu public.
+- Nu folosim numele sau logoul LEGO în aplicație; doar modele digitale, necomercial.
+- Site-ul și repo-ul sunt publice: decizia utilizatorului din 29.11.2026, care înlocuiește regula
+  veche „privat, doar pentru familie” (inclusiv pentru modelele LDraw și subiectele Comper).
 - Setul ales trebuie să aibă un model LDraw disponibil (LDraw OMR / Rebrickable); altfel
   modelul trebuie construit manual în BrickLink Studio.
