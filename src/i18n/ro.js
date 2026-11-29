@@ -37,6 +37,12 @@ const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 
 export const ro = {
+  // Interfață comună
+  'ui.back': 'Înapoi',
+  'ui.soundOn': 'Sunet pornit',
+  'ui.soundOff': 'Sunet oprit',
+  'ui.comingSoon': 'În curând',
+
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Matematică',
   'domain.math.g2.numbers': 'Numere',
