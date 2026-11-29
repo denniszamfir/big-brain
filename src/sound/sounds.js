@@ -80,6 +80,15 @@ export const sounds = {
     ;[1318.5, 1568, 1975.5, 2637].forEach((freq, i) => tone(ctx, { freq, start: i * 0.07, dur: 0.22, gain: 0.08 }))
     tone(ctx, { freq: 3136, endFreq: 3520, start: 0.3, dur: 0.45, type: 'triangle', gain: 0.05 })
   },
+  // Fanfară scurtă de final de serie (~1 s): do–mi–sol, apoi acordul cu do-ul de sus.
+  fanfare() {
+    const ctx = audio()
+    if (!ctx) return
+    ;[523.25, 659.25, 783.99].forEach((freq, i) => tone(ctx, { freq, start: i * 0.12, dur: 0.16, type: 'triangle' }))
+    ;[1046.5, 783.99, 659.25].forEach((freq, i) =>
+      tone(ctx, { freq, start: 0.38, dur: 0.65, type: 'triangle', gain: i === 0 ? 0.16 : 0.07 }),
+    )
+  },
   // Câte un click pentru fiecare grup de piese (maxim 10), în cascadă, ca animația.
   build(steps) {
     const ctx = audio()

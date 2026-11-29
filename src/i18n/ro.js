@@ -105,11 +105,20 @@ export const ro = {
   'surprise.continue': 'Continuă',
   'surprise.stage': (p) => `${SURPRISES[p.id].name}, în 3D`,
 
-  // Final de serie (temporar, până la surpriză și rezumat)
-  'seriesDone.title': 'Serie terminată!',
-  'seriesDone.text': (p) =>
-    `Ai rezolvat ${countNoun(p.total, { one: 'exercițiu', many: 'exerciții' })}, ${p.firstTry} din prima.`,
-  'seriesDone.back': 'Înapoi la casă',
+  // ⑥ Rezumatul seriei (titlul depinde de cât a rezolvat din prima; mereu încurajator)
+  'summary.title.perfect': 'Perfect!',
+  'summary.title.great': 'Ești în formă!',
+  'summary.title.good': 'Foarte bine!',
+  'summary.title.done': 'Ai reușit!',
+  'summary.text': 'Ai terminat seria {n} din {total}.',
+  'summary.steps': 'Pași construiți',
+  'summary.exercises': 'Exerciții rezolvate',
+  'summary.firstTry': 'Din prima',
+  'summary.percent': '{n}%',
+  'summary.time': 'Timp',
+  'summary.minutes': (p) => (p.n < 1 ? 'sub 1 min' : `${p.n} min`),
+  'summary.again': 'Încă o serie',
+  'summary.done': 'Gata pe azi',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',

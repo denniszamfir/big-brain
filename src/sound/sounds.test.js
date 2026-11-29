@@ -16,4 +16,35 @@ describe('sunetele', () => {
     expect(() => sounds.build(5)).not.toThrow()
     setSoundEnabled(true)
   })
+
+  it('sclipiciul și fanfara cântă note cu sunetul pornit și tac cu el oprit', () => {
+    let notes = 0
+    const fakeContext = class {
+      currentTime = 0
+      state = 'running'
+      destination = {}
+      createOscillator() {
+        notes++
+        return { frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (n) => n, start() {}, stop() {} }
+      }
+      createGain() {
+        return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (n) => n }
+      }
+    }
+    globalThis.AudioContext = fakeContext
+    try {
+      setSoundEnabled(true)
+      sounds.sparkle()
+      sounds.fanfare()
+      expect(notes).toBeGreaterThanOrEqual(8)
+      const before = notes
+      setSoundEnabled(false)
+      sounds.sparkle()
+      sounds.fanfare()
+      expect(notes).toBe(before)
+    } finally {
+      delete globalThis.AudioContext
+      setSoundEnabled(true)
+    }
+  })
 })
