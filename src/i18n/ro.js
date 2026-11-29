@@ -111,7 +111,7 @@ export const ro = {
   'hint.mental.addTens': 'Adună întâi zecile: {a} + {b} = {r}.',
   'hint.mental.addUnits': 'Apoi unitățile: {a} + {b} = {r}.',
   'hint.mental.addJoin': 'La final: {a} + {b}.',
-  'hint.mental.subTens': 'Scade întâi zecile: {a} − {b} = {r}.',
+  'hint.mental.subTens': 'Scade întâi zecile întregi: {a} − {b} = {r}.',
   'hint.mental.subUnits': 'Apoi scade unitățile: {a} − {b}.',
 
   // Indicii: calcul în scris (pe coloane)
@@ -126,7 +126,8 @@ export const ro = {
   'hint.writtenSub.tens': 'Scade zecile: {a} − {b} = {r}.',
   'hint.writtenSub.borrowTens': '{a} zeci sunt mai puține decât {b}, așa că împrumuți 1 sută: {a10} − {b} = {r}.',
   'hint.writtenSub.hundreds': 'Scade sutele: {a} − {b} = {r}.',
-  'hint.writtenSub.lent': 'Ai dat 1 împrumut, deci aici rămân {r}.',
+  'hint.writtenSub.lentTens': 'La zeci ai dat 1 împrumut, deci au rămas {r} zeci.',
+  'hint.writtenSub.lentHundreds': 'La sute ai dat 1 împrumut, deci au rămas {r} sute.',
 
   // Indicii: numărul necunoscut
   'hint.missing.addend': 'Termenul necunoscut se află prin scădere: {sum} − {known}.',
