@@ -1,0 +1,57 @@
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.numpad__key {
+  position: relative;
+  padding: 6px 0;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  box-shadow: 0 4px 0 var(--line);
+  cursor: pointer;
+  transition:
+    transform var(--press-ms) ease,
+    box-shadow var(--press-ms) ease;
+}
+
+/* Știftul din colț: tasta e o cărămidă 1×1 */
+.numpad__key::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.numpad__key:active:not(:disabled),
+.numpad__key--down {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.numpad__key--zero {
+  grid-column: span 2;
+}
+
+.numpad__key--erase {
+  color: var(--muted);
+}
+
+.numpad__key:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
