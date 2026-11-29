@@ -74,6 +74,26 @@
   cursor: default;
 }
 
+.spike-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spike-step-label {
+  font-size: 1.1rem;
+}
+
+.spike-steps input[type='range'] {
+  width: 100%;
+}
+
+.spike-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .spike-stats {
   display: grid;
   grid-template-columns: 1fr auto;

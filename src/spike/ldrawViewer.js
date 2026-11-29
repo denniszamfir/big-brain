@@ -29,6 +29,7 @@ export function createLDrawViewer(container) {
   let model = null
   let disposed = false
   let loadToken = 0
+  let currentStep = -1
 
   // --- redimensionare automată după container ---
   const resize = () => {
@@ -71,6 +72,8 @@ export function createLDrawViewer(container) {
     model.rotation.x = Math.PI
     scene.add(model)
     frameCamera()
+    // Pornim cu modelul complet construit, ca să se vadă ce s-a încărcat.
+    setStep(model.userData.numBuildingSteps - 1)
 
     return {
       loadMs: Math.round(performance.now() - start),
@@ -93,6 +96,16 @@ export function createLDrawViewer(container) {
     controls.update()
   }
 
+  // Arată doar piesele până la pasul `step` inclusiv. -1 = nimic construit.
+  function setStep(step) {
+    if (!model) return
+    const last = model.userData.numBuildingSteps - 1
+    currentStep = Math.max(-1, Math.min(step, last))
+    model.traverse((obj) => {
+      if (obj.isGroup) obj.visible = obj.userData.buildingStep <= currentStep
+    })
+  }
+
   function dispose() {
     disposed = true
     renderer.setAnimationLoop(null)
@@ -105,7 +118,7 @@ export function createLDrawViewer(container) {
     renderer.domElement.remove()
   }
 
-  return { load, dispose }
+  return { load, setStep, dispose }
 }
 
 // O „piesă” = un grup de tip Part. Nu numărăm piesele aflate în interiorul altei piese.
