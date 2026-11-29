@@ -21,8 +21,9 @@ import './ExerciseScreen.css'
 // Casa 3D (three.js) se încarcă separat; până atunci se vede imaginea casei.
 const BuildStage = lazy(() => import('../build/BuildStage.jsx'))
 
-// testMode: modul de test al părintelui (app/testMode.js); tasta „=” sare exercițiul curent.
-export default function ExerciseScreen({ state, dispatch, testMode = false }) {
+// Tasta secretă „=” (doar pentru părinte, fără nimic pe ecran) sare exercițiul curent, ca să
+// ajungă repede la ecranele de final. Exercițiul sărit nu intră în statisticile pe skill-uri.
+export default function ExerciseScreen({ state, dispatch }) {
   const session = state.progress.currentSeries
   const [confirmExit, setConfirmExit] = useState(false)
   const [pressed, setPressed] = useState(null)
@@ -70,7 +71,7 @@ export default function ExerciseScreen({ state, dispatch, testMode = false }) {
       const exercise = currentExercise(session)
       if (e.key === 'Escape') return setConfirmExit(true)
       if (e.key === 'b' || e.key === 'B') return dispatch({ type: 'build' })
-      if (testMode && e.key === '=') {
+      if (e.key === '=') {
         e.preventDefault()
         return send({ type: 'skip' })
       }
@@ -96,7 +97,7 @@ export default function ExerciseScreen({ state, dispatch, testMode = false }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [session, confirmExit, dispatch, testMode])
+  }, [session, confirmExit, dispatch])
 
   if (!session) return null
 
@@ -140,11 +141,6 @@ export default function ExerciseScreen({ state, dispatch, testMode = false }) {
             ✕
           </button>
           <SeriesBar done={done} total={total} combo={session.combo} />
-          {testMode && (
-            <span className="exercise__test-badge" title={t('exercise.testModeHint')}>
-              {t('exercise.testMode')}
-            </span>
-          )}
           <button
             type="button"
             className="exercise__icon-btn exercise__sound"
