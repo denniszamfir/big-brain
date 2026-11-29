@@ -6,6 +6,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#5338F5" />
     <title>big-brain</title>
+    <!--
+      După un deploy nou, GitHub Pages șterge fișierele vechi din assets/ (au alt nume la fiecare
+      build). Dacă browserul ia din cache pagina veche, ea cere fișiere care nu mai există, iar
+      aplicația apare fără stiluri sau fără casa 3D. Scriptul observă un fișier lipsă și reîncarcă
+      pagina o singură dată, cu un parametru nou în adresă (?v=…), ca browserul să ia pagina
+      proaspătă. Protecție: cel mult o reîncărcare la 30 de secunde, ca să nu existe buclă.
+      Stă înaintea fișierelor puse de Vite, ca să le prindă eșecul.
+    -->
+    <script>
+      ;(function () {
+        var KEY = 'big-brain:reloaded-at'
+        var url = new URL(window.location.href)
+        // După reîncărcare, scoatem parametrul din adresă, ca link-ul să arate normal.
+        if (url.searchParams.has('v')) {
+          url.searchParams.delete('v')
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+        }
+        function reloadFresh() {
+          try {
+            var last = Number(window.sessionStorage.getItem(KEY)) || 0
+            if (Date.now() - last < 30000) return
+            window.sessionStorage.setItem(KEY, String(Date.now()))
+          } catch (error) {
+            return // fără sessionStorage nu putem păzi bucla, deci nu reîncărcăm
+          }
+          var fresh = new URL(window.location.href)
+          fresh.searchParams.set('v', String(Date.now()))
+          window.location.replace(fresh.toString())
+        }
+        // Un <link> sau <script> din assets/ care nu s-a putut încărca (ex. 404).
+        window.addEventListener(
+          'error',
+          function (event) {
+            var el = event.target
+            var src = el && (el.href || el.src)
+            if ((el.tagName === 'LINK' || el.tagName === 'SCRIPT') && /\/assets\//.test(src || '')) reloadFresh()
+          },
+          true,
+        )
+        // O bucată încărcată mai târziu (ex. casa 3D) care nu mai există: Vite anunță prin acest eveniment.
+        window.addEventListener('vite:preloadError', function (event) {
+          event.preventDefault()
+          reloadFresh()
+        })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
