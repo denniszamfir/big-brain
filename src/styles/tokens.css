@@ -28,7 +28,8 @@
   --locked: #eceef8;
 
   /* Fonturi (găzduite local prin @fontsource) */
-  --font-display: 'Lilita One', 'Nunito', system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --font-display-weight: 800;
   --font-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Forme */

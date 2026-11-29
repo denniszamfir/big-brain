@@ -47,10 +47,15 @@ text pe accent 11,3 · text secundar pe fundal 4,8. Toate ≥ 4,5 (AA).
 
 | Rol | Font | Grosimi | Folosire |
 |---|---|---|---|
-| Titluri și cifre mari | **Lilita One** | 400 (are o singură grosime, deja groasă) | instrucțiunea exercițiului, ecuația, titluri, statistici |
+| Titluri și cifre mari | **Baloo 2 ExtraBold** | 800 | instrucțiunea exercițiului, ecuația, titluri, statistici |
 | Text și interfață | **Nunito** | 500, 700, 800 | indicii, etichete, butoane (800, majuscule) |
 
-Ambele vin din Google Fonts, cu fallback `system-ui, sans-serif`.
+Ambele sunt găzduite local prin `@fontsource` (fără cereri către Google), cu fallback
+`system-ui, sans-serif`.
+
+**De ce nu Lilita One** (alegerea inițială): nu are literele românești ă, ș, ț („sc□derea”).
+Înlocuit pe 29.11.2026 cu Baloo 2 ExtraBold, ales de utilizator dintre 4 fonturi verificate.
+Testul `src/styles/fonts.test.js` verifică diacriticele în fișierele fonturilor.
 
 Scară: ecuația `3.2rem` · titlu mare `2rem` · titlu `1.35–1.5rem` · text `1rem` ·
 etichete `0.75rem` majuscule, cu spațiere `0.06em`. Cifrele aliniate folosesc `tabular-nums`.

@@ -42,6 +42,7 @@
 
 .pick-card__title {
   font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
   font-size: 1.5rem;
   line-height: 1.15;
   color: var(--ink);

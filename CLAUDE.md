@@ -108,7 +108,8 @@ Decizii luate:
   dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
 - Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine.
 - **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
-  galben, fonturi Lilita One + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
+  galben, fonturi Baloo 2 ExtraBold + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
+  Orice font nou trebuie să aibă ă, ș, ț (vezi `src/styles/fonts.test.js`).
 - **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
 - **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
   bărbatul → casa completă.
