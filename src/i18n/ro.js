@@ -42,6 +42,21 @@ export const ro = {
   'ui.soundOn': 'Sunet pornit',
   'ui.soundOff': 'Sunet oprit',
   'ui.comingSoon': 'În curând',
+  'ui.parents': 'Pentru părinți',
+
+  // Ecrane
+  'screen.grade.title': 'Alege clasa',
+  'screen.set.title': 'Ce construim?',
+  'screen.topic.title': 'Ce exersăm azi?',
+  'screen.topic.soon': 'Urmează',
+  'screen.continue.hello': 'Bună, {name}!',
+  'screen.continue.topic': 'Exersăm: {topic}',
+  'screen.continue.cta': 'Continuă',
+  'screen.continue.changeTopic': 'Schimbă subiectul',
+  'screen.continue.changeSet': 'Schimbă setul',
+  'screen.exercises.title': 'Exerciții',
+  'screen.exercises.soon': 'Exercițiile din „{topic}” vin în pasul următor.',
+  'screen.exercises.series': 'O serie are {n} exerciții și îți aduce piese pentru {set}.',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',

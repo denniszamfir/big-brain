@@ -1,0 +1,88 @@
+/* Layout comun pentru ecranele de alegere. */
+.screen {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-block: var(--space-6) var(--space-7);
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: var(--space-6);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--space-5);
+}
+
+.card-grid--small {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.screen-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.text-link {
+  border: 0;
+  background: none;
+  padding: var(--space-2);
+  color: var(--primary);
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text-link:disabled {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+/* Cifra clasei / numărul capitolului, ca o cărămidă mare */
+.number-brick {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--primary);
+}
+
+.number-brick--small {
+  aspect-ratio: auto;
+  height: 88px;
+  font-size: 2.8rem;
+}
+
+.set-image {
+  width: 100%;
+  aspect-ratio: 400 / 290;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width var(--progress-ms) var(--ease-out);
+}
