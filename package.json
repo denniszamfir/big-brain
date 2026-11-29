@@ -13,6 +13,8 @@
     "sample": "node scripts/sample-series.mjs"
   },
   "dependencies": {
+    "@fontsource/lilita-one": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "0.187.0"
