@@ -31,7 +31,7 @@ export default function SeriesSummaryScreen({ state, dispatch }) {
   const results = series.results
   const percent = results.length ? Math.round((100 * results.filter((r) => r.firstTry).length) / results.length) : 0
   const minutes = Math.round((series.activeMs ?? 0) / 60000)
-  const stepCount = state.stepCounts[set.id]
+  const stepCount = state.models[set.id]?.steps
   const stepsAt = (solved) => stepsForSolved(solved, stepCount, set.exercises)
   const setDone = progress.exercisesDone >= set.exercises
 

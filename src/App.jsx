@@ -32,6 +32,7 @@ const SCREEN_COMPONENTS = {
   exercises: ExerciseScreen,
   surprise: SurpriseScreen,
   seriesSummary: SeriesSummaryScreen,
+  houseDone: SeriesSummaryScreen, // temporar, până la ecranul casei terminate (commit-ul 3)
 }
 
 export default function App() {

@@ -26,7 +26,7 @@ export default function SurpriseScreen({ state, dispatch }) {
     sounds.build(3)
   }, [])
   const setId = series?.setId
-  const onStepsKnown = useCallback((count) => dispatch({ type: 'stepsKnown', setId, count }), [dispatch, setId])
+  const onModelLoaded = useCallback((model) => dispatch({ type: 'modelLoaded', setId, ...model }), [dispatch, setId])
 
   if (!series?.surpriseId) return null
 
@@ -71,7 +71,7 @@ export default function SurpriseScreen({ state, dispatch }) {
             placing={phase !== 'show'}
             label={t('surprise.stage', { id })}
             onStatus={setStage}
-            onStepsKnown={onStepsKnown}
+            onModelLoaded={onModelLoaded}
             onLanded={onLanded}
           />
         </Suspense>

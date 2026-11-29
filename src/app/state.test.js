@@ -71,17 +71,88 @@ describe('seria și progresul', () => {
     expect(reducer(state, { type: 'back' }).screen).toBe('continue')
   })
 
-  it('seriile 2 și 3 deblochează papagalul și bărbatul; seria 4 duce direct la rezumat', () => {
+  it('seriile 2 și 3 deblochează papagalul și bărbatul; seria 4 duce la casa terminată', () => {
     let state = complete()
     const ids = []
     for (let series = 1; series <= 4; series++) {
       for (let i = 0; i < 20; i++) state = solve(state)
       ids.push(state.lastSeries.surpriseId)
-      expect(state.screen).toBe(series < 4 ? 'surprise' : 'seriesSummary')
+      expect(state.screen).toBe(series < 4 ? 'surprise' : 'houseDone')
       state = reducer(state, { type: 'start', seed: series + 1 })
     }
     expect(ids).toEqual(['woman', 'parrot', 'man', null])
-    expect(house(state)).toMatchObject({ exercisesDone: 80, built: 80, seriesDone: 4, surprises: ['woman', 'parrot', 'man'] })
+    expect(house(state)).toMatchObject({
+      exercisesDone: 80,
+      built: 80,
+      seriesDone: 4,
+      surprises: ['woman', 'parrot', 'man'],
+      completed: 1,
+    })
+  })
+
+  it('statisticile setului adună toate seriile (exerciții, din prima, timp)', () => {
+    let state = complete()
+    for (let series = 1; series <= 2; series++) {
+      for (let i = 0; i < 20; i++) state = solve(state)
+      state = reducer(state, { type: 'start', seed: series + 1 })
+    }
+    // solve() nu trimite `at`, deci timpul de lucru rămâne 0; aici verificăm adunarea.
+    expect(house(state).stats).toEqual({ solved: 40, firstTry: 40, activeMs: 0 })
+  })
+
+  it('timpul seriei se adună la statisticile setului', () => {
+    let state = complete()
+    for (let i = 0; i < 20; i++) {
+      const ex = currentExercise(state.progress.currentSeries)
+      const at = 1000 + i * 30000 // un exercițiu la 30 s
+      const answer =
+        ex.answer.kind === 'number'
+          ? [...String(ex.answer.value)].map((digit) => ({ type: 'type', digit, at }))
+          : [{ type: 'choose', index: ex.answer.correct, at }]
+      for (const action of [...answer, { type: 'check', at }, { type: 'next', at }]) {
+        state = reducer(state, { type: 'session', action })
+      }
+    }
+    // Seria a pornit la momentul 1 (seed: 1), deci primul exercițiu mai adaugă 999 ms.
+    expect(house(state).stats.activeMs).toBe(999 + 19 * 30000)
+  })
+
+  it('pe o casă terminată nu mai pornesc serii', () => {
+    let state = complete()
+    for (let i = 0; i < 80; i++) {
+      state = solve(state)
+      if (!state.progress.currentSeries) state = reducer(state, { type: 'start', seed: i })
+    }
+    state = reducer(state, { type: 'goTo', screen: 'continue' })
+    expect(state.progress.currentSeries).toBeNull()
+    expect(reducer(state, { type: 'start', seed: 99 })).toBe(state)
+    const topic = reducer(state, { type: 'chooseTopic', chapterId: 'g2.ch2', seed: 99 })
+    expect(topic.screen).toBe('continue')
+    expect(topic.progress.selection.chapterId).toBe('g2.ch2')
+    expect(topic.progress.currentSeries).toBeNull()
+  })
+
+  it('„Construiește-o din nou”: casa de la zero, rămân skill-urile și numărul de case terminate', () => {
+    let state = complete()
+    for (let i = 0; i < 80; i++) {
+      state = solve(state)
+      if (!state.progress.currentSeries) state = reducer(state, { type: 'start', seed: i })
+    }
+    const skills = state.progress.skills
+    const rebuilt = reducer({ ...state, screen: 'continue' }, { type: 'rebuildSet' })
+    expect(house(rebuilt)).toMatchObject({ exercisesDone: 0, built: 0, seriesDone: 0, surprises: [], completed: 1 })
+    expect(house(rebuilt).stats).toEqual({ solved: 0, firstTry: 0, activeMs: 0 })
+    expect(rebuilt.progress.skills).toBe(skills)
+    const again = reducer(rebuilt, { type: 'start', seed: 123 })
+    expect(again.screen).toBe('exercises')
+    expect(again.progress.currentSeries.index).toBe(0)
+  })
+
+  it('progresul vechi fără statistici primește valorile implicite', () => {
+    const old = complete()
+    const sets = { 31153: { exercisesDone: 5, built: 5, seriesDone: 0, surprises: [] } }
+    const state = { ...old, progress: { ...old.progress, sets } }
+    expect(house(state)).toMatchObject({ completed: 0, stats: { solved: 0, firstTry: 0, activeMs: 0 } })
   })
 
   it('o surpriză se salvează o singură dată, și la progres vechi fără listă de surprize', () => {
@@ -92,10 +163,11 @@ describe('seria și progresul', () => {
     expect(house(state).surprises).toEqual(['woman'])
   })
 
-  it('pașii setului, aflați din 3D, se țin minte în stare', () => {
-    const state = reducer(complete(), { type: 'stepsKnown', setId: '31153', count: 266 })
-    expect(state.stepCounts).toEqual({ 31153: 266 })
-    expect(reducer(state, { type: 'stepsKnown', setId: '31153', count: 266 })).toBe(state)
+  it('pașii și piesele modelului, aflate din 3D, se țin minte în stare', () => {
+    const loaded = { type: 'modelLoaded', setId: '31153', steps: 266, pieces: 900 }
+    const state = reducer(complete(), loaded)
+    expect(state.models).toEqual({ 31153: { steps: 266, pieces: 900 } })
+    expect(reducer(state, loaded)).toBe(state)
   })
 
   it('timpul de lucru pornește de la începutul seriei', () => {

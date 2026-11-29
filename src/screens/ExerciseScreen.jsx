@@ -27,7 +27,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   const [pressed, setPressed] = useState(null)
   const setForSounds = session ? getSet(session.setId) : null
   // Câți pași obișnuiți are casa: vine de la casa 3D, după încărcare (null până atunci).
-  const regularStepCount = setForSounds ? (state.stepCounts[setForSounds.id] ?? null) : null
+  const regularStepCount = setForSounds ? (state.models[setForSounds.id]?.steps ?? null) : null
   const builtForSounds = setForSounds ? setProgressOf(state.progress, setForSounds.id).built : 0
 
   // Sunete la schimbarea fazei: corect (+ combo) sau „mai încearcă”. Nimic la redeschiderea seriei.
@@ -100,7 +100,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   const exercise = currentExercise(session)
   const total = seriesExercises(session).length
   const set = getSet(session.setId)
-  const { exercisesDone, built, surprises = [] } = setProgressOf(state.progress, set.id)
+  const { exercisesDone, built, surprises } = setProgressOf(state.progress, set.id)
   const stepsAt = (solved) => stepsForSolved(solved, regularStepCount, set.exercises)
   const pending = exercisesDone - built
   const pendingSteps = regularStepCount ? stepsAt(exercisesDone) - stepsAt(built) : null
@@ -108,7 +108,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   // Numerele din set ale exercițiilor rezolvate din prima în seria asta (pentru strălucire).
   const firstSolvedInSeries = exercisesDone - session.results.length + 1
   const firstTry = session.results.flatMap((r, i) => (r.firstTry ? [firstSolvedInSeries + i] : []))
-  const onStepsKnown = (count) => dispatch({ type: 'stepsKnown', setId: set.id, count })
+  const onModelLoaded = (model) => dispatch({ type: 'modelLoaded', setId: set.id, ...model })
   const isNumber = exercise.answer.kind === 'number'
   const done = session.index + (session.phase === 'correct' ? 1 : 0)
   const hints = exercise.hint.slice(0, session.hintsShown).map(render)
@@ -228,7 +228,7 @@ export default function ExerciseScreen({ state, dispatch }) {
         </header>
         <div className="exercise__stage">
           <Suspense fallback={<img className="set-image" src={set.image} alt="" />}>
-            <BuildStage set={set} built={built} firstTry={firstTry} unlocked={surprises} onStepsKnown={onStepsKnown} />
+            <BuildStage set={set} built={built} firstTry={firstTry} unlocked={surprises} onModelLoaded={onModelLoaded} />
           </Suspense>
         </div>
         <PieceTray

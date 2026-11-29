@@ -8,7 +8,8 @@ import './BuildStage.css'
 
 // firstTry: numerele exercițiilor din set (de la 1) rezolvate din prima; piesele lor strălucesc.
 // unlocked: id-urile surprizelor câștigate (stau în casă).
-export default function BuildStage({ set, built, firstTry = [], unlocked = [], onStepsKnown }) {
+// onModelLoaded({ steps, pieces }): pașii obișnuiți și piesele modelului, după încărcare.
+export default function BuildStage({ set, built, firstTry = [], unlocked = [], onModelLoaded }) {
   const containerRef = useRef(null)
   const viewerRef = useRef(null)
   const stepCountRef = useRef(null)
@@ -37,7 +38,7 @@ export default function BuildStage({ set, built, firstTry = [], unlocked = [], o
       // Surprizele se schimbă doar între serii (alt ecran), deci le citim o dată, la încărcare.
       viewer.revealSurprises(set.surprises.filter((s) => unlocked.includes(s.id)).map((s) => s.submodel))
       stepCountRef.current = count
-      onStepsKnown?.(count)
+      onModelLoaded?.({ steps: count, pieces: info.pieceCount })
       setReady(true)
     })
     return () => {
@@ -46,7 +47,7 @@ export default function BuildStage({ set, built, firstTry = [], unlocked = [], o
       viewerRef.current = null
       shownRef.current = null
     }
-    // onStepsKnown e stabil (setter de state); modelul se reîncarcă doar dacă se schimbă setul.
+    // Modelul se reîncarcă doar dacă se schimbă setul; callback-urile se citesc doar la încărcare.
   }, [set]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // La fiecare „Construiește!”: piesele noi cad pe casă. La prima afișare, fără animație.
