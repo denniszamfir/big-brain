@@ -154,6 +154,7 @@ export default function ExerciseScreen({ state, dispatch }) {
             answerText={isNumber ? session.input : ''}
             choiceText={choiceText}
             shake={session.phase === 'wrong'}
+            numeric={isNumber}
           />
         </div>
 

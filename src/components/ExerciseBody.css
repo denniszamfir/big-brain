@@ -15,9 +15,21 @@
   color: var(--muted);
 }
 
+/* Numărul dat e în culoarea textului; violetul (--primary) e doar pentru răspunsul scris. */
 .body-number--big {
   font-size: clamp(3.4rem, 7vw, 5rem);
-  color: var(--primary);
+  color: var(--ink);
+}
+
+/* Exercițiu fără loc gol + câmpul de răspuns dedesubt. */
+.body-with-answer {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.body-answer {
+  font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
 .body-slot {
