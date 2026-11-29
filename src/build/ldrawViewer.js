@@ -4,7 +4,7 @@
 //   const info = await viewer.load('/models/model.mpd')
 //   viewer.setStep(n, { animate: true })           // toate piesele până la pasul n (spike)
 //   const count = viewer.markSurprises([...nume])   // ascunde surprizele, întoarce nr. de pași obișnuiți
-//   viewer.showRegular(k, { animate: true })        // primii k pași obișnuiți (aplicația)
+//   viewer.showRegular(k, { animate: true })        // primii k pași obișnuiți + camera pe ei (aplicația)
 //   viewer.dispose()
 
 import * as THREE from 'three'
@@ -12,10 +12,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js'
 import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js'
+import { DISTANCE_PER_RADIUS, frameFor } from './framing.js'
 import { regularSteps, stepLimit } from './steps.js'
 
 const ANIM_DURATION_MS = 450
 const MAX_STAGGER_TOTAL_MS = 600
+const CAMERA_MOVE_MS = 600
 
 export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = {}) {
   // --- scena, camera, renderer ---
@@ -39,7 +41,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
   let currentStep = -1
   let regular = null // pașii obișnuiți (fără surprize), după markSurprises
   let modelRadius = 1
+  let fullBox = null // cutia casei complete, în lume
   let animations = [] // { obj, fromPos, toPos, toScale, start }
+  let cameraMove = null // { fromTarget, toTarget, fromDistance, toDistance, start }
 
   // --- redimensionare automată după container ---
   const resize = () => {
@@ -59,6 +63,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
 
   renderer.setAnimationLoop((now) => {
     updateAnimations(now)
+    updateCameraMove(now)
     controls.update()
     renderer.render(scene, camera)
 
@@ -109,11 +114,12 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
   function frameCamera() {
     model.updateMatrixWorld(true)
     const box = new THREE.Box3().setFromObject(model)
+    fullBox = box
     const center = box.getCenter(new THREE.Vector3())
     const radius = box.getSize(new THREE.Vector3()).length() * 0.5
     modelRadius = radius
     controls.target.copy(center)
-    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(radius * 2.4).add(center)
+    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(radius * DISTANCE_PER_RADIUS).add(center)
     camera.near = radius / 100
     camera.far = radius * 20
     camera.updateProjectionMatrix()
@@ -126,8 +132,14 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
   function setStep(step, { animate = false } = {}) {
     if (!model) return 0
     const start = performance.now()
-    finishAnimations()
+    const previous = applyStep(step)
+    if (animate && currentStep > previous) startDropAnimations(partsBetween(previous, currentStep))
+    return performance.now() - start
+  }
 
+  // Schimbă doar ce se vede (fără animații); întoarce pasul de dinainte.
+  function applyStep(step) {
+    finishAnimations()
     const last = model.userData.numBuildingSteps - 1
     const previous = currentStep
     currentStep = Math.max(-1, Math.min(step, last))
@@ -135,15 +147,49 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
       // O surpriză ascunsă rămâne ascunsă, cu tot ce conține, indiferent de pas.
       if (obj.isGroup) obj.visible = obj.userData.buildingStep <= currentStep && !obj.userData.hiddenSurprise
     })
+    return previous
+  }
 
-    if (animate && currentStep > previous) {
-      const newParts = collectParts(
-        model,
-        (p) => p.userData.buildingStep > previous && p.userData.buildingStep <= currentStep && !p.userData.inSurprise,
-      )
-      startDropAnimations(newParts)
+  // Piesele obișnuite apărute între doi pași.
+  const partsBetween = (from, to) =>
+    collectParts(model, (p) => p.userData.buildingStep > from && p.userData.buildingStep <= to && !p.userData.inSurprise)
+
+  // Camera se uită la piesele vizibile (vezi framing.js). Păstrăm direcția din care privește Sof,
+  // schimbăm doar punctul privit și distanța; cu { animate }, lin.
+  function frameVisible({ animate = false } = {}) {
+    const visible = visibleBox(model)
+    const frame = frameFor(visible.isEmpty() ? null : toPlain(visible), toPlain(fullBox))
+    const toTarget = new THREE.Vector3(...frame.center)
+    const toDistance = frame.radius * DISTANCE_PER_RADIUS
+    if (!animate || prefersReducedMotion()) {
+      cameraMove = null
+      placeCamera(toTarget, toDistance)
+      return
     }
-    return performance.now() - start
+    cameraMove = {
+      fromTarget: controls.target.clone(),
+      toTarget,
+      fromDistance: camera.position.distanceTo(controls.target),
+      toDistance,
+      start: performance.now(),
+    }
+  }
+
+  function placeCamera(target, distance) {
+    const direction = camera.position.clone().sub(controls.target).normalize()
+    controls.target.copy(target)
+    camera.position.copy(target).addScaledVector(direction, distance)
+  }
+
+  function updateCameraMove(now) {
+    if (!cameraMove) return
+    const t = Math.min(1, (now - cameraMove.start) / CAMERA_MOVE_MS)
+    const k = easeOutCubic(t)
+    placeCamera(
+      cameraMove.fromTarget.clone().lerp(cameraMove.toTarget, k),
+      cameraMove.fromDistance + (cameraMove.toDistance - cameraMove.fromDistance) * k,
+    )
+    if (t >= 1) cameraMove = null
   }
 
   // Ascunde sub-modelele-surpriză (după nume) și întoarce câți pași obișnuiți rămân.
@@ -163,10 +209,13 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
     return regular.length
   }
 
-  // Arată primii `count` pași obișnuiți (fără surprize).
+  // Arată primii `count` pași obișnuiți (fără surprize) și încadrează camera pe ei.
+  // Camera se calculează înainte de cădere, pe pozițiile finale ale pieselor.
   function showRegular(count, { animate = false } = {}) {
-    if (!model || !regular) return 0
-    return setStep(stepLimit(regular, count), { animate })
+    if (!model || !regular) return
+    const previous = applyStep(stepLimit(regular, count))
+    frameVisible({ animate })
+    if (animate && currentStep > previous) startDropAnimations(partsBetween(previous, currentStep))
   }
 
   // Pentru fiecare piesă nouă: pornește deasupra (în coordonatele lumii) și coboară la locul ei.
@@ -248,6 +297,24 @@ function collectParts(root, predicate = () => true) {
 function countPieces(root) {
   return collectParts(root).length
 }
+
+// Cutia (în lume) a tot ce se vede. Box3.setFromObject nu ține cont de `visible`,
+// așa că mergem singuri prin arbore și ne oprim la obiectele ascunse.
+function visibleBox(root) {
+  root.updateMatrixWorld(true)
+  const box = new THREE.Box3()
+  const visit = (obj) => {
+    if (!obj.visible) return
+    if (obj.isMesh) box.expandByObject(obj)
+    obj.children.forEach(visit)
+  }
+  visit(root)
+  return box
+}
+
+const toPlain = (box) => ({ min: box.min.toArray(), max: box.max.toArray() })
+
+const prefersReducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3)
 
