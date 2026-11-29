@@ -16,8 +16,12 @@ export const SETS = [
     image: '/sets/31153.jpg',
     model: '/models/31153-1-ModernHouse.mpd_Packed.mpd',
     exercises: 80,
-    steps: 272,
-    surprises: ['woman', 'parrot', 'man'],
+    // Surprizele, în ordinea seriilor 1–3; `submodel` e numele sub-modelului din fișierul LDraw.
+    surprises: [
+      { id: 'woman', submodel: '31153 - minifigure woman.ldr' },
+      { id: 'parrot', submodel: '31153 - modern house - parrot.ldr' },
+      { id: 'man', submodel: '31153 - minifigure man.ldr' },
+    ],
   },
   { id: 'castle', available: false, silhouette: 'castle' },
   { id: 'rocket', available: false, silhouette: 'rocket' },

@@ -11,11 +11,14 @@ export function defaultProgress() {
     settings: { sound: true },
     selection: { grade: null, setId: null, chapterId: null },
     sets: {},
+    currentSeries: null, // seria în desfășurare (src/app/session.js), ca să poată fi reluată
+    skills: {}, // statistici per skill: { attempts, solved, firstTry, hinted }
   }
 }
 
+// exercisesDone = exerciții rezolvate pentru acest set; built = câte dintre ele sunt puse pe casă.
 export function emptySetProgress() {
-  return { exercisesDone: 0, stepsEarned: 0, stepsBuilt: 0, seriesDone: 0, surprises: [] }
+  return { exercisesDone: 0, built: 0, seriesDone: 0, surprises: [] }
 }
 
 export const setProgressOf = (progress, setId) => progress.sets[setId] ?? emptySetProgress()
@@ -34,6 +37,8 @@ export function loadProgress(storage = globalThis.localStorage) {
       settings: { ...fresh.settings, ...saved.settings },
       selection: { ...fresh.selection, ...saved.selection },
       sets: { ...saved.sets },
+      currentSeries: saved.currentSeries ?? null,
+      skills: { ...saved.skills },
     }
   } catch {
     return fresh

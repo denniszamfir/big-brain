@@ -23,7 +23,7 @@ export default function TopicScreen({ state, dispatch }) {
             media={<span className="number-brick number-brick--small">{topic.number}</span>}
             title={t(`chapter.${topic.id}`)}
             subtitle={t(`topic.example.${topic.id}`)}
-            onClick={() => dispatch({ type: 'chooseTopic', chapterId: topic.id })}
+            onClick={() => dispatch({ type: 'chooseTopic', chapterId: topic.id, seed: Date.now() })}
           />
         ))}
       </div>
