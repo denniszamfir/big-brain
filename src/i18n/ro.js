@@ -11,6 +11,13 @@ export function countNoun(n, noun) {
   return `${n} ${needsDe ? 'de ' : ''}${noun.many}`
 }
 
+// Surprizele setului: numele afișat și pronumele din „Pune-o / Pune-l în casă”.
+const SURPRISES = {
+  woman: { name: 'Femeia', pronoun: 'o' },
+  parrot: { name: 'Papagalul', pronoun: 'l' },
+  man: { name: 'Bărbatul', pronoun: 'l' },
+}
+
 // Doar substantive cu plural la care „câte” e corect (neutre și feminine).
 export const NOUNS = {
   apple: { one: 'măr', many: 'mere' },
@@ -90,11 +97,28 @@ export const ro = {
   'tray.build': 'Construiește!',
   'tray.key': 'sau apasă B',
 
-  // Final de serie (temporar, până la surpriză și rezumat)
-  'seriesDone.title': 'Serie terminată!',
-  'seriesDone.text': (p) =>
-    `Ai rezolvat ${countNoun(p.total, { one: 'exercițiu', many: 'exerciții' })}, ${p.firstTry} din prima.`,
-  'seriesDone.back': 'Înapoi la casă',
+  // ⑤ Surpriza de la finalul seriei
+  'surprise.kicker': 'Seria {n} e gata!',
+  'surprise.unlocked': (p) => `Ai deblocat: ${SURPRISES[p.id].name}!`,
+  // „Pune-o” pentru femeie, „Pune-l” pentru papagal și bărbat.
+  'surprise.place': (p) => `Pune-${SURPRISES[p.id].pronoun} în casă`,
+  'surprise.continue': 'Continuă',
+  'surprise.stage': (p) => `${SURPRISES[p.id].name}, în 3D`,
+
+  // ⑥ Rezumatul seriei (titlul depinde de cât a rezolvat din prima; mereu încurajator)
+  'summary.title.perfect': 'Perfect!',
+  'summary.title.great': 'Ești în formă!',
+  'summary.title.good': 'Foarte bine!',
+  'summary.title.done': 'Ai reușit!',
+  'summary.text': 'Ai terminat seria {n} din {total}.',
+  'summary.steps': 'Pași construiți',
+  'summary.exercises': 'Exerciții rezolvate',
+  'summary.firstTry': 'Din prima',
+  'summary.percent': '{n}%',
+  'summary.time': 'Timp',
+  'summary.minutes': (p) => (p.n < 1 ? 'sub 1 min' : `${p.n} min`),
+  'summary.again': 'Încă o serie',
+  'summary.done': 'Gata pe azi',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',

@@ -8,6 +8,13 @@
   background: var(--stage);
 }
 
+/* Pe ecranul surprizei, scena nu are margini: se topește în fundal. */
+.build-stage--night {
+  background: var(--night);
+  border-radius: 0;
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 80%);
+}
+
 .build-stage__canvas {
   position: absolute;
   inset: 0;

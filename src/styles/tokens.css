@@ -25,6 +25,10 @@
   --retry-bg: #ffeed9;
   --retry-ink: #8c480a;
   --stage: #e6e9ff;
+  --night: #14162e; /* fundalul ecranului surprizei (text alb) */
+  --night-muted: #b9bde6; /* text secundar pe --night */
+  --stage-ground: #d3d8f5; /* solul de sub casă, în scena 3D */
+  --night-ground: #2c2f57; /* solul de sub casă, pe ecranul surprizei */
   --hint-bg: #fff8db;
   --locked: #eceef8;
 

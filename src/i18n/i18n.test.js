@@ -49,8 +49,19 @@ describe('t', () => {
   })
 
   it('aplică regula lui „de” și în textele de interfață', () => {
-    expect(t('seriesDone.text', { total: 20, firstTry: 17 })).toBe('Ai rezolvat 20 de exerciții, 17 din prima.')
     expect(t('exercise.gained', { steps: 1 })).toBe('Ai câștigat 1 pas de construcție.')
+  })
+
+  it('surpriza: „Pune-o” pentru femeie, „Pune-l” pentru papagal și bărbat', () => {
+    expect(t('surprise.place', { id: 'woman' })).toBe('Pune-o în casă')
+    expect(t('surprise.place', { id: 'parrot' })).toBe('Pune-l în casă')
+    expect(t('surprise.place', { id: 'man' })).toBe('Pune-l în casă')
+    expect(t('surprise.unlocked', { id: 'parrot' })).toBe('Ai deblocat: Papagalul!')
+  })
+
+  it('rezumatul: timpul în minute', () => {
+    expect(t('summary.minutes', { n: 0 })).toBe('sub 1 min')
+    expect(t('summary.minutes', { n: 12 })).toBe('12 min')
   })
 
   it('render primește { key, params }', () => {
