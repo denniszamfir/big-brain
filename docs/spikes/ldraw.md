@@ -77,7 +77,51 @@ Pentru setul ales cu Sof (600–1000 piese):
 Dacă setul nu are model, opțiunea de rezervă e construirea lui manuală în Studio
 (zile de muncă pentru ~800 piese) sau alegerea altui set.
 
+## Partea B: setul ales, 31153-1 Modern House ✅
+
+**Data:** 29.11.2026 · **Branch:** `spike/modern-house`
+
+Setul ales e în LDraw OMR (Creator 3-in-1, 2024, model de Marc Belanger, fără piese/modele/
+stickere lipsă; doar „Main Model”, nu și construcțiile alternative). L-am împachetat local și
+l-am încărcat în viewer.
+
+| | Modern House 31153 |
+|---|---|
+| Piese | 950 |
+| Pași de construcție | 272 |
+| Pași / exercițiu (80) | 3,4 |
+| Încărcare (producție) | 1,89 / 1,93 / 2,00 s |
+| Mărime fișier împachetat | 2,4 MB (622 de fișiere incluse) |
+| Afișare pas nou | 0,3 – 0,7 ms |
+| FPS | nemăsurat (panoul de browser era ascuns); AT-ST, similar ca mărime, a avut 60 |
+
+| Exercițiul 40 / 80 | Complet |
+|---|---|
+| ![jumătate](img/modern-house-jumatate.jpg) | ![complet](img/modern-house-complet.jpg) |
+
+**Sub-modele utile pentru recompense** (33 în total, cu nume clare): `minifigure woman`,
+`minifigure man`, `parrot`, doi palmieri, fotoliu, canapea, baie, bibliotecă, balcon, acoperiș.
+În modelul principal ordinea e: casa întreagă → bărbatul → femeia (minifigurinele sunt
+ultimii pași). Pentru „surpriză la final de serie” le scoatem din ordinea normală.
+
+### Cum împachetăm un set nou (rețeta)
+
+1. Biblioteca oficială de piese: `~/LDraw-library/ldraw/` (din `complete.zip`, 137 MB,
+   library.ldraw.org; versiunea folosită: 2026-11-09). Nu intră în Git.
+2. Descarcă `.mpd`-ul setului din OMR și pune-l în `~/LDraw-library/ldraw/models/`.
+3. Din `~/LDraw-library/ldraw/` rulează scriptul three.js (r187, `utils/packLDrawModel.mjs`):
+   `node /cale/spre/packLDrawModel.mjs models/<set>.mpd`
+   → rezultă `models/<set>.mpd_Packed.mpd`.
+4. **Capcană:** scriptul nu normalizează liniile `0 FILE` cu `\`, iar `LDrawLoader` caută
+   subpiesele `s/…` la `parts/s/…`. Pentru piese speciale încorporate în model
+   (ex. `s\31153 - 76959s01.dat`) linia trebuie să devină `0 FILE parts/s/<nume>.dat`.
+   Simptom: în consolă `Unknown line type "<!doctype"` și cereri de rețea către `/parts/…`.
+5. Copiază fișierul în `public/models/`, adaugă atribuirea în `ATTRIBUTION.md`,
+   verifică: zero cereri către `/parts/`, zero erori în consolă.
+
+De automatizat (script în proiect) când adăugăm al doilea set.
+
 ## Sursa modelelor
 
-Modelele de test vin din repository-ul three.js (r187), licență CC BY 2.0. Vezi
-`public/models/ATTRIBUTION.md`.
+Modelele de test vin din repository-ul three.js (r187), iar Modern House din LDraw OMR;
+toate sub licența CC BY 2.0. Vezi `public/models/ATTRIBUTION.md`.
