@@ -40,6 +40,8 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 - `npm run lint` – verificare cod (oxlint)
 - Datele (progres, scoruri) se țin în `localStorage`, în browser. Fără backend până nu e nevoie.
 - Construcția 3D: modele LDraw afișate cu three.js (`LDrawLoader`), pas cu pas.
+  Spike încheiat cu succes (~1 s încărcare pentru 1065 piese, 60 FPS); viewer-ul de pornire
+  e în `src/spike/ldrawViewer.js` și se mută în `src/build/` la primul feature real.
 - Hosting planificat: Netlify (sau alternativă cu protecție prin parolă), deploy automat din GitHub.
 
 ## Structura (propusă; se confirmă la primul feature)
@@ -81,13 +83,19 @@ Decizii luate:
 - Răspuns: tastatură fizică **sau** numpad pe ecran pentru calcule; 4 variante pentru ceas/figuri.
 - Greșeală: animație blândă („încearcă din nou”) + indiciu pe ecran + încă o încercare.
   Fără „vieți”. Răspuns corect din prima = piesă strălucitoare.
-- Fără mascotă. Stil gamificat, inspirat de Duolingo și Khan Academy (via Mobbin):
-  animații, culori vii, recompense.
+- Fără mascotă și fără personaje ilustrate. Stil gamificat inspirat **doar de Duolingo**
+  (via Mobbin): preluăm tipare, structură și animații (`docs/design/duolingo-patterns.md`),
+  dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
 - Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine.
 
 Mai târziu (nu în prima versiune): mai multe seturi de ales, subiecte Comper 2025-2026
 (etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, viață de zi cu zi,
 traducerea interfeței în engleză, versiune de telefon.
+
+## Documente
+
+- `docs/spikes/ldraw.md`: rezultatele spike-ului 3D, ce e posibil și limitele.
+- `docs/design/duolingo-patterns.md`: tiparele de UI preluate din Duolingo, adaptate pentru web.
 
 ## Constrângeri
 
