@@ -56,7 +56,8 @@ export const ro = {
   'screen.continue.changeSet': 'Schimbă setul',
   'screen.exercises.title': 'Exerciții',
   'screen.exercises.soon': 'Exercițiile din „{topic}” vin în pasul următor.',
-  'screen.exercises.series': 'O serie are {n} exerciții și îți aduce piese pentru {set}.',
+  'screen.exercises.series': (p) =>
+    `O serie are ${countNoun(p.n, { one: 'exercițiu', many: 'exerciții' })} și îți aduce piese pentru ${p.set}.`,
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',
