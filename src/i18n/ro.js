@@ -61,6 +61,14 @@ export const ro = {
   'screen.continue.cta': 'Continuă',
   'screen.continue.changeTopic': 'Schimbă subiectul',
   'screen.continue.changeSet': 'Schimbă setul',
+  'screen.continue.houseDone': 'Casa e gata!',
+  'screen.continue.completed': (p) => `Ai terminat-o de ${countNoun(p.n, { one: 'dată', many: 'ori' })}.`,
+  'screen.continue.seeHouse': 'Vezi casa',
+  'screen.continue.rebuild': 'Construiește-o din nou',
+  'screen.continue.rebuildTitle': 'O construiești din nou?',
+  'screen.continue.rebuildText': 'Casa pornește de la zero, cu surprize noi de câștigat. Tot ce ai învățat rămâne salvat.',
+  'screen.continue.rebuildConfirm': 'Da, din nou',
+  'screen.continue.rebuildCancel': 'Nu acum',
 
   // Ecranul de exerciții
   'exercise.exit': 'Ieși din serie',
@@ -147,6 +155,7 @@ export const ro = {
   'set.rocket': 'Racheta',
   'set.bakery': 'Cofetăria',
   'set.progress': 'Exercițiul {done} din {total}',
+  'set.done': 'Set terminat!',
   'topic.example.g2.ch1': '47 sau 52? Par sau impar?',
   'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
   'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',

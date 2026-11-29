@@ -39,6 +39,13 @@
   font-weight: 700;
 }
 
+.continue-card__done {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.6rem;
+  color: var(--success-ink);
+}
+
 .continue-card__links {
   display: flex;
   flex-wrap: wrap;

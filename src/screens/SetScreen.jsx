@@ -19,6 +19,7 @@ export default function SetScreen({ state, dispatch }) {
       <div className="card-grid">
         {SETS.map((set) => {
           const done = set.available ? setProgressOf(state.progress, set.id).exercisesDone : 0
+          const progressText = done >= set.exercises ? t('set.done') : t('set.progress', { done, total: set.exercises })
           return (
             <PickCard
               key={set.id}
@@ -31,7 +32,7 @@ export default function SetScreen({ state, dispatch }) {
                 )
               }
               title={t(`set.${set.id}`)}
-              footer={set.available ? t('set.progress', { done, total: set.exercises }) : null}
+              footer={set.available ? progressText : null}
               onClick={() => dispatch({ type: 'chooseSet', setId: set.id })}
             />
           )
