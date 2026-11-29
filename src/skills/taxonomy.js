@@ -65,6 +65,10 @@ export const CHAPTERS = [
   },
 ]
 
+// „Toate subiectele”: o serie care amestecă egal toate capitolele (nu e un capitol în sine).
+export const MIXED_ID = 'g2.all'
+export const isMixed = (chapterId) => chapterId === MIXED_ID
+
 const domainOf = (skillId) => {
   if (skillId.includes('.num100.') || skillId.includes('.num1000.')) return 'math.g2.numbers'
   if (skillId.includes('.problems.')) return 'math.g2.problems'

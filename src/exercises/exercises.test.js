@@ -1,7 +1,7 @@
 // Teste generale: toate skill-urile, verificarea răspunsului și seria.
 import { describe, expect, it } from 'vitest'
 import { render, t } from '../i18n/index.js'
-import { CHAPTERS, getSkill, SKILLS } from '../skills/taxonomy.js'
+import { CHAPTERS, getSkill, MIXED_ID, SKILLS } from '../skills/taxonomy.js'
 import { checkAnswer } from './check.js'
 import { GENERATORS, generate } from './registry.js'
 import { createRng } from './rng.js'
@@ -70,10 +70,10 @@ describe('checkAnswer', () => {
 })
 
 describe('buildSeries', () => {
-  it('are 20 de exerciții unice', () => {
-    for (const chapter of CHAPTERS) {
+  it('are 20 de exerciții unice (fiecare capitol și „Toate subiectele”)', () => {
+    for (const chapterId of [...CHAPTERS.map((c) => c.id), MIXED_ID]) {
       for (let seed = 1; seed <= 200; seed++) {
-        const series = buildSeries({ seed, chapterId: chapter.id })
+        const series = buildSeries({ seed, chapterId })
         expect(series).toHaveLength(20)
         expect(new Set(series.map((e) => e.id)).size).toBe(20)
       }
@@ -98,6 +98,18 @@ describe('buildSeries', () => {
     const series = buildSeries({ seed: 3, chapterId: 'g2.ch4' })
     const used = new Set(series.filter((e) => e.chapterId === 'g2.ch4').map((e) => e.skillId))
     expect(used.size).toBe(5)
+  })
+
+  it('„Toate subiectele”: exact 4 exerciții din fiecare capitol, cu skill-uri variate', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const series = buildSeries({ seed, chapterId: MIXED_ID })
+      for (const chapter of CHAPTERS) {
+        const fromChapter = series.filter((e) => e.chapterId === chapter.id)
+        expect(fromChapter, `${chapter.id}, seed ${seed}`).toHaveLength(4)
+        // 4 exerciții dintr-un capitol cu ≥ 4 skill-uri → 4 skill-uri diferite.
+        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(4, chapter.skills.length))
+      }
+    }
   })
 
   it('același seed → aceeași serie; alt seed → altă serie', () => {
