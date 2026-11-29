@@ -156,3 +156,32 @@ describe('timpul de lucru', () => {
     expect(sessionReducer(s, { type: 'type', digit: '1' }).activeMs).toBe(0)
   })
 })
+
+describe('sări (modul de test)', () => {
+  it('rezolvă exercițiul ca sărit și trece direct la următorul', () => {
+    const s = numericSession()
+    const after = sessionReducer(s, { type: 'skip' })
+    expect(after.index).toBe(1)
+    expect(after.phase).toBe('answering')
+    expect(after.results).toEqual([expect.objectContaining({ skipped: true, firstTry: false })])
+    expect(after.combo).toBe(0)
+  })
+
+  it('după o greșeală tot sare; pe un exercițiu deja rezolvat doar trece mai departe', () => {
+    const s = numericSession()
+    const wrong = run(typeAnswer(s, wrongValue(s)), { type: 'check' })
+    expect(sessionReducer(wrong, { type: 'skip' }).index).toBe(1)
+    const solved = run(typeAnswer(s, rightValue(s)), { type: 'check' })
+    const next = sessionReducer(solved, { type: 'skip' })
+    expect(next.index).toBe(1)
+    expect(next.results).toHaveLength(1) // nu se adaugă un al doilea rezultat
+    expect(next.results[0].skipped).toBeUndefined()
+  })
+
+  it('20 de sărituri termină seria', () => {
+    let s = numericSession()
+    for (let i = 0; i < 20; i++) s = sessionReducer(s, { type: 'skip' })
+    expect(s.phase).toBe('done')
+    expect(s.results).toHaveLength(20)
+  })
+})

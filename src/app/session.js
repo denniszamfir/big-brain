@@ -90,6 +90,23 @@ function exerciseReducer(session, action) {
     case 'retry':
       return session.phase === 'wrong' ? { ...session, phase: 'answering', input: '', choice: null } : session
 
+    // Modul de test (tasta „=”): exercițiul se socotește rezolvat (marcat `skipped`, nu „din prima”)
+    // și seria trece direct la următorul. Dacă e deja rezolvat, doar trece mai departe.
+    case 'skip': {
+      if (session.phase === 'correct') return exerciseReducer(session, { type: 'next' })
+      if (!['answering', 'wrong'].includes(session.phase)) return session
+      const result = {
+        id: exercise.id,
+        skillId: exercise.skillId,
+        attempts: session.attempts,
+        firstTry: false,
+        usedHint: session.usedHint,
+        skipped: true,
+      }
+      const solved = { ...session, phase: 'correct', combo: 0, results: [...session.results, result] }
+      return exerciseReducer(solved, { type: 'next' })
+    }
+
     case 'next': {
       if (session.phase !== 'correct') return session
       const index = session.index + 1
