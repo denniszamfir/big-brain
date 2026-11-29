@@ -1,0 +1,108 @@
+// Teste generale: toate skill-urile, verificarea răspunsului și seria.
+import { describe, expect, it } from 'vitest'
+import { render, t } from '../i18n/index.js'
+import { CHAPTERS, getSkill, SKILLS } from '../skills/taxonomy.js'
+import { checkAnswer } from './check.js'
+import { GENERATORS, generate } from './registry.js'
+import { createRng } from './rng.js'
+import { buildSeries } from './series.js'
+
+const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'none'])
+// Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 sute”, „1 unități”, „1 mere”.
+const clean = (text) => {
+  expect(text).not.toMatch(/undefined|NaN|\{|\}/)
+  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese)\b/)
+}
+
+describe('registry', () => {
+  it('fiecare skill din taxonomie are generator, și invers', () => {
+    expect(Object.keys(GENERATORS).sort()).toEqual(SKILLS.map((s) => s.id).sort())
+  })
+
+  it.each(SKILLS.map((s) => s.id))('%s: exercițiu complet, afișabil și reproductibil', (skillId) => {
+    for (let seed = 1; seed <= 2000; seed++) {
+      const ex = generate(skillId, createRng(seed))
+      expect(ex.id.startsWith(`${skillId}#`)).toBe(true)
+      expect(ex.chapterId).toBe(getSkill(skillId).chapter)
+      expect(BODY_KINDS.has(ex.body.kind)).toBe(true)
+      clean(render(ex.prompt))
+      if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params))
+      expect(ex.hint.length).toBeGreaterThan(0)
+      for (const step of ex.hint) clean(render(step))
+
+      if (ex.answer.kind === 'number') {
+        expect(Number.isInteger(ex.answer.value)).toBe(true)
+        expect(ex.answer.value).toBeGreaterThanOrEqual(0)
+        expect(checkAnswer(ex, String(ex.answer.value))).toBe(true)
+      } else {
+        const keys = ex.answer.options.map((o) => JSON.stringify(o))
+        expect(new Set(keys).size).toBe(keys.length)
+        expect(ex.answer.options.length).toBeGreaterThanOrEqual(2)
+        expect(checkAnswer(ex, ex.answer.correct)).toBe(true)
+      }
+    }
+    expect(generate(skillId, createRng(99))).toEqual(generate(skillId, createRng(99)))
+  })
+})
+
+describe('checkAnswer', () => {
+  const numeric = { answer: { kind: 'number', value: 75 } }
+  const choice = { answer: { kind: 'choice', options: ['<', '=', '>'], correct: 2 } }
+
+  it('acceptă răspunsul numeric corect, și cu spații sau zerouri în față', () => {
+    expect(checkAnswer(numeric, '75')).toBe(true)
+    expect(checkAnswer(numeric, ' 75 ')).toBe(true)
+    expect(checkAnswer(numeric, '075')).toBe(true)
+    expect(checkAnswer(numeric, 75)).toBe(true)
+  })
+
+  it('respinge răspunsuri greșite sau goale', () => {
+    expect(checkAnswer(numeric, '76')).toBe(false)
+    expect(checkAnswer(numeric, '')).toBe(false)
+    expect(checkAnswer(numeric, '7a')).toBe(false)
+    expect(checkAnswer(numeric, undefined)).toBe(false)
+  })
+
+  it('variantele se verifică după index', () => {
+    expect(checkAnswer(choice, 2)).toBe(true)
+    expect(checkAnswer(choice, 0)).toBe(false)
+  })
+})
+
+describe('buildSeries', () => {
+  it('are 20 de exerciții unice', () => {
+    for (const chapter of CHAPTERS) {
+      for (let seed = 1; seed <= 200; seed++) {
+        const series = buildSeries({ seed, chapterId: chapter.id })
+        expect(series).toHaveLength(20)
+        expect(new Set(series.map((e) => e.id)).size).toBe(20)
+      }
+    }
+  })
+
+  it('capitolul 1 are doar exerciții din capitolul 1', () => {
+    const series = buildSeries({ seed: 1, chapterId: 'g2.ch1' })
+    expect(series.every((e) => e.chapterId === 'g2.ch1')).toBe(true)
+  })
+
+  it('capitolul 4: 12 din capitolul curent, 8 recapitulare din capitolele 1–3', () => {
+    const series = buildSeries({ seed: 7, chapterId: 'g2.ch4' })
+    const current = series.filter((e) => e.chapterId === 'g2.ch4')
+    const review = series.filter((e) => e.chapterId !== 'g2.ch4')
+    expect(current).toHaveLength(12)
+    expect(review).toHaveLength(8)
+    expect(review.every((e) => ['g2.ch1', 'g2.ch2', 'g2.ch3'].includes(e.chapterId))).toBe(true)
+  })
+
+  it('capitolul curent își folosește toate skill-urile', () => {
+    const series = buildSeries({ seed: 3, chapterId: 'g2.ch4' })
+    const used = new Set(series.filter((e) => e.chapterId === 'g2.ch4').map((e) => e.skillId))
+    expect(used.size).toBe(5)
+  })
+
+  it('același seed → aceeași serie; alt seed → altă serie', () => {
+    const ids = (seed) => buildSeries({ seed, chapterId: 'g2.ch5' }).map((e) => e.id)
+    expect(ids('a')).toEqual(ids('a'))
+    expect(ids('a')).not.toEqual(ids('b'))
+  })
+})
