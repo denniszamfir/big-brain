@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { hasMessage } from '../i18n/index.js'
-import { CHAPTERS } from '../skills/taxonomy.js'
+import { CHAPTERS, MIXED_ID } from '../skills/taxonomy.js'
 import { assetUrl, GRADES, getSet, getTopic, isAvailableGrade, SETS, TOPICS } from './catalog.js'
 
 describe('catalog', () => {
@@ -23,8 +23,9 @@ describe('catalog', () => {
     }
   })
 
-  it('subiectele disponibile sunt exact capitolele din taxonomie, în ordine', () => {
-    expect(TOPICS.filter((t) => t.available).map((t) => t.id)).toEqual(CHAPTERS.map((c) => c.id))
+  it('subiectele disponibile: „Toate subiectele” primul, apoi capitolele din taxonomie, în ordine', () => {
+    expect(TOPICS.filter((t) => t.available).map((t) => t.id)).toEqual([MIXED_ID, ...CHAPTERS.map((c) => c.id)])
+    expect(getTopic(MIXED_ID)).toMatchObject({ mixed: true, available: true })
   })
 
   it('are etichete în română pentru tot', () => {

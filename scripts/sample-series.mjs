@@ -1,9 +1,9 @@
 // Afișează în terminal o serie de exerciții, ca s-o putem citi.
-// Folosire: npm run sample -- --chapter g2.ch4 [--seed 7]
+// Folosire: npm run sample -- --chapter g2.ch4 [--seed 7]   (sau --chapter g2.all: toate subiectele)
 import { buildSeries } from '../src/exercises/series.js'
 import { render, t } from '../src/i18n/index.js'
 import { countNoun, PLACE_NOUNS } from '../src/i18n/ro.js'
-import { CHAPTERS } from '../src/skills/taxonomy.js'
+import { CHAPTERS, isMixed, MIXED_ID } from '../src/skills/taxonomy.js'
 
 const args = process.argv.slice(2)
 const option = (name, fallback) => {
@@ -14,8 +14,9 @@ const option = (name, fallback) => {
 const chapterId = option('chapter', 'g2.ch1')
 const seed = option('seed', String(Date.now()))
 
-if (!CHAPTERS.some((c) => c.id === chapterId)) {
-  console.error(`Capitol necunoscut: ${chapterId}. Capitole: ${CHAPTERS.map((c) => c.id).join(', ')}`)
+if (!isMixed(chapterId) && !CHAPTERS.some((c) => c.id === chapterId)) {
+  const known = [...CHAPTERS.map((c) => c.id), MIXED_ID].join(', ')
+  console.error(`Capitol necunoscut: ${chapterId}. Capitole: ${known}`)
   process.exit(1)
 }
 

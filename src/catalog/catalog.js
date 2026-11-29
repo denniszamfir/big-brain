@@ -1,5 +1,5 @@
 // Ce poate alege Sof: clasele, seturile, subiectele. Etichetele sunt în src/i18n/ro.js.
-import { CHAPTERS } from '../skills/taxonomy.js'
+import { CHAPTERS, MIXED_ID } from '../skills/taxonomy.js'
 
 // Calea unui fișier din public/. Pe GitHub Pages site-ul stă la /big-brain/, nu la /,
 // iar Vite pune prefixul potrivit în BASE_URL (vezi vite.config.js).
@@ -32,8 +32,10 @@ export const SETS = [
   { id: 'bakery', available: false, silhouette: 'bakery' },
 ]
 
-// Subiectele de clasa a II-a: capitolele din taxonomie + ce urmează, cu lacăt.
+// Subiectele de clasa a II-a: întâi „Toate subiectele” (amestec egal), apoi capitolele din
+// taxonomie, apoi ce urmează, cu lacăt.
 export const TOPICS = [
+  { id: MIXED_ID, mixed: true, available: true },
   ...CHAPTERS.map((chapter, index) => ({ id: chapter.id, number: index + 1, available: true })),
   { id: 'mul', available: false },
   { id: 'div', available: false },

@@ -1,23 +1,37 @@
-// O serie de exerciții: capitolul curent + recapitulare din capitolele anterioare.
-import { chaptersBefore, getChapter } from '../skills/taxonomy.js'
+// O serie de exerciții: capitolul curent + recapitulare din capitolele anterioare,
+// sau „Toate subiectele”: câte un număr egal de exerciții din fiecare capitol.
+import { CHAPTERS, chaptersBefore, getChapter, isMixed } from '../skills/taxonomy.js'
 import { generate } from './registry.js'
 import { createRng } from './rng.js'
 
 export const SERIES_LENGTH = 20
 export const REVIEW_SHARE = 0.4
 
+// `count` exerciții din skill-urile date, pe rând (amestecate), ca fiecare să apară cât mai des egal.
+function rotation(rng, skills, count) {
+  const order = rng.shuffle(skills)
+  return Array.from({ length: count }, (_, i) => order[i % order.length])
+}
+
+// Planul seriei: lista de skill-uri, câte unul pentru fiecare exercițiu.
+function planFor(rng, chapterId, count, reviewShare) {
+  if (isMixed(chapterId)) {
+    // 20 de exerciții / 5 capitole = 4 din fiecare (restul, dacă e, merge la primele capitole).
+    const perChapter = Math.floor(count / CHAPTERS.length)
+    const extra = count % CHAPTERS.length
+    return CHAPTERS.flatMap((chapter, i) => rotation(rng, chapter.skills, perChapter + (i < extra ? 1 : 0)))
+  }
+
+  const reviewSkills = chaptersBefore(chapterId).flatMap((chapter) => chapter.skills)
+  const reviewCount = reviewSkills.length > 0 ? Math.round(count * reviewShare) : 0
+  const plan = rotation(rng, getChapter(chapterId).skills, count - reviewCount)
+  for (let i = 0; i < reviewCount; i++) plan.push(rng.pick(reviewSkills))
+  return plan
+}
+
 export function buildSeries({ seed, chapterId, count = SERIES_LENGTH, reviewShare = REVIEW_SHARE }) {
   const rng = createRng(`${seed}|${chapterId}`)
-  const currentSkills = getChapter(chapterId).skills
-  const reviewSkills = chaptersBefore(chapterId).flatMap((chapter) => chapter.skills)
-
-  const reviewCount = reviewSkills.length > 0 ? Math.round(count * reviewShare) : 0
-  const currentCount = count - reviewCount
-
-  // Capitolul curent: skill-urile pe rând (amestecate), ca fiecare să apară cât mai des egal.
-  const order = rng.shuffle(currentSkills)
-  const plan = Array.from({ length: currentCount }, (_, i) => order[i % order.length])
-  for (let i = 0; i < reviewCount; i++) plan.push(rng.pick(reviewSkills))
+  const plan = planFor(rng, chapterId, count, reviewShare)
 
   const seen = new Set()
   const exercises = plan.map((skillId) => {
