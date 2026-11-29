@@ -62,6 +62,20 @@ describe('t', () => {
   it('rezumatul: timpul în minute', () => {
     expect(t('summary.minutes', { n: 0 })).toBe('sub 1 min')
     expect(t('summary.minutes', { n: 12 })).toBe('12 min')
+    expect(t('summary.minutes', { n: 60 })).toBe('1 h')
+    expect(t('summary.minutes', { n: 135 })).toBe('2 h 15 min')
+  })
+
+  it('de câte ori a terminat casa (regula lui „de”)', () => {
+    expect(t('screen.continue.completed', { n: 2 })).toBe('Ai terminat-o de 2 ori.')
+    expect(t('screen.continue.completed', { n: 20 })).toBe('Ai terminat-o de 20 de ori.')
+  })
+
+  it('casa terminată: titlul și regula lui „de”', () => {
+    expect(t('houseDone.title', { set: 'Casa modernă' })).toBe('Ai construit Casa modernă!')
+    expect(t('houseDone.text', { exercises: 80 })).toBe(
+      'Ai rezolvat 80 de exerciții și ai pus fiecare piesă la locul ei.',
+    )
   })
 
   it('render primește { key, params }', () => {

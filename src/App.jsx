@@ -4,6 +4,7 @@ import { initialState, reducer } from './app/state.js'
 import ContinueScreen from './screens/ContinueScreen.jsx'
 import ExerciseScreen from './screens/ExerciseScreen.jsx'
 import GradeScreen from './screens/GradeScreen.jsx'
+import HouseDoneScreen from './screens/HouseDoneScreen.jsx'
 import SeriesSummaryScreen from './screens/SeriesSummaryScreen.jsx'
 import SetScreen from './screens/SetScreen.jsx'
 import SurpriseScreen from './screens/SurpriseScreen.jsx'
@@ -32,6 +33,7 @@ const SCREEN_COMPONENTS = {
   exercises: ExerciseScreen,
   surprise: SurpriseScreen,
   seriesSummary: SeriesSummaryScreen,
+  houseDone: HouseDoneScreen,
 }
 
 export default function App() {

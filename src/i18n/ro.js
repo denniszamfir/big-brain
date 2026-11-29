@@ -61,6 +61,14 @@ export const ro = {
   'screen.continue.cta': 'Continuă',
   'screen.continue.changeTopic': 'Schimbă subiectul',
   'screen.continue.changeSet': 'Schimbă setul',
+  'screen.continue.houseDone': 'Casa e gata!',
+  'screen.continue.completed': (p) => `Ai terminat-o de ${countNoun(p.n, { one: 'dată', many: 'ori' })}.`,
+  'screen.continue.seeHouse': 'Vezi casa',
+  'screen.continue.rebuild': 'Construiește-o din nou',
+  'screen.continue.rebuildTitle': 'O construiești din nou?',
+  'screen.continue.rebuildText': 'Casa pornește de la zero, cu surprize noi de câștigat. Tot ce ai învățat rămâne salvat.',
+  'screen.continue.rebuildConfirm': 'Da, din nou',
+  'screen.continue.rebuildCancel': 'Nu acum',
 
   // Ecranul de exerciții
   'exercise.exit': 'Ieși din serie',
@@ -116,9 +124,25 @@ export const ro = {
   'summary.firstTry': 'Din prima',
   'summary.percent': '{n}%',
   'summary.time': 'Timp',
-  'summary.minutes': (p) => (p.n < 1 ? 'sub 1 min' : `${p.n} min`),
+  // Timpul în minute: „sub 1 min”, „12 min”, „1 h 15 min” (un set întreg poate trece de o oră).
+  'summary.minutes': (p) => {
+    if (p.n < 1) return 'sub 1 min'
+    if (p.n < 60) return `${p.n} min`
+    const hours = Math.floor(p.n / 60)
+    const minutes = p.n % 60
+    return minutes ? `${hours} h ${minutes} min` : `${hours} h`
+  },
   'summary.again': 'Încă o serie',
   'summary.done': 'Gata pe azi',
+
+  // ⑦ Casa terminată (cardurile „Din prima” și „Timp” folosesc textele rezumatului)
+  'houseDone.title': 'Ai construit {set}!',
+  'houseDone.text': (p) =>
+    `Ai rezolvat ${countNoun(p.exercises, { one: 'exercițiu', many: 'exerciții' })} și ai pus fiecare piesă la locul ei.`,
+  'houseDone.pieces': 'Piese',
+  'houseDone.exercises': 'Exerciții',
+  'houseDone.replay': 'Vezi cum ai construit-o',
+  'houseDone.done': 'Gata',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',
@@ -131,6 +155,7 @@ export const ro = {
   'set.rocket': 'Racheta',
   'set.bakery': 'Cofetăria',
   'set.progress': 'Exercițiul {done} din {total}',
+  'set.done': 'Set terminat!',
   'topic.example.g2.ch1': '47 sau 52? Par sau impar?',
   'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
   'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',

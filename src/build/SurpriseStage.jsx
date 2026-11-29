@@ -8,7 +8,7 @@ import './BuildStage.css'
 
 // surpriseId: surpriza nouă; earlier: surprizele câștigate înainte (stau deja în casă).
 // builtBefore / built: exercițiile puse pe casă înainte și după finalul seriei.
-// onStatus('ready' | 'failed'), onLanded(): când surpriza a ajuns în casă.
+// onStatus('ready' | 'failed'), onModelLoaded({ steps, pieces }), onLanded(): când surpriza a ajuns în casă.
 export default function SurpriseStage({
   set,
   surpriseId,
@@ -18,7 +18,7 @@ export default function SurpriseStage({
   placing,
   label,
   onStatus,
-  onStepsKnown,
+  onModelLoaded,
   onLanded,
 }) {
   const containerRef = useRef(null)
@@ -41,7 +41,7 @@ export default function SurpriseStage({
         if (cancelled || !info) return
         const count = viewer.markSurprises(set.surprises.map((s) => s.submodel))
         stepCountRef.current = count
-        onStepsKnown?.(count)
+        onModelLoaded?.({ steps: count, pieces: info.pieceCount })
         viewer.showRegular(stepsForSolved(builtBefore, count, set.exercises))
         viewer.revealSurprises(earlier.map(submodel))
         viewer.showSurpriseAlone(submodel(surpriseId))

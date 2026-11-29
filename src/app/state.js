@@ -1,12 +1,31 @@
 // Starea aplicației: progresul salvat + ecranul curent. Reducer pur, ușor de testat.
 import { getSet, getTopic, isAvailableGrade } from '../catalog/catalog.js'
-import { setProgressOf } from '../storage/progress.js'
+import { emptySetProgress, setProgressOf } from '../storage/progress.js'
 import { newSession, sessionReducer } from './session.js'
 
-export const SCREENS = ['grade', 'set', 'topic', 'continue', 'exercises', 'surprise', 'seriesSummary']
+export const SCREENS = ['grade', 'set', 'topic', 'continue', 'exercises', 'surprise', 'seriesSummary', 'houseDone']
 
 // Unde duce „Înapoi” de pe fiecare ecran.
-const BACK = { set: 'grade', topic: 'set', exercises: 'continue', surprise: 'continue', seriesSummary: 'continue' }
+const BACK = {
+  set: 'grade',
+  topic: 'set',
+  exercises: 'continue',
+  surprise: 'continue',
+  seriesSummary: 'continue',
+  houseDone: 'continue',
+}
+
+// Setul e construit complet (toate exercițiile rezolvate).
+export function isSetComplete(progress, setId) {
+  const set = getSet(setId)
+  return Boolean(set) && setProgressOf(progress, setId).exercisesDone >= set.exercises
+}
+
+// Se mai poate porni o serie nouă pe setul ales? Nu, dacă e terminat. O serie deja începută
+// (ex. ultimul exercițiu rezolvat, dar fără „Continuă”) se poate relua mereu, ca să se termine.
+export function hasUnfinishedSeries(progress) {
+  return progress.currentSeries?.setId === progress.selection.setId
+}
 
 export function hasCompleteSelection({ selection }) {
   return (
@@ -27,7 +46,7 @@ export function initialState(progress) {
     progress: cleaned,
     screen: hasCompleteSelection(cleaned) ? 'continue' : 'grade',
     lastSeries: null, // seria abia terminată, pentru surpriză și rezumat
-    stepCounts: {}, // pașii obișnuiți ai fiecărui set, aflați după încărcarea modelului 3D
+    models: {}, // pentru fiecare set, după încărcarea modelului 3D: { steps (obișnuiți), pieces }
   }
 }
 
@@ -86,13 +105,22 @@ const addOnce = (list, id) => (id && !list.includes(id) ? [...list, id] : list)
 
 // Finalul seriei: piesele rămase în cutie se pun automat, iar seriile 1–3 deblochează o surpriză
 // (salvată imediat, ca să nu se piardă dacă Sof închide browserul pe ecranul surprizei).
+// Statisticile seriei se adună la ale setului; ultima serie duce la casa terminată.
 function finishSeries(state, progress, series) {
+  const set = getSet(series.setId)
   const before = setProgressOf(progress, series.setId)
-  const surprise = getSet(series.setId).surprises[before.seriesDone] ?? null
+  const surprise = set.surprises[before.seriesDone] ?? null
+  const complete = before.exercisesDone >= set.exercises
   const next = updateSet(progress, series.setId, (p) => ({
     seriesDone: p.seriesDone + 1,
     built: p.exercisesDone,
-    surprises: addOnce(p.surprises ?? [], surprise?.id),
+    surprises: addOnce(p.surprises, surprise?.id),
+    stats: {
+      solved: p.stats.solved + series.results.length,
+      firstTry: p.stats.firstTry + series.results.filter((r) => r.firstTry).length,
+      activeMs: p.stats.activeMs + (series.activeMs ?? 0),
+    },
+    completed: p.completed + (complete ? 1 : 0),
   }))
   const lastSeries = {
     ...series,
@@ -104,8 +132,25 @@ function finishSeries(state, progress, series) {
   return {
     ...state,
     progress: { ...next, currentSeries: null },
-    screen: surprise ? 'surprise' : 'seriesSummary',
+    screen: complete ? 'houseDone' : surprise ? 'surprise' : 'seriesSummary',
     lastSeries,
+  }
+}
+
+// „Construiește-o din nou”: casa pornește de la zero. Rămân statisticile pe skill-uri
+// și numărul de case terminate.
+function rebuildSet(state, setId) {
+  if (!getSet(setId)?.available) return state
+  const { completed } = setProgressOf(state.progress, setId)
+  const currentSeries = state.progress.currentSeries?.setId === setId ? null : state.progress.currentSeries
+  return {
+    ...state,
+    screen: 'continue',
+    progress: {
+      ...state.progress,
+      sets: { ...state.progress.sets, [setId]: { ...emptySetProgress(), completed } },
+      currentSeries,
+    },
   }
 }
 
@@ -119,14 +164,26 @@ export function reducer(state, action) {
 
     case 'chooseTopic': {
       if (!getTopic(action.chapterId)?.available) return state
+      // Pe o casă terminată nu mai pornesc serii; capitolul ales se ține minte pentru data viitoare.
+      // Dacă ultima serie e încă deschisă, Sof o termină (cu orice capitol ar fi fost).
+      if (isSetComplete(state.progress, state.progress.selection.setId)) {
+        const screen = hasUnfinishedSeries(state.progress) ? 'exercises' : 'continue'
+        return withSelection(state, { chapterId: action.chapterId }, screen)
+      }
       const next = withSelection(state, { chapterId: action.chapterId }, 'exercises')
       return { ...next, progress: ensureSeries(next.progress, action.seed) }
     }
 
     case 'start':
-      return hasCompleteSelection(state.progress)
-        ? { ...state, screen: 'exercises', progress: ensureSeries(state.progress, action.seed) }
-        : state
+      if (!hasCompleteSelection(state.progress)) return state
+      // Pe o casă terminată, doar seria deschisă se reia (ensureSeries ar porni alta la alt capitol).
+      if (isSetComplete(state.progress, state.progress.selection.setId)) {
+        return hasUnfinishedSeries(state.progress) ? { ...state, screen: 'exercises' } : state
+      }
+      return { ...state, screen: 'exercises', progress: ensureSeries(state.progress, action.seed) }
+
+    case 'rebuildSet':
+      return rebuildSet(state, state.progress.selection.setId)
 
     case 'session':
       return applySession(state, action.action)
@@ -138,9 +195,11 @@ export function reducer(state, action) {
       return { ...state, progress: updateSet(state.progress, setId, (p) => ({ built: p.exercisesDone })) }
     }
 
-    case 'stepsKnown':
-      if (state.stepCounts[action.setId] === action.count) return state
-      return { ...state, stepCounts: { ...state.stepCounts, [action.setId]: action.count } }
+    case 'modelLoaded': {
+      const known = state.models[action.setId]
+      if (known?.steps === action.steps && known?.pieces === action.pieces) return state
+      return { ...state, models: { ...state.models, [action.setId]: { steps: action.steps, pieces: action.pieces } } }
+    }
 
     case 'goTo':
       return SCREENS.includes(action.screen) ? { ...state, screen: action.screen } : state

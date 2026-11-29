@@ -8,8 +8,8 @@ Revenire:      Continuă ──────────────────�
 
 ④ Exerciții (o serie = 20):
      răspuns corect → piese în cutie → „Construiește!” → piesele aterizează pe casă
-După 20:  ⑤ Surpriză (full screen) → „Pune-o în casă” → ⑥ Rezumatul seriei
-După 80:  ⑦ Casa terminată
+După 20, 40, 60:  ⑤ Surpriză (full screen) → „Pune-o în casă” → ⑥ Rezumatul seriei
+După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi casa / Construiește-o din nou)
 ```
 
 ## ① Clasa
@@ -37,6 +37,10 @@ După 80:  ⑦ Casa terminată
 - „Bună, Sof!”, imaginea casei în starea de acum, progresul și un buton mare **Continuă**.
 - Linkuri mici: **Schimbă subiectul** (→ ③) și **Schimbă setul** (→ ②).
 - Scopul: primul exercițiu la un singur clic distanță, în fiecare zi.
+- **Casa gata** (80/80): „Casa e gata!” (+ „Ai terminat-o de N ori” de la a doua oară),
+  butonul **Vezi casa** (→ ⑦) și linkul **Construiește-o din nou** (cu confirmare: casa pornește
+  de la zero; skill-urile și numărul de case terminate rămân). Pe o casă gata nu mai pornesc
+  serii noi; doar o serie deja deschisă (ex. ultimul exercițiu rezolvat, fără „Continuă”) se termină.
 
 ## ④ Exerciții
 
@@ -67,7 +71,7 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
   casa crește. Apoi **„Continuă”** → ⑥.
 - Surpriza se salvează în momentul în care se termină seria: un reload pe ecranul ăsta duce la
   „Continuă”, iar surpriza e deja în casă.
-- După seria 4 nu e surpriză: casa completă e ⑦ (PR D); până atunci, direct la ⑥.
+- După seria 4 nu e surpriză: se merge direct la ⑦ (fără rezumatul seriei 4).
 
 ## ⑥ Rezumatul seriei
 
@@ -75,13 +79,17 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
   „Foarte bine!”, „Ai reușit!”), fanfară, confetti dacă n-a fost surpriză înainte.
 - 3 carduri cu count-up: **pași câștigați**, **% din prima**, **timp de lucru**
   (timpul dintre acțiuni; o pauză contează cel mult 2 minute).
-- **Încă o serie** sau **Gata pe azi** (după seria 4, doar „Gata pe azi”).
+- **Încă o serie** sau **Gata pe azi**.
 
 ## ⑦ Casa terminată (după 80 de exerciții)
 
-- Casa completă, **rotire de sărbătoare** și confetti.
-- **„Vezi cum ai construit-o”**: reluarea construcției în ~10 secunde.
-- Statisticile întregului set.
+- Casa completă, cu toate surprizele la locurile lor, **rotire de sărbătoare**, confetti și
+  sunet de sărbătoare (fanfara + sclipici). Casa în stânga, restul în dreapta.
+- „Ai construit Casa modernă!” și 3 carduri cu count-up pe **tot setul**: **piese** (numărul real
+  din model), **% din prima**, **timp de lucru** (în ore și minute peste o oră).
+- **„Vezi cum ai construit-o”**: reluarea construcției în ~10 secunde, cu camera fixă pe casa
+  completă; fiecare surpriză zboară în casă când reluarea ajunge la finalul seriei ei.
+- **Gata** → Continuă. ⑦ se poate redeschide oricând din Continuă („Vezi casa”).
 - Mai târziu: o **diplomă** („Sof a construit Casa modernă!”, cu data) de descărcat sau printat.
 
 ## Ordinea de construire (PR-uri)
@@ -91,4 +99,4 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 | A ✅ | ①, ②, ③, Continuă (+ ecran temporar în locul exercițiilor) |
 | B ✅ | ④ Exerciții, cutia cu piese, sunete, ieșirea din serie (+ final de serie temporar) |
 | C ✅ | ⑤ Surpriza, ⑥ Rezumatul seriei (+ camera pe piesele construite, strălucirea pieselor din prima) |
-| D | ⑦ Casa terminată |
+| D ✅ | ⑦ Casa terminată, Continuă pentru casa gata („Construiește-o din nou”) |

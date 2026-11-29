@@ -17,11 +17,21 @@ export function defaultProgress() {
 }
 
 // exercisesDone = exerciții rezolvate pentru acest set; built = câte dintre ele sunt puse pe casă.
+// stats = totalul seriilor terminate (pentru ecranul casei terminate);
+// completed = de câte ori a fost terminat setul (rămâne și după „Construiește-o din nou”).
 export function emptySetProgress() {
-  return { exercisesDone: 0, built: 0, seriesDone: 0, surprises: [] }
+  return {
+    exercisesDone: 0,
+    built: 0,
+    seriesDone: 0,
+    surprises: [],
+    stats: { solved: 0, firstTry: 0, activeMs: 0 },
+    completed: 0,
+  }
 }
 
-export const setProgressOf = (progress, setId) => progress.sets[setId] ?? emptySetProgress()
+// Progresul salvat înainte să existe un câmp nou primește valoarea implicită.
+export const setProgressOf = (progress, setId) => ({ ...emptySetProgress(), ...progress.sets[setId] })
 
 // Citește progresul; la orice problemă (lipsă, JSON stricat, altă versiune) pornește curat.
 export function loadProgress(storage = globalThis.localStorage) {

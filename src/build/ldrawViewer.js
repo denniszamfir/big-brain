@@ -8,6 +8,8 @@
 //   viewer.revealSurprises([...nume])               // surprizele deja câștigate stau în casă
 //   viewer.showSurpriseAlone(nume)                  // doar surpriza, rotindu-se (ecranul surprizei)
 //   const ms = viewer.placeSurprise(nume, k)         // surpriza zboară în casă (k pași construiți)
+//   viewer.celebrate(true)                          // rotirea de sărbătoare (casa terminată)
+//   await viewer.replay({ surprisesAt })            // reluarea construcției în ~10 s
 //   viewer.dispose()
 
 import * as THREE from 'three'
@@ -15,7 +17,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js'
 import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js'
-import { DISTANCE_PER_RADIUS, frameFor } from './framing.js'
+import { cameraDistance, frameFor } from './framing.js'
 import { landingShift } from './landing.js'
 import { regularSteps, stepLimit } from './steps.js'
 
@@ -29,6 +31,9 @@ const SPARKLE_MAX = 120
 const FLIGHT_MS = 1100 // zborul surprizei în casă
 const HOP_MS = 600 // surpriza urcă la locul ei când casa crește
 const SPIN_PER_MS = 0.0012 // rotirea surprizei pe ecranul ei (radiani pe ms)
+const CELEBRATE_SPEED = 1.5 // rotirea de sărbătoare (OrbitControls: 2 = o tură în ~30 s)
+const REPLAY_MS = 10000 // „Vezi cum ai construit-o”
+const REPLAY_TICK_MS = 40
 
 // ground: culoarea discului de sol de sub casă (null = fără sol, ca în spike).
 export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glow = 0xffd23f, ground = null } = {}) {
@@ -64,6 +69,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
   let alone = null // grupul cu surpriza afișată singură, care se rotește
   let lastFrame = null
   let groundDisc = null // solul de sub casă, ca surprizele puse „pe sol” să nu pară că plutesc
+  let replayTimer = null
 
   // --- redimensionare automată după container ---
   const resize = () => {
@@ -144,7 +150,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     const radius = box.getSize(new THREE.Vector3()).length() * 0.5
     modelRadius = radius
     controls.target.copy(center)
-    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(radius * DISTANCE_PER_RADIUS).add(center)
+    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(cameraDistance(radius, camera.aspect)).add(center)
     camera.near = radius / 100
     camera.far = radius * 20
     camera.updateProjectionMatrix()
@@ -189,8 +195,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
   }
 
   // Schimbă doar ce se vede (fără animații); întoarce pasul de dinainte.
-  function applyStep(step) {
-    finishAnimations()
+  // Cu `keepAnimations`, piesele care încă se așază își termină căderea (la reluarea construcției).
+  function applyStep(step, keepAnimations = false) {
+    if (!keepAnimations) finishAnimations()
     const last = model.userData.numBuildingSteps - 1
     const previous = currentStep
     currentStep = Math.max(-1, Math.min(step, last))
@@ -211,11 +218,12 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   // Camera se uită la piesele vizibile (vezi framing.js). Păstrăm direcția din care privește Sof,
   // schimbăm doar punctul privit și distanța; cu { animate }, lin.
-  function frameVisible({ animate = false } = {}) {
-    const visible = visibleBox(model)
+  // Cu { whole }, încadrează casa completă (la reluarea construcției).
+  function frameVisible({ animate = false, whole = false } = {}) {
+    const visible = whole ? fullBox : visibleBox(model)
     const frame = frameFor(visible.isEmpty() ? null : toPlain(visible), toPlain(fullBox))
     const toTarget = new THREE.Vector3(...frame.center)
-    const toDistance = frame.radius * DISTANCE_PER_RADIUS
+    const toDistance = cameraDistance(frame.radius, camera.aspect)
     if (!animate || prefersReducedMotion()) {
       cameraMove = null
       placeCamera(toTarget, toDistance)
@@ -238,7 +246,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   function updateCameraMove(now) {
     if (!cameraMove) return
-    const t = Math.min(1, (now - cameraMove.start) / CAMERA_MOVE_MS)
+    // Timpul cadrului (requestAnimationFrame) poate fi puțin înaintea lui performance.now(),
+    // deci limităm la 0: altfel camera ar da înapoi chiar după pornirea mișcării.
+    const t = Math.min(1, Math.max(0, (now - cameraMove.start) / CAMERA_MOVE_MS))
     const k = easeOutCubic(t)
     placeCamera(
       cameraMove.fromTarget.clone().lerp(cameraMove.toTarget, k),
@@ -270,11 +280,13 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
   // Arată primii `count` pași obișnuiți (fără surprize) și încadrează camera pe ei.
   // Camera se calculează înainte de cădere, pe pozițiile finale ale pieselor.
   // glowSteps: pașii obișnuiți (de la 1) câștigați din prima; piesele lor strălucesc la aterizare.
-  function showRegular(count, { animate = false, glowSteps = [] } = {}) {
+  // Opțiuni pentru reluare: keepAnimations (piesele anterioare își termină căderea) și
+  // frame: false (camera rămâne pe loc).
+  function showRegular(count, { animate = false, glowSteps = [], keepAnimations = false, frame = true } = {}) {
     if (!model || !regular) return
-    const previous = applyStep(stepLimit(regular, count))
+    const previous = applyStep(stepLimit(regular, count), keepAnimations)
     settleSurprises({ animate })
-    frameVisible({ animate })
+    if (frame) frameVisible({ animate })
     if (!animate || currentStep <= previous) return
 
     const parts = partsBetween(previous, currentStep)
@@ -398,6 +410,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   // Unde stă acum fiecare surpriză din casă (vezi landing.js); cu { animate }, urcă printr-un salt.
   function settleSurprises({ animate }) {
+    if (revealedRoots().length === 0) return // fără surprize, nimic de calculat (reluarea e mai rapidă)
     const built = collectParts(model, (p) => !p.userData.inSurprise && isRendered(p)).map((p) =>
       toPlain(new THREE.Box3().setFromObject(p)),
     )
@@ -438,7 +451,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     if (groundDisc) groundDisc.visible = false
     cameraMove = null
     const radius = box.getSize(new THREE.Vector3()).length() * 0.5
-    placeCamera(center, radius * DISTANCE_PER_RADIUS * 1.4)
+    placeCamera(center, cameraDistance(radius, camera.aspect) * 1.4)
   }
 
   function leaveAlone() {
@@ -451,7 +464,8 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   // Surpriza zboară în casă și aterizează la locul ei (sau sub el). `count` = pași obișnuiți construiți.
   // Piesele încă necăzute până la `count` cad în același timp. Întoarce durata zborului (ms).
-  function placeSurprise(name, count) {
+  // `replaying`: în reluare, piesele în cădere nu se opresc și camera rămâne pe casa completă.
+  function placeSurprise(name, count, { replaying = false } = {}) {
     const roots = rootsOf(name)
     if (!model || roots.length === 0) return 0
     leaveAlone()
@@ -459,7 +473,8 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
       root.userData.hiddenSurprise = false
       root.userData.placed = false
     })
-    showRegular(count, { animate: true }) // pune și surpriza la locul ei, apoi încadrează camera
+    // Pune și surpriza la locul ei, apoi încadrează camera.
+    showRegular(count, { animate: true, keepAnimations: replaying, frame: !replaying })
     if (prefersReducedMotion()) return 0
     roots.forEach((root) => {
       const to = root.getWorldPosition(new THREE.Vector3())
@@ -468,6 +483,66 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
       startFlight(root, from, to, FLIGHT_MS, modelRadius * 0.25)
     })
     return FLIGHT_MS
+  }
+
+  // --- casa terminată ---
+  // Rotirea de sărbătoare: camera se învârte încet în jurul casei.
+  function celebrate(on) {
+    controls.autoRotate = on && !prefersReducedMotion()
+    controls.autoRotateSpeed = CELEBRATE_SPEED
+  }
+
+  // „Vezi cum ai construit-o”: casa se reconstruiește de la zero în `durationMs`; fiecare surpriză
+  // zboară în casă când reluarea trece de pasul ei (surprisesAt: [{ name, count }]).
+  // Întoarce o promisiune care se termină odată cu reluarea.
+  function replay({ durationMs = REPLAY_MS, surprisesAt = [] } = {}) {
+    if (!model || !regular) return Promise.resolve()
+    stopReplay()
+    const total = regular.length
+    const waiting = surprisesAt.filter((s) => rootsOf(s.name).length > 0)
+    flights = []
+    waiting.forEach((s) =>
+      rootsOf(s.name).forEach((root) => {
+        root.userData.hiddenSurprise = true
+        root.userData.placed = false
+      }),
+    )
+    if (prefersReducedMotion()) {
+      waiting.forEach((s) => rootsOf(s.name).forEach((root) => (root.userData.hiddenSurprise = false)))
+      showRegular(total)
+      return Promise.resolve()
+    }
+
+    // Camera se încadrează o dată pe casa completă; casa crește în cadru, ca un time-lapse.
+    showRegular(0, { frame: false })
+    frameVisible({ animate: true, whole: true })
+    return new Promise((resolve) => {
+      const start = performance.now()
+      let shown = 0
+      const tick = () => {
+        const t = Math.min(1, (performance.now() - start) / durationMs)
+        const next = Math.round(t * total)
+        if (next > shown) {
+          shown = next
+          showRegular(shown, { animate: true, keepAnimations: true, frame: false })
+          waiting
+            .filter((s) => s.count <= shown && rootsOf(s.name)[0].userData.hiddenSurprise)
+            .forEach((s) => placeSurprise(s.name, shown, { replaying: true }))
+        }
+        if (t < 1) {
+          replayTimer = setTimeout(tick, REPLAY_TICK_MS)
+        } else {
+          replayTimer = null
+          resolve()
+        }
+      }
+      tick()
+    })
+  }
+
+  function stopReplay() {
+    clearTimeout(replayTimer)
+    replayTimer = null
   }
 
   function startFlight(obj, from, to, duration, arc) {
@@ -531,6 +606,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   function dispose() {
     disposed = true
+    stopReplay()
     animations = []
     glows.forEach(endGlow)
     glows = []
@@ -559,6 +635,8 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     revealSurprises,
     showSurpriseAlone,
     placeSurprise,
+    celebrate,
+    replay,
     dispose,
   }
 }

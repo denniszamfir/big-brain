@@ -57,8 +57,8 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 src/
   App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
   app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie
-  screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, Surprise, SeriesSummary)
-                + Screen.css
+  screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, Surprise, SeriesSummary,
+                HouseDone) + Screen.css
   components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
                 FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
                 icons (fiecare cu CSS-ul ei)

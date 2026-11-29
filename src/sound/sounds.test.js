@@ -17,7 +17,7 @@ describe('sunetele', () => {
     setSoundEnabled(true)
   })
 
-  it('sclipiciul și fanfara cântă note cu sunetul pornit și tac cu el oprit', () => {
+  it('sclipiciul, fanfara și sărbătoarea cântă note cu sunetul pornit și tac cu el oprit', () => {
     let notes = 0
     const fakeContext = class {
       currentTime = 0
@@ -36,11 +36,14 @@ describe('sunetele', () => {
       setSoundEnabled(true)
       sounds.sparkle()
       sounds.fanfare()
-      expect(notes).toBeGreaterThanOrEqual(8)
+      expect(notes).toBe(5 + 6)
+      sounds.celebrate()
+      expect(notes).toBe(2 * (5 + 6))
       const before = notes
       setSoundEnabled(false)
       sounds.sparkle()
       sounds.fanfare()
+      sounds.celebrate()
       expect(notes).toBe(before)
     } finally {
       delete globalThis.AudioContext
