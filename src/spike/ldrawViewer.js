@@ -1,0 +1,233 @@
+// Viewer 3D pentru modele LDraw, fără React, ca să poată fi refolosit oriunde.
+// Folosire:
+//   const viewer = createLDrawViewer(containerElement, { onFps: (fps) => … })
+//   const info = await viewer.load('/models/model.mpd')
+//   viewer.setStep(n, { animate: true })
+//   viewer.dispose()
+
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js'
+import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js'
+
+const ANIM_DURATION_MS = 450
+const MAX_STAGGER_TOTAL_MS = 600
+
+export function createLDrawViewer(container, { onFps } = {}) {
+  // --- scena, camera, renderer ---
+  const renderer = new THREE.WebGLRenderer({ antialias: true })
+  renderer.setPixelRatio(window.devicePixelRatio)
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  container.appendChild(renderer.domElement)
+
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(0xeef3f6)
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+
+  const camera = new THREE.PerspectiveCamera(45, 1, 1, 20000)
+  const controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+
+  let model = null
+  let disposed = false
+  let loadToken = 0
+  let currentStep = -1
+  let modelRadius = 1
+  let animations = [] // { obj, fromPos, toPos, toScale, start }
+
+  // --- redimensionare automată după container ---
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = container
+    if (!w || !h) return
+    renderer.setSize(w, h)
+    camera.aspect = w / h
+    camera.updateProjectionMatrix()
+  }
+  const resizeObserver = new ResizeObserver(resize)
+  resizeObserver.observe(container)
+  resize()
+
+  // Măsurăm FPS: câte cadre s-au desenat în ultima jumătate de secundă.
+  let frames = 0
+  let fpsWindowStart = performance.now()
+
+  renderer.setAnimationLoop((now) => {
+    updateAnimations(now)
+    controls.update()
+    renderer.render(scene, camera)
+
+    frames++
+    const elapsed = now - fpsWindowStart
+    if (elapsed >= 500) {
+      onFps?.(Math.round((frames * 1000) / elapsed))
+      frames = 0
+      fpsWindowStart = now
+    }
+  })
+
+  // --- încărcare model ---
+  async function load(url) {
+    const token = ++loadToken
+    const start = performance.now()
+
+    const loader = new LDrawLoader()
+    loader.setConditionalLineMaterial(LDrawConditionalLineMaterial)
+    const group = await loader.loadAsync(url)
+
+    // Între timp s-a cerut alt model sau viewer-ul a fost închis: aruncăm rezultatul.
+    if (disposed || token !== loadToken) {
+      disposeObject(group)
+      return null
+    }
+
+    if (model) {
+      scene.remove(model)
+      disposeObject(model)
+    }
+    model = group
+    // LDraw are axa Y în jos; rotim 180° ca modelul să stea drept.
+    model.rotation.x = Math.PI
+    scene.add(model)
+    frameCamera()
+    // Pornim cu modelul complet construit, ca să se vadă ce s-a încărcat.
+    setStep(model.userData.numBuildingSteps - 1)
+
+    return {
+      loadMs: Math.round(performance.now() - start),
+      pieceCount: countPieces(model),
+      numSteps: model.userData.numBuildingSteps ?? 1,
+    }
+  }
+
+  // Încadrează camera pe tot modelul.
+  function frameCamera() {
+    model.updateMatrixWorld(true)
+    const box = new THREE.Box3().setFromObject(model)
+    const center = box.getCenter(new THREE.Vector3())
+    const radius = box.getSize(new THREE.Vector3()).length() * 0.5
+    modelRadius = radius
+    controls.target.copy(center)
+    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(radius * 2.4).add(center)
+    camera.near = radius / 100
+    camera.far = radius * 20
+    camera.updateProjectionMatrix()
+    controls.update()
+  }
+
+  // Arată doar piesele până la pasul `step` inclusiv. -1 = nimic construit.
+  // Cu { animate: true } și pas înainte, piesele noi „cad” la locul lor.
+  // Întoarce durata (ms) a actualizării, ca măsurătoare.
+  function setStep(step, { animate = false } = {}) {
+    if (!model) return 0
+    const start = performance.now()
+    finishAnimations()
+
+    const last = model.userData.numBuildingSteps - 1
+    const previous = currentStep
+    currentStep = Math.max(-1, Math.min(step, last))
+    model.traverse((obj) => {
+      if (obj.isGroup) obj.visible = obj.userData.buildingStep <= currentStep
+    })
+
+    if (animate && currentStep > previous) {
+      const newParts = collectParts(model, (p) => p.userData.buildingStep > previous && p.userData.buildingStep <= currentStep)
+      startDropAnimations(newParts)
+    }
+    return performance.now() - start
+  }
+
+  // Pentru fiecare piesă nouă: pornește deasupra (în coordonatele lumii) și coboară la locul ei.
+  function startDropAnimations(parts) {
+    const now = performance.now()
+    const stagger = parts.length > 1 ? Math.min(60, MAX_STAGGER_TOTAL_MS / parts.length) : 0
+    const dropHeight = modelRadius * 0.25
+    model.updateMatrixWorld(true)
+
+    parts.forEach((obj, i) => {
+      const toPos = obj.position.clone()
+      const toScale = obj.scale.clone()
+      // Punctul „deasupra” e calculat în lume și convertit în sistemul de coordonate al părintelui,
+      // pentru că modelul e rotit și piesele pot sta în sub-modele rotite.
+      const worldTarget = obj.getWorldPosition(new THREE.Vector3())
+      const worldStart = worldTarget.clone().add(new THREE.Vector3(0, dropHeight, 0))
+      const fromPos = obj.parent.worldToLocal(worldStart)
+
+      obj.position.copy(fromPos)
+      obj.scale.copy(toScale).multiplyScalar(0.6)
+      animations.push({ obj, fromPos, toPos, toScale, start: now + i * stagger })
+    })
+  }
+
+  function updateAnimations(now) {
+    if (animations.length === 0) return
+    animations = animations.filter((a) => {
+      const t = Math.min(1, Math.max(0, (now - a.start) / ANIM_DURATION_MS))
+      a.obj.position.lerpVectors(a.fromPos, a.toPos, easeOutCubic(t))
+      a.obj.scale.copy(a.toScale).multiplyScalar(0.6 + 0.4 * easeOutBack(t))
+      return t < 1
+    })
+  }
+
+  // Duce imediat la final animațiile în curs (ex. când utilizatorul apasă rapid de mai multe ori).
+  function finishAnimations() {
+    animations.forEach((a) => {
+      a.obj.position.copy(a.toPos)
+      a.obj.scale.copy(a.toScale)
+    })
+    animations = []
+  }
+
+  function dispose() {
+    disposed = true
+    animations = []
+    renderer.setAnimationLoop(null)
+    resizeObserver.disconnect()
+    controls.dispose()
+    if (model) disposeObject(model)
+    scene.environment?.dispose()
+    pmrem.dispose()
+    renderer.dispose()
+    renderer.domElement.remove()
+  }
+
+  return { load, setStep, dispose }
+}
+
+// O „piesă” = un grup de tip Part. Nu numărăm piesele aflate în interiorul altei piese.
+function isPart(obj) {
+  return obj.isGroup && (obj.userData.type === 'Part' || obj.userData.type === 'Unofficial_Part')
+}
+
+// Toate piesele (fără cele din interiorul altor piese) care respectă condiția.
+function collectParts(root, predicate = () => true) {
+  const parts = []
+  const visit = (obj) => {
+    if (isPart(obj)) {
+      if (predicate(obj)) parts.push(obj)
+      return
+    }
+    obj.children.forEach(visit)
+  }
+  visit(root)
+  return parts
+}
+
+function countPieces(root) {
+  return collectParts(root).length
+}
+
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3)
+
+const easeOutBack = (t) => {
+  const c1 = 1.70158
+  const c3 = c1 + 1
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2)
+}
+
+function disposeObject(root) {
+  root.traverse((obj) => {
+    obj.geometry?.dispose()
+  })
+}
