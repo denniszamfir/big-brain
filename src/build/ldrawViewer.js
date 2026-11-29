@@ -2,7 +2,9 @@
 // Folosire:
 //   const viewer = createLDrawViewer(containerElement, { onFps: (fps) => … })
 //   const info = await viewer.load('/models/model.mpd')
-//   viewer.setStep(n, { animate: true })
+//   viewer.setStep(n, { animate: true })           // toate piesele până la pasul n (spike)
+//   const count = viewer.markSurprises([...nume])   // ascunde surprizele, întoarce nr. de pași obișnuiți
+//   viewer.showRegular(k, { animate: true })        // primii k pași obișnuiți (aplicația)
 //   viewer.dispose()
 
 import * as THREE from 'three'
@@ -10,11 +12,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js'
 import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js'
+import { regularSteps, stepLimit } from './steps.js'
 
 const ANIM_DURATION_MS = 450
 const MAX_STAGGER_TOTAL_MS = 600
 
-export function createLDrawViewer(container, { onFps } = {}) {
+export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = {}) {
   // --- scena, camera, renderer ---
   const renderer = new THREE.WebGLRenderer({ antialias: true })
   renderer.setPixelRatio(window.devicePixelRatio)
@@ -22,7 +25,7 @@ export function createLDrawViewer(container, { onFps } = {}) {
   container.appendChild(renderer.domElement)
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0xeef3f6)
+  scene.background = new THREE.Color(background)
   const pmrem = new THREE.PMREMGenerator(renderer)
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
 
@@ -34,6 +37,7 @@ export function createLDrawViewer(container, { onFps } = {}) {
   let disposed = false
   let loadToken = 0
   let currentStep = -1
+  let regular = null // pașii obișnuiți (fără surprize), după markSurprises
   let modelRadius = 1
   let animations = [] // { obj, fromPos, toPos, toScale, start }
 
@@ -128,14 +132,41 @@ export function createLDrawViewer(container, { onFps } = {}) {
     const previous = currentStep
     currentStep = Math.max(-1, Math.min(step, last))
     model.traverse((obj) => {
-      if (obj.isGroup) obj.visible = obj.userData.buildingStep <= currentStep
+      // O surpriză ascunsă rămâne ascunsă, cu tot ce conține, indiferent de pas.
+      if (obj.isGroup) obj.visible = obj.userData.buildingStep <= currentStep && !obj.userData.hiddenSurprise
     })
 
     if (animate && currentStep > previous) {
-      const newParts = collectParts(model, (p) => p.userData.buildingStep > previous && p.userData.buildingStep <= currentStep)
+      const newParts = collectParts(
+        model,
+        (p) => p.userData.buildingStep > previous && p.userData.buildingStep <= currentStep && !p.userData.inSurprise,
+      )
       startDropAnimations(newParts)
     }
     return performance.now() - start
+  }
+
+  // Ascunde sub-modelele-surpriză (după nume) și întoarce câți pași obișnuiți rămân.
+  function markSurprises(names) {
+    if (!model) return 0
+    const wanted = names.map((name) => name.toLowerCase())
+    model.traverse((obj) => {
+      if (!obj.isGroup || !wanted.some((name) => obj.name.toLowerCase().endsWith(name))) return
+      obj.userData.hiddenSurprise = true
+      obj.traverse((inner) => {
+        inner.userData.inSurprise = true
+      })
+    })
+    regular = regularSteps(
+      collectParts(model).map((p) => ({ step: p.userData.buildingStep, inSurprise: Boolean(p.userData.inSurprise) })),
+    )
+    return regular.length
+  }
+
+  // Arată primii `count` pași obișnuiți (fără surprize).
+  function showRegular(count, { animate = false } = {}) {
+    if (!model || !regular) return 0
+    return setStep(stepLimit(regular, count), { animate })
   }
 
   // Pentru fiecare piesă nouă: pornește deasupra (în coordonatele lumii) și coboară la locul ei.
@@ -192,7 +223,7 @@ export function createLDrawViewer(container, { onFps } = {}) {
     renderer.domElement.remove()
   }
 
-  return { load, setStep, dispose }
+  return { load, setStep, markSurprises, showRegular, dispose }
 }
 
 // O „piesă” = un grup de tip Part. Nu numărăm piesele aflate în interiorul altei piese.

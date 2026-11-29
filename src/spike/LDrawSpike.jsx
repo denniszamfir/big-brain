@@ -1,6 +1,6 @@
 // Pagina de test a spike-ului LDraw: afișează un model 3D și îl construiește pas cu pas.
 import { useEffect, useRef, useState } from 'react'
-import { createLDrawViewer } from './ldrawViewer.js'
+import { createLDrawViewer } from '../build/ldrawViewer.js'
 import './LDrawSpike.css'
 
 // Câte exerciții are un set în conceptul big-brain (3–4 serii de 20).
