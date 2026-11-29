@@ -218,8 +218,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   // Camera se uită la piesele vizibile (vezi framing.js). Păstrăm direcția din care privește Sof,
   // schimbăm doar punctul privit și distanța; cu { animate }, lin.
-  function frameVisible({ animate = false } = {}) {
-    const visible = visibleBox(model)
+  // Cu { whole }, încadrează casa completă (la reluarea construcției).
+  function frameVisible({ animate = false, whole = false } = {}) {
+    const visible = whole ? fullBox : visibleBox(model)
     const frame = frameFor(visible.isEmpty() ? null : toPlain(visible), toPlain(fullBox))
     const toTarget = new THREE.Vector3(...frame.center)
     const toDistance = frame.radius * DISTANCE_PER_RADIUS
@@ -245,7 +246,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   function updateCameraMove(now) {
     if (!cameraMove) return
-    const t = Math.min(1, (now - cameraMove.start) / CAMERA_MOVE_MS)
+    // Timpul cadrului (requestAnimationFrame) poate fi puțin înaintea lui performance.now(),
+    // deci limităm la 0: altfel camera ar da înapoi chiar după pornirea mișcării.
+    const t = Math.min(1, Math.max(0, (now - cameraMove.start) / CAMERA_MOVE_MS))
     const k = easeOutCubic(t)
     placeCamera(
       cameraMove.fromTarget.clone().lerp(cameraMove.toTarget, k),
@@ -277,11 +280,13 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
   // Arată primii `count` pași obișnuiți (fără surprize) și încadrează camera pe ei.
   // Camera se calculează înainte de cădere, pe pozițiile finale ale pieselor.
   // glowSteps: pașii obișnuiți (de la 1) câștigați din prima; piesele lor strălucesc la aterizare.
-  function showRegular(count, { animate = false, glowSteps = [], keepAnimations = false } = {}) {
+  // Opțiuni pentru reluare: keepAnimations (piesele anterioare își termină căderea) și
+  // frame: false (camera rămâne pe loc).
+  function showRegular(count, { animate = false, glowSteps = [], keepAnimations = false, frame = true } = {}) {
     if (!model || !regular) return
     const previous = applyStep(stepLimit(regular, count), keepAnimations)
     settleSurprises({ animate })
-    frameVisible({ animate })
+    if (frame) frameVisible({ animate })
     if (!animate || currentStep <= previous) return
 
     const parts = partsBetween(previous, currentStep)
@@ -459,7 +464,8 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
 
   // Surpriza zboară în casă și aterizează la locul ei (sau sub el). `count` = pași obișnuiți construiți.
   // Piesele încă necăzute până la `count` cad în același timp. Întoarce durata zborului (ms).
-  function placeSurprise(name, count, { keepAnimations = false } = {}) {
+  // `replaying`: în reluare, piesele în cădere nu se opresc și camera rămâne pe casa completă.
+  function placeSurprise(name, count, { replaying = false } = {}) {
     const roots = rootsOf(name)
     if (!model || roots.length === 0) return 0
     leaveAlone()
@@ -467,7 +473,8 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
       root.userData.hiddenSurprise = false
       root.userData.placed = false
     })
-    showRegular(count, { animate: true, keepAnimations }) // pune și surpriza la locul ei, apoi încadrează camera
+    // Pune și surpriza la locul ei, apoi încadrează camera.
+    showRegular(count, { animate: true, keepAnimations: replaying, frame: !replaying })
     if (prefersReducedMotion()) return 0
     roots.forEach((root) => {
       const to = root.getWorldPosition(new THREE.Vector3())
@@ -506,7 +513,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
       return Promise.resolve()
     }
 
-    showRegular(0)
+    // Camera se încadrează o dată pe casa completă; casa crește în cadru, ca un time-lapse.
+    showRegular(0, { frame: false })
+    frameVisible({ animate: true, whole: true })
     return new Promise((resolve) => {
       const start = performance.now()
       let shown = 0
@@ -515,10 +524,10 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
         const next = Math.round(t * total)
         if (next > shown) {
           shown = next
-          showRegular(shown, { animate: true, keepAnimations: true })
+          showRegular(shown, { animate: true, keepAnimations: true, frame: false })
           waiting
             .filter((s) => s.count <= shown && rootsOf(s.name)[0].userData.hiddenSurprise)
-            .forEach((s) => placeSurprise(s.name, shown, { keepAnimations: true }))
+            .forEach((s) => placeSurprise(s.name, shown, { replaying: true }))
         }
         if (t < 1) {
           replayTimer = setTimeout(tick, REPLAY_TICK_MS)
