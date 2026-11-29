@@ -92,10 +92,13 @@ function applySession(state, sessionAction) {
   if (after === before) return state
 
   let progress = { ...state.progress, currentSeries: after }
-  if (before.phase !== 'correct' && after.phase === 'correct') {
+  // Un exercițiu nou rezolvat (răspuns corect sau sărit în modul de test) adaugă un rezultat.
+  if (after.results.length > before.results.length) {
     const total = getSet(after.setId).exercises
+    const result = after.results.at(-1)
     progress = updateSet(progress, after.setId, (p) => ({ exercisesDone: Math.min(total, p.exercisesDone + 1) }))
-    progress = { ...progress, skills: recordSkill(progress.skills, after.results.at(-1)) }
+    // Exercițiile sărite nu intră în statisticile pe skill-uri (pentru panoul părinților).
+    if (!result.skipped) progress = { ...progress, skills: recordSkill(progress.skills, result) }
   }
   if (after.phase === 'done') return finishSeries(state, progress, after)
   return { ...state, progress }

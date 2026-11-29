@@ -21,7 +21,8 @@ import './ExerciseScreen.css'
 // Casa 3D (three.js) se încarcă separat; până atunci se vede imaginea casei.
 const BuildStage = lazy(() => import('../build/BuildStage.jsx'))
 
-export default function ExerciseScreen({ state, dispatch }) {
+// testMode: modul de test al părintelui (app/testMode.js); tasta „=” sare exercițiul curent.
+export default function ExerciseScreen({ state, dispatch, testMode = false }) {
   const session = state.progress.currentSeries
   const [confirmExit, setConfirmExit] = useState(false)
   const [pressed, setPressed] = useState(null)
@@ -69,6 +70,10 @@ export default function ExerciseScreen({ state, dispatch }) {
       const exercise = currentExercise(session)
       if (e.key === 'Escape') return setConfirmExit(true)
       if (e.key === 'b' || e.key === 'B') return dispatch({ type: 'build' })
+      if (testMode && e.key === '=') {
+        e.preventDefault()
+        return send({ type: 'skip' })
+      }
       if (e.key === 'Enter') {
         // Fără asta, Enter ar „apăsa” și butonul cu focus (ex. ultima tastă din numpad).
         e.preventDefault()
@@ -91,7 +96,7 @@ export default function ExerciseScreen({ state, dispatch }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [session, confirmExit, dispatch])
+  }, [session, confirmExit, dispatch, testMode])
 
   if (!session) return null
 
@@ -135,6 +140,11 @@ export default function ExerciseScreen({ state, dispatch }) {
             ✕
           </button>
           <SeriesBar done={done} total={total} combo={session.combo} />
+          {testMode && (
+            <span className="exercise__test-badge" title={t('exercise.testModeHint')}>
+              {t('exercise.testMode')}
+            </span>
+          )}
           <button
             type="button"
             className="exercise__icon-btn exercise__sound"

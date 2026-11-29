@@ -73,6 +73,8 @@ export const ro = {
 
   // Ecranul de exerciții
   'exercise.exit': 'Ieși din serie',
+  'exercise.testMode': 'Test',
+  'exercise.testModeHint': 'Modul de test: tasta = sare exercițiul. Se oprește cu #test-off în adresă.',
   'exercise.check': 'Verifică',
   'exercise.hint': 'Arată un indiciu',
   'exercise.hintTitle': 'Indiciu',

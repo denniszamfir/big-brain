@@ -41,6 +41,10 @@ Fără reclame, fără monetizare, fără clasamente. Site-ul e public (link de 
 - `npm test` – testele automate (Vitest); `npm run test:watch` le rulează la fiecare salvare
 - `npm run sample -- --chapter g2.ch4 [--seed 7]` – afișează o serie de exerciții în terminal,
   ca să citim formulările (testele prind matematica, nu și gramatica ciudată)
+- **Modul de test** (doar pentru părinte): deschide aplicația cu `#test` la final (ex.
+  `…/big-brain/#test`); tasta **=** sare exercițiul curent (contează pentru casă, nu și în statisticile
+  pe skill-uri), ca să ajungi repede la surpriză/rezumat/casa terminată. Pe ecran apare „Test”.
+  Se oprește cu `#test-off`. Codul: `src/app/testMode.js` + acțiunea `skip` din `session.js`.
 - CI: `.github/workflows/ci.yml` rulează lint + teste + build la fiecare pull request
 - Datele (progres, scoruri) se țin în `localStorage`, în browser. Fără backend până nu e nevoie.
 - Construcția 3D: modele LDraw afișate cu three.js (`LDrawLoader`), pas cu pas.

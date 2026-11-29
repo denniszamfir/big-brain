@@ -37,6 +37,19 @@
   padding-top: var(--space-3);
 }
 
+/* Semnul discret al modului de test (doar pentru părinte; vezi app/testMode.js). */
+.exercise__test-badge {
+  flex: none;
+  padding: 2px var(--space-2);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .exercise__icon-btn {
   display: grid;
   place-items: center;

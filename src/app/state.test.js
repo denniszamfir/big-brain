@@ -29,6 +29,24 @@ function solve(state, { next = true } = {}) {
 
 const house = (state) => setProgressOf(state.progress, '31153')
 
+describe('modul de test: sări', () => {
+  it('20 de sărituri: casa crește, apare surpriza, dar statisticile pe skill-uri rămân curate', () => {
+    let state = complete()
+    for (let i = 0; i < 20; i++) state = reducer(state, { type: 'session', action: { type: 'skip' } })
+    expect(state.screen).toBe('surprise')
+    expect(house(state)).toMatchObject({ exercisesDone: 20, built: 20, seriesDone: 1, surprises: ['woman'] })
+    expect(house(state).stats).toMatchObject({ solved: 20, firstTry: 0 })
+    expect(state.progress.skills).toEqual({})
+  })
+
+  it('un exercițiu rezolvat normal, apoi „=”: se numără o singură dată', () => {
+    const solved = solve(complete(), { next: false })
+    const skipped = reducer(solved, { type: 'session', action: { type: 'skip' } })
+    expect(house(skipped).exercisesDone).toBe(1)
+    expect(skipped.progress.currentSeries.index).toBe(1)
+  })
+})
+
 describe('seria și progresul', () => {
   it('alegerea subiectului pornește o serie nouă', () => {
     const state = complete()
