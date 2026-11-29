@@ -1,5 +1,7 @@
 // Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr sau problemă.
-// `answerText` apare în locul gol al calculului (sau „?” dacă e gol).
+// `answerText` apare în locul gol al calculului (sau „?” dacă e gol). Când răspunsul e un număr
+// (`numeric`) și exercițiul nu are loc gol (ex. succesorul, rotunjirea, o problemă), apare un câmp
+// de răspuns sub exercițiu, ca Sof să vadă ce tastează.
 import { t } from '../i18n/index.js'
 import './ExerciseBody.css'
 
@@ -14,7 +16,23 @@ function Slot({ text, shake }) {
   )
 }
 
-export default function ExerciseBody({ body, answerText, choiceText, shake }) {
+// Doar calculele au un loc gol (`null`) pentru răspuns.
+const hasSlot = (body) => body.kind === 'expr' && body.tokens.includes(null)
+
+export default function ExerciseBody({ body, answerText, choiceText, shake, numeric = false }) {
+  const content = <BodyContent body={body} answerText={answerText} choiceText={choiceText} shake={shake} />
+  if (!numeric || hasSlot(body)) return content
+  return (
+    <div className="body-with-answer">
+      {content}
+      <p className="body-expr body-answer">
+        <Slot text={answerText} shake={shake} />
+      </p>
+    </div>
+  )
+}
+
+function BodyContent({ body, answerText, choiceText, shake }) {
   switch (body.kind) {
     case 'expr':
       return (
