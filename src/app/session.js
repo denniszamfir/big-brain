@@ -5,10 +5,14 @@
 // - prima greșeală → primul pas din indiciu; de la a doua → toți pașii;
 // - nu treci mai departe până nu răspunzi corect;
 // - „N la rând” crește doar la răspunsuri corecte din prima, fără indiciu.
+//
+// Timpul de lucru (`activeMs`): acțiunile vin cu `at` (ms), iar reducerul adună timpul dintre ele.
+// O pauză lungă (Sof a plecat, a închis laptopul) contează cel mult IDLE_CAP_MS.
 import { checkAnswer } from '../exercises/check.js'
 import { buildSeries } from '../exercises/series.js'
 
 const MAX_DIGITS = 4
+export const IDLE_CAP_MS = 2 * 60 * 1000
 
 // Exercițiile seriei se reconstruiesc din seed (nu se salvează); le ținem minte.
 const seriesCache = new Map()
@@ -22,14 +26,22 @@ export const currentExercise = (session) => seriesExercises(session)[session.ind
 
 const freshExercise = { input: '', choice: null, attempts: 0, hintsShown: 0, usedHint: false, phase: 'answering' }
 
-export function newSession({ seed, chapterId, setId }) {
-  return { seed: String(seed), chapterId, setId, index: 0, combo: 0, results: [], ...freshExercise }
+export function newSession({ seed, chapterId, setId, at = null }) {
+  return { seed: String(seed), chapterId, setId, index: 0, combo: 0, results: [], activeMs: 0, lastAt: at, ...freshExercise }
 }
 
 export const hasAnswer = (session) =>
   currentExercise(session).answer.kind === 'number' ? session.input.length > 0 : session.choice !== null
 
 export function sessionReducer(session, action) {
+  const after = exerciseReducer(session, action)
+  if (after === session || typeof action.at !== 'number') return after
+  // Seriile salvate înainte de cronometru nu au `activeMs`; pornesc de la 0.
+  const gap = session.lastAt == null ? 0 : Math.min(Math.max(action.at - session.lastAt, 0), IDLE_CAP_MS)
+  return { ...after, activeMs: (session.activeMs ?? 0) + gap, lastAt: action.at }
+}
+
+function exerciseReducer(session, action) {
   const exercise = currentExercise(session)
   const isNumber = exercise.answer.kind === 'number'
 

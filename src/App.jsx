@@ -29,7 +29,8 @@ const SCREEN_COMPONENTS = {
   topic: TopicScreen,
   continue: ContinueScreen,
   exercises: ExerciseScreen,
-  seriesDone: SeriesDoneScreen,
+  surprise: SeriesDoneScreen,
+  seriesSummary: SeriesDoneScreen,
 }
 
 export default function App() {

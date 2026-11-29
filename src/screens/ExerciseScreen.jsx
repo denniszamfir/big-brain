@@ -25,8 +25,9 @@ export default function ExerciseScreen({ state, dispatch }) {
   const session = state.progress.currentSeries
   const [confirmExit, setConfirmExit] = useState(false)
   const [pressed, setPressed] = useState(null)
-  const [regularStepCount, setRegularStepCount] = useState(null) // vine de la casa 3D, după încărcare
   const setForSounds = session ? getSet(session.setId) : null
+  // Câți pași obișnuiți are casa: vine de la casa 3D, după încărcare (null până atunci).
+  const regularStepCount = setForSounds ? (state.stepCounts[setForSounds.id] ?? null) : null
   const builtForSounds = setForSounds ? setProgressOf(state.progress, setForSounds.id).built : 0
 
   // Sunete la schimbarea fazei: corect (+ combo) sau „mai încearcă”. Nimic la redeschiderea seriei.
@@ -58,7 +59,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   // Tastatura: cifre, Backspace, Enter, 1–4 pentru variante, Esc pentru ieșire.
   useEffect(() => {
     if (!session || confirmExit) return undefined
-    const send = (action) => dispatch({ type: 'session', action })
+    const send = (action) => dispatch({ type: 'session', action: { ...action, at: Date.now() } })
     const flash = (key) => {
       setPressed(key)
       setTimeout(() => setPressed(null), 100)
@@ -94,7 +95,8 @@ export default function ExerciseScreen({ state, dispatch }) {
 
   if (!session) return null
 
-  const send = (action) => dispatch({ type: 'session', action })
+  // Fiecare acțiune poartă ora, pentru timpul de lucru din rezumat.
+  const send = (action) => dispatch({ type: 'session', action: { ...action, at: Date.now() } })
   const exercise = currentExercise(session)
   const total = seriesExercises(session).length
   const set = getSet(session.setId)
@@ -106,6 +108,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   // Numerele din set ale exercițiilor rezolvate din prima în seria asta (pentru strălucire).
   const firstSolvedInSeries = exercisesDone - session.results.length + 1
   const firstTry = session.results.flatMap((r, i) => (r.firstTry ? [firstSolvedInSeries + i] : []))
+  const onStepsKnown = (count) => dispatch({ type: 'stepsKnown', setId: set.id, count })
   const isNumber = exercise.answer.kind === 'number'
   const done = session.index + (session.phase === 'correct' ? 1 : 0)
   const hints = exercise.hint.slice(0, session.hintsShown).map(render)
@@ -225,7 +228,7 @@ export default function ExerciseScreen({ state, dispatch }) {
         </header>
         <div className="exercise__stage">
           <Suspense fallback={<img className="set-image" src={set.image} alt="" />}>
-            <BuildStage set={set} built={built} firstTry={firstTry} onStepsKnown={setRegularStepCount} />
+            <BuildStage set={set} built={built} firstTry={firstTry} onStepsKnown={onStepsKnown} />
           </Suspense>
         </div>
         <PieceTray

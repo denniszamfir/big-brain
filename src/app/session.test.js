@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { currentExercise, newSession, seriesExercises, sessionReducer } from './session.js'
+import { currentExercise, IDLE_CAP_MS, newSession, seriesExercises, sessionReducer } from './session.js'
 
 const run = (session, ...actions) => actions.reduce(sessionReducer, session)
 
@@ -117,5 +117,42 @@ describe('o serie', () => {
     expect(s.phase).toBe('done')
     expect(s.results).toHaveLength(20)
     expect(s.combo).toBe(20)
+  })
+})
+
+describe('timpul de lucru', () => {
+  const digit = (s, at) => sessionReducer(s, { type: 'type', digit: '1', at })
+
+  it('adună timpul dintre acțiuni, de la pornirea seriei', () => {
+    const s = newSession({ seed: 1, chapterId: 'g2.ch4', setId: '31153', at: 1000 })
+    const after = run(s, { type: 'type', digit: '1', at: 4000 }, { type: 'erase', at: 6000 })
+    expect(after.activeMs).toBe(5000)
+    expect(after.lastAt).toBe(6000)
+  })
+
+  it('o pauză lungă contează cel mult 2 minute', () => {
+    const s = numericSession()
+    const started = digit({ ...s, lastAt: 0 }, 0)
+    const afterBreak = sessionReducer(started, { type: 'erase', at: 3 * 24 * 3600 * 1000 })
+    expect(afterBreak.activeMs).toBe(IDLE_CAP_MS)
+  })
+
+  it('o acțiune fără efect nu mută ceasul', () => {
+    const s = { ...numericSession(), lastAt: 0 }
+    expect(sessionReducer(s, { type: 'retry', at: 5000 })).toBe(s)
+  })
+
+  it('o serie salvată înainte de cronometru (fără activeMs) merge mai departe', () => {
+    const { activeMs, lastAt, ...old } = numericSession()
+    expect(activeMs).toBe(0)
+    expect(lastAt).toBeNull()
+    const first = digit(old, 1000)
+    expect(first.activeMs).toBe(0)
+    expect(sessionReducer(first, { type: 'erase', at: 3000 }).activeMs).toBe(2000)
+  })
+
+  it('fără `at` (ex. în teste vechi), timpul nu se schimbă', () => {
+    const s = numericSession()
+    expect(sessionReducer(s, { type: 'type', digit: '1' }).activeMs).toBe(0)
   })
 })
