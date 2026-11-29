@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { comboFrequency, setSoundEnabled, sounds } from './sounds.js'
+import { brickNote, comboFrequency, setSoundEnabled, sounds } from './sounds.js'
 
 describe('sunetele', () => {
   it('nota de combo urcă și se oprește la o octavă', () => {
@@ -48,6 +48,48 @@ describe('sunetele', () => {
     } finally {
       delete globalThis.AudioContext
       setSoundEnabled(true)
+    }
+  })
+})
+
+describe('click-ul de cărămidă', () => {
+  it('notele urcă de la o piesă la alta, pe scara pentatonică', () => {
+    for (let i = 1; i < 6; i++) expect(brickNote(i)).toBeGreaterThan(brickNote(i - 1))
+    expect(brickNote(5)).toBeCloseTo(brickNote(0) * 2) // o octavă mai sus
+  })
+
+  it('e fin: cel mult 6 click-uri, iar notele au volum mic', () => {
+    const notes = []
+    const param = (sink) => ({ value: 0, setValueAtTime() {}, exponentialRampToValueAtTime: (v) => sink?.push(v) })
+    globalThis.AudioContext = class {
+      currentTime = 0
+      sampleRate = 8000
+      state = 'running'
+      destination = {}
+      createOscillator() {
+        return { frequency: param(), connect: (n) => n, start() {}, stop() {} }
+      }
+      createGain() {
+        return { gain: param(notes), connect: (n) => n }
+      }
+      createBuffer(_, length) {
+        return { getChannelData: () => new Float32Array(length) }
+      }
+      createBufferSource() {
+        return { connect: (n) => n, start() {} }
+      }
+      createBiquadFilter() {
+        return { frequency: {}, Q: {}, connect: (n) => n }
+      }
+    }
+    try {
+      setSoundEnabled(true)
+      sounds.build(40)
+      const peaks = notes.filter((v) => v > 0.001) // vârful fiecărei note (fără stingere)
+      expect(peaks.length).toBe(6)
+      expect(Math.max(...peaks)).toBeLessThanOrEqual(0.08)
+    } finally {
+      delete globalThis.AudioContext
     }
   })
 })
