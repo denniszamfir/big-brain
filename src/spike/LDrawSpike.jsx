@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { createLDrawViewer } from './ldrawViewer.js'
 import './LDrawSpike.css'
 
+// Câte exerciții are un set în conceptul big-brain (3–4 serii de 20).
+const EXERCISES_PER_SET = 80
+
+// Ultimul pas vizibil după `k` exerciții corecte: pașii sunt împărțiți egal pe exerciții.
+const stepAfterExercise = (k, numSteps) => Math.round((k / EXERCISES_PER_SET) * numSteps) - 1
+
 const MODELS = [
   { id: 'atst', label: 'AT-ST UCS (mare)', url: '/models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd' },
   { id: 'xwing', label: 'X-wing (mediu)', url: '/models/7140-1-X-wingFighter.mpd_Packed.mpd' },
@@ -15,6 +21,8 @@ export default function LDrawSpike() {
   // Rezultatul ultimei încărcări: { modelId, info } sau { modelId, error }.
   const [result, setResult] = useState(null)
   const [step, setStep] = useState(-1)
+  const [fps, setFps] = useState(null)
+  const [lastUpdateMs, setLastUpdateMs] = useState(null)
 
   // „Se încarcă” nu e state separat: e adevărat cât timp rezultatul nu e pentru modelul ales.
   const loading = result?.modelId !== modelId
@@ -22,9 +30,17 @@ export default function LDrawSpike() {
   const error = loading ? null : result.error
   const lastStep = info ? info.numSteps - 1 : 0
 
+  // Câte exerciții corecte corespund pasului curent (cel mai mare k cu stepAfterExercise(k) <= step).
+  let exercisesDone = 0
+  if (info) {
+    while (exercisesDone < EXERCISES_PER_SET && stepAfterExercise(exercisesDone + 1, info.numSteps) <= step) {
+      exercisesDone++
+    }
+  }
+
   // Creăm viewer-ul o singură dată și îl închidem când pagina dispare.
   useEffect(() => {
-    const viewer = createLDrawViewer(containerRef.current)
+    const viewer = createLDrawViewer(containerRef.current, { onFps: setFps })
     viewerRef.current = viewer
     return () => {
       viewer.dispose()
@@ -51,10 +67,16 @@ export default function LDrawSpike() {
     }
   }, [modelId])
 
-  function goToStep(next) {
+  function goToStep(next, { animate = false } = {}) {
     const clamped = Math.max(-1, Math.min(next, lastStep))
-    viewerRef.current?.setStep(clamped)
+    const ms = viewerRef.current?.setStep(clamped, { animate })
+    if (ms != null) setLastUpdateMs(ms)
     setStep(clamped)
+  }
+
+  // Simulează un răspuns corect: avansează la pasul corespunzător exercițiului următor.
+  function simulateCorrectAnswer() {
+    goToStep(stepAfterExercise(exercisesDone + 1, info.numSteps), { animate: true })
   }
 
   return (
@@ -81,6 +103,15 @@ export default function LDrawSpike() {
         {info && (
           <>
             <section className="spike-steps">
+              <button className="spike-primary" onClick={simulateCorrectAnswer} disabled={step >= lastStep}>
+                ✅ Simulează răspuns corect
+              </button>
+              <div className="spike-step-label">
+                Exercițiul <strong>{exercisesDone}</strong> / {EXERCISES_PER_SET}
+              </div>
+            </section>
+
+            <section className="spike-steps">
               <div className="spike-step-label">
                 Pas <strong>{step + 1}</strong> / {info.numSteps}
               </div>
@@ -96,7 +127,7 @@ export default function LDrawSpike() {
                 <button onClick={() => goToStep(step - 1)} disabled={step < 0}>
                   ◀ Pas anterior
                 </button>
-                <button onClick={() => goToStep(step + 1)} disabled={step >= lastStep}>
+                <button onClick={() => goToStep(step + 1, { animate: true })} disabled={step >= lastStep}>
                   Pas următor ▶
                 </button>
               </div>
@@ -113,6 +144,12 @@ export default function LDrawSpike() {
               <dd>{info.pieceCount}</dd>
               <dt>Pași de construcție</dt>
               <dd>{info.numSteps}</dd>
+              <dt>Pași per exercițiu</dt>
+              <dd>{(info.numSteps / EXERCISES_PER_SET).toFixed(1)}</dd>
+              <dt>FPS</dt>
+              <dd>{fps ?? '–'}</dd>
+              <dt>Actualizare pas</dt>
+              <dd>{lastUpdateMs != null ? `${lastUpdateMs.toFixed(1)} ms` : '–'}</dd>
             </dl>
           </>
         )}
