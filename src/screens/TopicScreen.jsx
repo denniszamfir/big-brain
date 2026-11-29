@@ -16,7 +16,7 @@ export default function TopicScreen({ state, dispatch }) {
         soundOn={state.progress.settings.sound}
         onToggleSound={() => dispatch({ type: 'toggleSound' })}
       />
-      <div className="card-grid">
+      <div className="card-grid card-grid--topics">
         {available.map((topic) => (
           <PickCard
             key={topic.id}

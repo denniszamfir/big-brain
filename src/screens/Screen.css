@@ -1,6 +1,8 @@
 /* Layout comun pentru ecranele de alegere. */
 .screen {
   max-width: 1120px;
+  min-height: 100svh;
+  align-content: center;
   margin: 0 auto;
   padding-block: var(--space-6) var(--space-7);
   padding-left: max(24px, env(safe-area-inset-left, 0px));
@@ -17,6 +19,17 @@
 
 .card-grid--small {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* Cele 5 capitole pe un rând pe laptop; mai puține coloane pe ecrane înguste. */
+.card-grid--topics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1000px) {
+  .card-grid--topics {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
 }
 
 .section-label {
@@ -57,7 +70,7 @@
   aspect-ratio: 16 / 9;
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 4rem;
+  font-size: 5rem;
   color: var(--primary);
 }
 
