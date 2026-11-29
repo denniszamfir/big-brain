@@ -1,5 +1,5 @@
 // ④ Exerciții: în stânga exercițiul, în dreapta casa (docs/design/flow.md).
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { currentExercise, hasAnswer, seriesExercises } from '../app/session.js'
 import { stepsForSolved } from '../build/steps.js'
 import { getSet } from '../catalog/catalog.js'
@@ -10,17 +10,21 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import ExerciseBody from '../components/ExerciseBody.jsx'
 import FeedbackSheet from '../components/FeedbackSheet.jsx'
 import Numpad from '../components/Numpad.jsx'
+import PieceTray from '../components/PieceTray.jsx'
 import SeriesBar from '../components/SeriesBar.jsx'
 import { SoundOffIcon, SoundOnIcon } from '../components/icons.jsx'
 import { render, t } from '../i18n/index.js'
 import { setProgressOf } from '../storage/progress.js'
 import './ExerciseScreen.css'
 
+// Casa 3D (three.js) se încarcă separat; până atunci se vede imaginea casei.
+const BuildStage = lazy(() => import('../build/BuildStage.jsx'))
+
 export default function ExerciseScreen({ state, dispatch }) {
   const session = state.progress.currentSeries
   const [confirmExit, setConfirmExit] = useState(false)
   const [pressed, setPressed] = useState(null)
-  const [regularStepCount] = useState(null) // vine din casa 3D, în etapa 3
+  const [regularStepCount, setRegularStepCount] = useState(null) // vine de la casa 3D, după încărcare
 
   // Tastatura: cifre, Backspace, Enter, 1–4 pentru variante, Esc pentru ieșire.
   useEffect(() => {
@@ -34,6 +38,7 @@ export default function ExerciseScreen({ state, dispatch }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const exercise = currentExercise(session)
       if (e.key === 'Escape') return setConfirmExit(true)
+      if (e.key === 'b' || e.key === 'B') return dispatch({ type: 'build' })
       if (e.key === 'Enter') {
         // Fără asta, Enter ar „apăsa” și butonul cu focus (ex. ultima tastă din numpad).
         e.preventDefault()
@@ -64,7 +69,11 @@ export default function ExerciseScreen({ state, dispatch }) {
   const exercise = currentExercise(session)
   const total = seriesExercises(session).length
   const set = getSet(session.setId)
-  const { exercisesDone } = setProgressOf(state.progress, set.id)
+  const { exercisesDone, built } = setProgressOf(state.progress, set.id)
+  const stepsAt = (solved) => stepsForSolved(solved, regularStepCount, set.exercises)
+  const pending = exercisesDone - built
+  const pendingSteps = regularStepCount ? stepsAt(exercisesDone) - stepsAt(built) : null
+  const stars = pending > 0 ? session.results.slice(-pending).filter((r) => r.firstTry).length : 0
   const isNumber = exercise.answer.kind === 'number'
   const done = session.index + (session.phase === 'correct' ? 1 : 0)
   const hints = exercise.hint.slice(0, session.hintsShown).map(render)
@@ -74,11 +83,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   if (session.phase === 'correct') {
     correctLines.push(
       regularStepCount
-        ? t('exercise.gained', {
-            steps:
-              stepsForSolved(exercisesDone, regularStepCount, set.exercises) -
-              stepsForSolved(exercisesDone - 1, regularStepCount, set.exercises),
-          })
+        ? t('exercise.gained', { steps: stepsAt(exercisesDone) - stepsAt(exercisesDone - 1) })
         : t('exercise.gainedSoon'),
     )
     if (lastResult?.firstTry) correctLines.push(t('exercise.firstTry'))
@@ -179,11 +184,24 @@ export default function ExerciseScreen({ state, dispatch }) {
       </section>
 
       <section className="exercise__build">
-        <h2 className="exercise__set">{t(`set.${set.id}`)}</h2>
+        <header className="exercise__build-head">
+          <h2 className="exercise__set">{t(`set.${set.id}`)}</h2>
+          <p className="exercise__set-progress">
+            {t('set.progress', { done: exercisesDone, total: set.exercises })}
+            {regularStepCount && ` · ${t('build.progress', { step: stepsAt(built), total: regularStepCount })}`}
+          </p>
+        </header>
         <div className="exercise__stage">
-          <img className="set-image" src={set.image} alt="" />
+          <Suspense fallback={<img className="set-image" src={set.image} alt="" />}>
+            <BuildStage set={set} built={built} onStepsKnown={setRegularStepCount} />
+          </Suspense>
         </div>
-        <p className="exercise__set-progress">{t('set.progress', { done: exercisesDone, total: set.exercises })}</p>
+        <PieceTray
+          hasPending={pending > 0}
+          pendingSteps={pendingSteps}
+          stars={stars}
+          onBuild={() => dispatch({ type: 'build' })}
+        />
       </section>
 
       <ConfirmDialog

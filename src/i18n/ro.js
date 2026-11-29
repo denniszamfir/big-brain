@@ -81,6 +81,15 @@ export const ro = {
   'exercise.exitCancel': 'Mai exersez',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
 
+  // Casa și cutia cu piese
+  'build.progress': 'Pasul {step} din {total}',
+  'tray.title': 'Cutia cu piese',
+  'tray.empty': 'Rezolvă un exercițiu și primești piese.',
+  'tray.steps': (p) => `${countNoun(p.n, { one: 'pas', many: 'pași' })} de construit`,
+  'tray.loading': 'Piese noi de construit',
+  'tray.build': 'Construiește!',
+  'tray.key': 'sau apasă B',
+
   // Final de serie (temporar, până la surpriză și rezumat)
   'seriesDone.title': 'Serie terminată!',
   'seriesDone.text': (p) =>
