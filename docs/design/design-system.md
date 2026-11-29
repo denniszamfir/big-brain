@@ -101,7 +101,7 @@ Două coloane: **exercițiul în stânga** (~1,05 fracțiuni) și **casa 3D în 
 | Seria 1 | minifigurina femeie |
 | Seria 2 | papagalul |
 | Seria 3 | minifigurina bărbat |
-| Seria 4 | casa completă + rotire de sărbătoare |
+| Seria 4 | casa completă + rotire de sărbătoare (ecranul ⑦, fără surpriză separată) |
 
 **Unde stă surpriza** (decis 29.11.2026): la locul ei din model dacă acolo e construit; altfel pe
 cea mai înaltă piesă construită de sub locul ei, ori pe sol (`src/build/landing.js`). Când casa
@@ -128,6 +128,7 @@ Scurte și blânde, cu un **buton de oprire mereu vizibil**. Fără muzică de f
 | Piesele aterizează | click de cărămidă (sunetul „semnătură” big-brain) |
 | N la rând | o notă care urcă puțin la fiecare răspuns la rând |
 | Final de serie | fanfară scurtă, 1–2 s |
+| Casa terminată | fanfara, apoi sclipiciul (~2 s) |
 | Surpriză (minifigurină) | sclipici |
 
 Sursa: generate în cod (Web Audio API) sau pachete gratuite CC0 (ex. Kenney) pentru click-ul
