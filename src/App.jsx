@@ -2,8 +2,9 @@
 import { lazy, Suspense, useEffect, useReducer, useState } from 'react'
 import { initialState, reducer } from './app/state.js'
 import ContinueScreen from './screens/ContinueScreen.jsx'
-import ExercisesPlaceholder from './screens/ExercisesPlaceholder.jsx'
+import ExerciseScreen from './screens/ExerciseScreen.jsx'
 import GradeScreen from './screens/GradeScreen.jsx'
+import SeriesDoneScreen from './screens/SeriesDoneScreen.jsx'
 import SetScreen from './screens/SetScreen.jsx'
 import TopicScreen from './screens/TopicScreen.jsx'
 import { loadProgress, saveProgress } from './storage/progress.js'
@@ -26,7 +27,8 @@ const SCREEN_COMPONENTS = {
   set: SetScreen,
   topic: TopicScreen,
   continue: ContinueScreen,
-  exercises: ExercisesPlaceholder,
+  exercises: ExerciseScreen,
+  seriesDone: SeriesDoneScreen,
 }
 
 export default function App() {
