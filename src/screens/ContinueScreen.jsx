@@ -41,7 +41,7 @@ export default function ContinueScreen({ state, dispatch }) {
           <p className="continue-card__topic">
             {t('screen.continue.topic', { topic: t(`chapter.${selection.chapterId}`) })}
           </p>
-          <BrickButton size="lg" onClick={() => dispatch({ type: 'start' })} autoFocus>
+          <BrickButton size="lg" onClick={() => dispatch({ type: 'start', seed: Date.now() })} autoFocus>
             {t('screen.continue.cta')}
           </BrickButton>
           <div className="continue-card__links">

@@ -54,10 +54,47 @@ export const ro = {
   'screen.continue.cta': 'Continuă',
   'screen.continue.changeTopic': 'Schimbă subiectul',
   'screen.continue.changeSet': 'Schimbă setul',
-  'screen.exercises.title': 'Exerciții',
-  'screen.exercises.soon': 'Exercițiile din „{topic}” vin în pasul următor.',
-  'screen.exercises.series': (p) =>
-    `O serie are ${countNoun(p.n, { one: 'exercițiu', many: 'exerciții' })} și îți aduce piese pentru ${p.set}.`,
+
+  // Ecranul de exerciții
+  'exercise.exit': 'Ieși din serie',
+  'exercise.check': 'Verifică',
+  'exercise.hint': 'Arată un indiciu',
+  'exercise.hintTitle': 'Indiciu',
+  'exercise.moreHint': 'Încă un indiciu',
+  'exercise.retry': 'Încearcă din nou',
+  'exercise.next': 'Continuă',
+  'exercise.erase': 'Șterge',
+  'exercise.answerSlot': 'Răspunsul tău',
+  'exercise.combo': '{n} la rând',
+  'exercise.seriesProgress': 'Exercițiul {n} din {total} din serie',
+  'exercise.praise.0': 'Bravo!',
+  'exercise.praise.1': 'Exact!',
+  'exercise.praise.2': 'Super!',
+  'exercise.praise.3': 'Corect!',
+  'exercise.wrong': 'Aproape! Mai încearcă.',
+  'exercise.gained': (p) => `Ai câștigat ${countNoun(p.steps, { one: 'pas', many: 'pași' })} de construcție.`,
+  'exercise.gainedSoon': 'Ai câștigat piese noi pentru casă.',
+  'exercise.firstTry': 'Din prima! ★',
+  'exercise.exitTitle': 'Vrei să te oprești?',
+  'exercise.exitText': 'Seria rămâne salvată. Data viitoare continui exact de aici.',
+  'exercise.exitConfirm': 'Mă opresc',
+  'exercise.exitCancel': 'Mai exersez',
+  'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+
+  // Casa și cutia cu piese
+  'build.progress': 'Pasul {step} din {total}',
+  'tray.title': 'Cutia cu piese',
+  'tray.empty': 'Rezolvă un exercițiu și primești piese.',
+  'tray.steps': (p) => `${countNoun(p.n, { one: 'pas', many: 'pași' })} de construit`,
+  'tray.loading': 'Piese noi de construit',
+  'tray.build': 'Construiește!',
+  'tray.key': 'sau apasă B',
+
+  // Final de serie (temporar, până la surpriză și rezumat)
+  'seriesDone.title': 'Serie terminată!',
+  'seriesDone.text': (p) =>
+    `Ai rezolvat ${countNoun(p.total, { one: 'exercițiu', many: 'exerciții' })}, ${p.firstTry} din prima.`,
+  'seriesDone.back': 'Înapoi la casă',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',

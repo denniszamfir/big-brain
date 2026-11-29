@@ -49,9 +49,8 @@ describe('t', () => {
   })
 
   it('aplică regula lui „de” și în textele de interfață', () => {
-    expect(t('screen.exercises.series', { n: 20, set: 'Casa modernă' })).toBe(
-      'O serie are 20 de exerciții și îți aduce piese pentru Casa modernă.',
-    )
+    expect(t('seriesDone.text', { total: 20, firstTry: 17 })).toBe('Ai rezolvat 20 de exerciții, 17 din prima.')
+    expect(t('exercise.gained', { steps: 1 })).toBe('Ai câștigat 1 pas de construcție.')
   })
 
   it('render primește { key, params }', () => {

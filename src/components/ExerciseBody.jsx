@@ -1,0 +1,64 @@
+// Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr sau problemă.
+// `answerText` apare în locul gol al calculului (sau „?” dacă e gol).
+import { t } from '../i18n/index.js'
+import './ExerciseBody.css'
+
+const OPS = { '+': '+', '-': '−', '=': '=' }
+
+function Slot({ text, shake }) {
+  return (
+    <span className={`body-slot ${text ? 'body-slot--filled' : ''} ${shake ? 'body-slot--shake' : ''}`} aria-live="polite">
+      <span className="visually-hidden">{t('exercise.answerSlot')}: </span>
+      {text || '?'}
+    </span>
+  )
+}
+
+export default function ExerciseBody({ body, answerText, choiceText, shake }) {
+  switch (body.kind) {
+    case 'expr':
+      return (
+        <p className="body-expr">
+          {body.tokens.map((token, i) =>
+            token === null ? (
+              <Slot key={i} text={answerText} shake={shake} />
+            ) : (
+              <span key={i} className={typeof token === 'number' ? 'body-number' : 'body-op'}>
+                {OPS[token] ?? token}
+              </span>
+            ),
+          )}
+        </p>
+      )
+    case 'compare':
+      return (
+        <p className="body-expr">
+          <span className="body-number">{body.left}</span>
+          <Slot text={choiceText} shake={shake} />
+          <span className="body-number">{body.right}</span>
+        </p>
+      )
+    case 'places':
+      return (
+        <div className="body-places">
+          {[
+            ['hundred', body.hundreds],
+            ['ten', body.tens],
+            ['unit', body.units],
+          ]
+            .filter(([, n]) => n !== undefined)
+            .map(([which, n]) => (
+              <span key={which} className={`body-place body-place--${which}`}>
+                {t('body.place', { n, which })}
+              </span>
+            ))}
+        </div>
+      )
+    case 'number':
+      return <p className="body-expr body-number body-number--big">{body.value}</p>
+    case 'text':
+      return <p className="body-text">{t(body.key, body.params)}</p>
+    default:
+      return null
+  }
+}

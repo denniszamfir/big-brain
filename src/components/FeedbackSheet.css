@@ -1,0 +1,96 @@
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  transform: translateY(105%);
+  visibility: hidden;
+  transition:
+    transform var(--sheet-ms) var(--ease-out),
+    visibility 0s linear var(--sheet-ms);
+}
+
+.sheet--open {
+  transform: translateY(0);
+  visibility: visible;
+  transition:
+    transform var(--sheet-ms) var(--ease-out),
+    visibility 0s;
+}
+
+.sheet--ok {
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.sheet--retry {
+  background: var(--retry-bg);
+  color: var(--retry-ink);
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sheet__badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.sheet--ok .sheet__badge {
+  background: var(--success-strong);
+}
+
+.sheet--retry .sheet__badge {
+  background: var(--retry-strong);
+}
+
+.sheet__title {
+  font-size: 1.6rem;
+}
+
+.sheet__line {
+  font-weight: 800;
+}
+
+.sheet__hints {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 700;
+}
+
+.sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sheet__main {
+  flex: 1;
+}
+
+.sheet--ok .sheet__main {
+  background: var(--success-strong);
+  box-shadow: 0 var(--brick-depth) 0 var(--success-ink);
+}
+
+.sheet--retry .sheet__main {
+  background: var(--retry-strong);
+  box-shadow: 0 var(--brick-depth) 0 var(--retry-ink);
+}
