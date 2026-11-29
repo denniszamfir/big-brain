@@ -103,6 +103,9 @@ export default function ExerciseScreen({ state, dispatch }) {
   const pending = exercisesDone - built
   const pendingSteps = regularStepCount ? stepsAt(exercisesDone) - stepsAt(built) : null
   const stars = pending > 0 ? session.results.slice(-pending).filter((r) => r.firstTry).length : 0
+  // Numerele din set ale exercițiilor rezolvate din prima în seria asta (pentru strălucire).
+  const firstSolvedInSeries = exercisesDone - session.results.length + 1
+  const firstTry = session.results.flatMap((r, i) => (r.firstTry ? [firstSolvedInSeries + i] : []))
   const isNumber = exercise.answer.kind === 'number'
   const done = session.index + (session.phase === 'correct' ? 1 : 0)
   const hints = exercise.hint.slice(0, session.hintsShown).map(render)
@@ -222,7 +225,7 @@ export default function ExerciseScreen({ state, dispatch }) {
         </header>
         <div className="exercise__stage">
           <Suspense fallback={<img className="set-image" src={set.image} alt="" />}>
-            <BuildStage set={set} built={built} onStepsKnown={setRegularStepCount} />
+            <BuildStage set={set} built={built} firstTry={firstTry} onStepsKnown={setRegularStepCount} />
           </Suspense>
         </div>
         <PieceTray

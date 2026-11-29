@@ -17,6 +17,19 @@ export function stepsForSolved(solved, totalSteps, exercises = 80) {
   return Math.min(totalSteps, Math.round((solved * totalSteps) / exercises))
 }
 
+// Pașii obișnuiți (numerotați de la 1) câștigați de exercițiile fromSolved+1 … toSolved
+// care au fost rezolvate din prima. Exercițiul k aduce pașii stepsForSolved(k-1)+1 … stepsForSolved(k).
+export function glowingSteps(fromSolved, toSolved, totalSteps, exercises, isFirstTry) {
+  const steps = []
+  for (let k = fromSolved + 1; k <= toSolved; k++) {
+    if (!isFirstTry(k)) continue
+    const first = stepsForSolved(k - 1, totalSteps, exercises) + 1
+    const last = stepsForSolved(k, totalSteps, exercises)
+    for (let step = first; step <= last; step++) steps.push(step)
+  }
+  return steps
+}
+
 // Pasul-limită din model până la care se văd piesele, după `visible` pași obișnuiți.
 // -1 = nimic construit.
 export function stepLimit(regular, visible) {

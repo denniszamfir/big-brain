@@ -18,8 +18,12 @@ import { regularSteps, stepLimit } from './steps.js'
 const ANIM_DURATION_MS = 450
 const MAX_STAGGER_TOTAL_MS = 600
 const CAMERA_MOVE_MS = 600
+const GLOW_MS = 1500
+const GLOW_STRENGTH = 0.9
+const SPARKLE_MS = 1200
+const SPARKLE_MAX = 120
 
-export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = {}) {
+export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glow = 0xffd23f } = {}) {
   // --- scena, camera, renderer ---
   const renderer = new THREE.WebGLRenderer({ antialias: true })
   renderer.setPixelRatio(window.devicePixelRatio)
@@ -44,6 +48,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
   let fullBox = null // cutia casei complete, în lume
   let animations = [] // { obj, fromPos, toPos, toScale, start }
   let cameraMove = null // { fromTarget, toTarget, fromDistance, toDistance, start }
+  let glows = [] // { meshes: [{ mesh, original, copy }], start }
+  let sparkles = [] // { points, start }
+  const glowColor = new THREE.Color(glow)
 
   // --- redimensionare automată după container ---
   const resize = () => {
@@ -63,6 +70,8 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
 
   renderer.setAnimationLoop((now) => {
     updateAnimations(now)
+    updateGlows(now)
+    updateSparkles(now)
     updateCameraMove(now)
     controls.update()
     renderer.render(scene, camera)
@@ -211,14 +220,122 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
 
   // Arată primii `count` pași obișnuiți (fără surprize) și încadrează camera pe ei.
   // Camera se calculează înainte de cădere, pe pozițiile finale ale pieselor.
-  function showRegular(count, { animate = false } = {}) {
+  // glowSteps: pașii obișnuiți (de la 1) câștigați din prima; piesele lor strălucesc la aterizare.
+  function showRegular(count, { animate = false, glowSteps = [] } = {}) {
     if (!model || !regular) return
     const previous = applyStep(stepLimit(regular, count))
     frameVisible({ animate })
-    if (animate && currentStep > previous) startDropAnimations(partsBetween(previous, currentStep))
+    if (!animate || currentStep <= previous) return
+
+    const parts = partsBetween(previous, currentStep)
+    const glowing = new Set(glowSteps.map((i) => regular[i - 1]))
+    const glowParts = parts.filter((p) => glowing.has(p.userData.buildingStep))
+    // Pozițiile finale, luate înainte ca piesele să fie ridicate pentru cădere.
+    const sparkleSpots = glowParts.map((p) => p.getWorldPosition(new THREE.Vector3()))
+    const starts = startDropAnimations(parts)
+    const landing = new Map(parts.map((p, i) => [p, starts[i] + ANIM_DURATION_MS * 0.8]))
+    glowParts.forEach((p) => startGlow(p, landing.get(p)))
+    if (glowParts.length > 0 && !prefersReducedMotion()) {
+      startSparkles(sparkleSpots, Math.max(...glowParts.map((p) => landing.get(p))))
+    }
+  }
+
+  // --- strălucirea pieselor „din prima” ---
+  // Materialele LDraw sunt comune pentru toate piesele de aceeași culoare, deci fiecare piesă
+  // care strălucește primește o copie, pe care o aruncăm după ce strălucirea se stinge.
+  function startGlow(part, start) {
+    const meshes = []
+    part.traverse((obj) => {
+      if (!obj.isMesh) return
+      const original = obj.material
+      const copy = mapMaterials(original, (m) => {
+        const c = m.clone()
+        if (c.emissive) {
+          c.emissive = glowColor.clone()
+          c.emissiveIntensity = 0
+        }
+        return c
+      })
+      obj.material = copy
+      meshes.push({ mesh: obj, original, copy })
+    })
+    glows.push({ meshes, start })
+  }
+
+  function updateGlows(now) {
+    if (glows.length === 0) return
+    glows = glows.filter((glow) => {
+      const t = (now - glow.start) / GLOW_MS
+      if (t < 0) return true
+      // Se aprinde repede (15% din timp), apoi se stinge încet.
+      const intensity = GLOW_STRENGTH * (t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85))
+      glow.meshes.forEach(({ copy }) =>
+        mapMaterials(copy, (m) => {
+          if (m.emissive) m.emissiveIntensity = intensity
+        }),
+      )
+      if (t < 1) return true
+      endGlow(glow)
+      return false
+    })
+  }
+
+  function endGlow(glow) {
+    glow.meshes.forEach(({ mesh, original, copy }) => {
+      mesh.material = original
+      mapMaterials(copy, (m) => m.dispose())
+    })
+  }
+
+  // Scântei aurii care urcă puțin și se sting, deasupra pieselor care strălucesc.
+  function startSparkles(spots, start) {
+    const perSpot = Math.max(2, Math.floor(SPARKLE_MAX / spots.length))
+    const count = Math.min(SPARKLE_MAX, spots.length * perSpot)
+    const spread = modelRadius * 0.05
+    const positions = new Float32Array(count * 3)
+    for (let i = 0; i < count; i++) {
+      const spot = spots[i % spots.length]
+      positions[i * 3] = spot.x + (Math.random() - 0.5) * spread
+      positions[i * 3 + 1] = spot.y + Math.random() * spread
+      positions[i * 3 + 2] = spot.z + (Math.random() - 0.5) * spread
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    const material = new THREE.PointsMaterial({
+      color: glowColor,
+      size: modelRadius * 0.025,
+      map: sparkleTexture(),
+      transparent: true,
+      opacity: 0,
+      // Amestec normal: pe fundalul deschis al scenei, cel aditiv ar albi scânteile.
+      depthWrite: false,
+    })
+    const points = new THREE.Points(geometry, material)
+    scene.add(points)
+    sparkles.push({ points, start })
+  }
+
+  function updateSparkles(now) {
+    if (sparkles.length === 0) return
+    sparkles = sparkles.filter((s) => {
+      const t = (now - s.start) / SPARKLE_MS
+      if (t < 0) return true
+      s.points.position.y = modelRadius * 0.08 * easeOutCubic(Math.min(t, 1))
+      s.points.material.opacity = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8)
+      if (t < 1) return true
+      removeSparkles(s)
+      return false
+    })
+  }
+
+  function removeSparkles(s) {
+    scene.remove(s.points)
+    s.points.geometry.dispose()
+    s.points.material.dispose()
   }
 
   // Pentru fiecare piesă nouă: pornește deasupra (în coordonatele lumii) și coboară la locul ei.
+  // Întoarce momentul în care pornește fiecare piesă (în ordinea din `parts`).
   function startDropAnimations(parts) {
     const now = performance.now()
     const stagger = parts.length > 1 ? Math.min(60, MAX_STAGGER_TOTAL_MS / parts.length) : 0
@@ -238,6 +355,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
       obj.scale.copy(toScale).multiplyScalar(0.6)
       animations.push({ obj, fromPos, toPos, toScale, start: now + i * stagger })
     })
+    return parts.map((_, i) => now + i * stagger)
   }
 
   function updateAnimations(now) {
@@ -262,6 +380,10 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6 } = 
   function dispose() {
     disposed = true
     animations = []
+    glows.forEach(endGlow)
+    glows = []
+    sparkles.forEach(removeSparkles)
+    sparkles = []
     renderer.setAnimationLoop(null)
     resizeObserver.disconnect()
     controls.dispose()
@@ -310,6 +432,28 @@ function visibleBox(root) {
   }
   visit(root)
   return box
+}
+
+// Un mesh poate avea un material sau o listă de materiale.
+const mapMaterials = (material, fn) => (Array.isArray(material) ? material.map(fn) : fn(material))
+
+// Un punct rotund, luminos la mijloc, pentru scântei (desenat o singură dată).
+let sparkleTextureCache = null
+function sparkleTexture() {
+  if (sparkleTextureCache) return sparkleTextureCache
+  const size = 64
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  gradient.addColorStop(0, 'rgba(255,255,255,1)')
+  gradient.addColorStop(0.4, 'rgba(255,255,255,0.6)')
+  gradient.addColorStop(1, 'rgba(255,255,255,0)')
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, size, size)
+  sparkleTextureCache = new THREE.CanvasTexture(canvas)
+  return sparkleTextureCache
 }
 
 const toPlain = (box) => ({ min: box.min.toArray(), max: box.max.toArray() })
