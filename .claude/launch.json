@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "big-brain-pages",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "BASE_PATH=/big-brain/ npm run build && BASE_PATH=/big-brain/ npx vite preview --port 4173 --strictPort"],
+      "port": 4173
     }
   ]
 }
