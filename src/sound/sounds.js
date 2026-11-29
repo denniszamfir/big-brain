@@ -12,7 +12,8 @@ function audio() {
   if (!enabled) return null
   const AudioContextClass = globalThis.AudioContext ?? globalThis.webkitAudioContext
   if (!AudioContextClass) return null
-  context ??= new AudioContextClass()
+  // Un singur context per clasă (în browser e mereu aceeași; în teste, fiecare test are clasa lui).
+  if (!(context instanceof AudioContextClass)) context = new AudioContextClass()
   if (context.state === 'suspended') context.resume()
   return context
 }
@@ -33,24 +34,28 @@ function tone(ctx, { freq, endFreq, start = 0, dur = 0.15, type = 'sine', gain =
   osc.stop(t0 + dur + 0.02)
 }
 
-// Click de cărămidă: un zgomot foarte scurt, filtrat, plus o bătaie joasă.
-function brickClick(ctx, start) {
+// Notele click-urilor urcă pe o scară pentatonică (fără note care să se „bată”), de la sol.
+export const brickNote = (i) => 784 * Math.pow(2, [0, 2, 4, 7, 9, 12][i % 6] / 12)
+
+// Click de cărămidă, fin: un „tic” de plastic foarte scurt și subțire, plus o notă caldă, moale,
+// care urcă puțin de la o piesă la alta. `i` = a câta piesă din cascadă.
+function brickClick(ctx, start, i = 0) {
   const t0 = ctx.currentTime + start
-  const length = Math.floor(ctx.sampleRate * 0.04)
+  const length = Math.floor(ctx.sampleRate * 0.02)
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate)
   const data = buffer.getChannelData(0)
-  for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3)
+  for (let k = 0; k < length; k++) data[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / length, 5)
   const noise = ctx.createBufferSource()
   noise.buffer = buffer
   const filter = ctx.createBiquadFilter()
   filter.type = 'bandpass'
-  filter.frequency.value = 2400
-  filter.Q.value = 1.2
+  filter.frequency.value = 3600
+  filter.Q.value = 3
   const volume = ctx.createGain()
-  volume.gain.value = 0.45
+  volume.gain.value = 0.12
   noise.connect(filter).connect(volume).connect(ctx.destination)
   noise.start(t0)
-  tone(ctx, { freq: 180, endFreq: 90, start, dur: 0.06, gain: 0.22 })
+  tone(ctx, { freq: brickNote(i), endFreq: brickNote(i) * 0.98, start, dur: 0.12, type: 'sine', gain: 0.06 })
 }
 
 // Sclipici: note sus, repezi, care urcă, cu o licărire la final. `at` = secunde de la acum.
@@ -104,11 +109,11 @@ export const sounds = {
     fanfareNotes(ctx, 0)
     sparkleNotes(ctx, 0.95)
   },
-  // Câte un click pentru fiecare grup de piese (maxim 10), în cascadă, ca animația.
+  // Câte un click fin pentru fiecare grup de piese (maxim 6), în cascadă, ca animația.
   build(steps) {
     const ctx = audio()
     if (!ctx) return
-    const clicks = Math.min(Math.max(steps, 1), 10)
-    for (let i = 0; i < clicks; i++) brickClick(ctx, i * 0.06)
+    const clicks = Math.min(Math.max(steps, 1), 6)
+    for (let i = 0; i < clicks; i++) brickClick(ctx, i * 0.075, i)
   },
 }
