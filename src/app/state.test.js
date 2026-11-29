@@ -132,6 +132,27 @@ describe('seria și progresul', () => {
     expect(topic.progress.currentSeries).toBeNull()
   })
 
+  it('ultimul exercițiu rezolvat, dar fără „Continuă”: seria se reia și se termină cu casa', () => {
+    let state = complete()
+    for (let i = 0; i < 80; i++) {
+      state = solve(state, { next: i !== 79 })
+      if (!state.progress.currentSeries) state = reducer(state, { type: 'start', seed: i })
+    }
+    // Sof a închis browserul pe panoul „Corect” al exercițiului 80.
+    const reopened = initialState(state.progress)
+    expect(reopened.screen).toBe('continue')
+    const resumed = reducer(reopened, { type: 'start', seed: 500 })
+    expect(resumed.screen).toBe('exercises')
+    expect(resumed.progress.currentSeries).toBe(state.progress.currentSeries)
+    // Și dacă alege alt capitol, tot seria deschisă se termină.
+    const otherTopic = reducer(reopened, { type: 'chooseTopic', chapterId: 'g2.ch1', seed: 500 })
+    expect(otherTopic.screen).toBe('exercises')
+    expect(otherTopic.progress.currentSeries).toBe(state.progress.currentSeries)
+    const finished = reducer(resumed, { type: 'session', action: { type: 'next' } })
+    expect(finished.screen).toBe('houseDone')
+    expect(house(finished).completed).toBe(1)
+  })
+
   it('„Construiește-o din nou”: casa de la zero, rămân skill-urile și numărul de case terminate', () => {
     let state = complete()
     for (let i = 0; i < 80; i++) {

@@ -21,6 +21,12 @@ export function isSetComplete(progress, setId) {
   return Boolean(set) && setProgressOf(progress, setId).exercisesDone >= set.exercises
 }
 
+// Se mai poate porni o serie nouă pe setul ales? Nu, dacă e terminat. O serie deja începută
+// (ex. ultimul exercițiu rezolvat, dar fără „Continuă”) se poate relua mereu, ca să se termine.
+export function hasUnfinishedSeries(progress) {
+  return progress.currentSeries?.setId === progress.selection.setId
+}
+
 export function hasCompleteSelection({ selection }) {
   return (
     isAvailableGrade(selection.grade) &&
@@ -159,8 +165,10 @@ export function reducer(state, action) {
     case 'chooseTopic': {
       if (!getTopic(action.chapterId)?.available) return state
       // Pe o casă terminată nu mai pornesc serii; capitolul ales se ține minte pentru data viitoare.
+      // Dacă ultima serie e încă deschisă, Sof o termină (cu orice capitol ar fi fost).
       if (isSetComplete(state.progress, state.progress.selection.setId)) {
-        return withSelection(state, { chapterId: action.chapterId }, 'continue')
+        const screen = hasUnfinishedSeries(state.progress) ? 'exercises' : 'continue'
+        return withSelection(state, { chapterId: action.chapterId }, screen)
       }
       const next = withSelection(state, { chapterId: action.chapterId }, 'exercises')
       return { ...next, progress: ensureSeries(next.progress, action.seed) }
@@ -168,7 +176,10 @@ export function reducer(state, action) {
 
     case 'start':
       if (!hasCompleteSelection(state.progress)) return state
-      if (isSetComplete(state.progress, state.progress.selection.setId)) return state
+      // Pe o casă terminată, doar seria deschisă se reia (ensureSeries ar porni alta la alt capitol).
+      if (isSetComplete(state.progress, state.progress.selection.setId)) {
+        return hasUnfinishedSeries(state.progress) ? { ...state, screen: 'exercises' } : state
+      }
       return { ...state, screen: 'exercises', progress: ensureSeries(state.progress, action.seed) }
 
     case 'rebuildSet':
