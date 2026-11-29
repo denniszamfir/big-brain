@@ -70,6 +70,11 @@ export const ro = {
   'screen.continue.rebuildText': 'Casa pornește de la zero, cu surprize noi de câștigat. Tot ce ai învățat rămâne salvat.',
   'screen.continue.rebuildConfirm': 'Da, din nou',
   'screen.continue.rebuildCancel': 'Nu acum',
+  'screen.continue.restart': 'Începe casa de la zero',
+  'screen.continue.restartTitle': 'Începi casa de la zero?',
+  'screen.continue.restartText':
+    'Piesele puse, surprizele și seria de acum se șterg, iar casa pornește de la exercițiul 0. Tot ce ai învățat rămâne salvat.',
+  'screen.continue.restartConfirm': 'Da, de la zero',
 
   // Ecranul de exerciții
   'exercise.exit': 'Ieși din serie',

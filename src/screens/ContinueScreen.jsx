@@ -19,6 +19,10 @@ export default function ContinueScreen({ state, dispatch }) {
   const percent = Math.round((exercisesDone / set.exercises) * 100)
   // Casa e gata și nu mai e nicio serie de terminat (vezi hasUnfinishedSeries).
   const houseDone = isSetComplete(state.progress, set.id) && !hasUnfinishedSeries(state.progress)
+  // „Începe casa de la zero” apare doar dacă e ceva de șters (un exercițiu făcut sau o serie începută).
+  const started = exercisesDone > 0 || hasUnfinishedSeries(state.progress)
+  // Același dialog și aceeași acțiune (rebuildSet); textele diferă după cum e casa.
+  const dialog = houseDone ? 'rebuild' : 'restart'
 
   return (
     <main className="screen">
@@ -77,6 +81,11 @@ export default function ContinueScreen({ state, dispatch }) {
                 <button type="button" className="text-link" onClick={() => dispatch({ type: 'goTo', screen: 'set' })}>
                   {t('screen.continue.changeSet')}
                 </button>
+                {started && (
+                  <button type="button" className="text-link" onClick={() => setConfirmRebuild(true)}>
+                    {t('screen.continue.restart')}
+                  </button>
+                )}
               </div>
             </>
           )}
@@ -90,9 +99,9 @@ export default function ContinueScreen({ state, dispatch }) {
 
       <ConfirmDialog
         open={confirmRebuild}
-        title={t('screen.continue.rebuildTitle')}
-        text={t('screen.continue.rebuildText')}
-        confirmLabel={t('screen.continue.rebuildConfirm')}
+        title={t(`screen.continue.${dialog}Title`)}
+        text={t(`screen.continue.${dialog}Text`)}
+        confirmLabel={t(`screen.continue.${dialog}Confirm`)}
         cancelLabel={t('screen.continue.rebuildCancel')}
         onConfirm={() => {
           setConfirmRebuild(false)
