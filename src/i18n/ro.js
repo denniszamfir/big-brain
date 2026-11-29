@@ -37,6 +37,49 @@ const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 
 export const ro = {
+  // Interfață comună
+  'ui.back': 'Înapoi',
+  'ui.soundOn': 'Sunet pornit',
+  'ui.soundOff': 'Sunet oprit',
+  'ui.comingSoon': 'În curând',
+  'ui.parents': 'Pentru părinți',
+
+  // Ecrane
+  'screen.grade.title': 'Alege clasa',
+  'screen.set.title': 'Ce construim?',
+  'screen.topic.title': 'Ce exersăm azi?',
+  'screen.topic.soon': 'Urmează',
+  'screen.continue.hello': 'Bună, {name}!',
+  'screen.continue.topic': 'Exersăm: {topic}',
+  'screen.continue.cta': 'Continuă',
+  'screen.continue.changeTopic': 'Schimbă subiectul',
+  'screen.continue.changeSet': 'Schimbă setul',
+  'screen.exercises.title': 'Exerciții',
+  'screen.exercises.soon': 'Exercițiile din „{topic}” vin în pasul următor.',
+  'screen.exercises.series': (p) =>
+    `O serie are ${countNoun(p.n, { one: 'exercițiu', many: 'exerciții' })} și îți aduce piese pentru ${p.set}.`,
+
+  // Catalog: clase, seturi, subiecte
+  'grade.1': 'Clasa I',
+  'grade.2': 'Clasa a II-a',
+  'grade.3': 'Clasa a III-a',
+  'grade.4': 'Clasa a IV-a',
+  'grade.2.subtitle': 'Numere, adunare și scădere până la 1000',
+  'set.31153': 'Casa modernă',
+  'set.castle': 'Castelul',
+  'set.rocket': 'Racheta',
+  'set.bakery': 'Cofetăria',
+  'set.progress': 'Exercițiul {done} din {total}',
+  'topic.example.g2.ch1': '47 sau 52? Par sau impar?',
+  'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
+  'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',
+  'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
+  'topic.example.g2.ch5': '623 − 145   ·   probleme',
+  'topic.mul': 'Înmulțirea',
+  'topic.div': 'Împărțirea',
+  'topic.clock': 'Ceasul',
+  'topic.money': 'Banii',
+
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Matematică',
   'domain.math.g2.numbers': 'Numere',

@@ -48,6 +48,12 @@ describe('t', () => {
     expect(t('hint.place.digits2', { n: 40, t: 4, u: 0 })).toBe('40 are 4 zeci și 0 unități.')
   })
 
+  it('aplică regula lui „de” și în textele de interfață', () => {
+    expect(t('screen.exercises.series', { n: 20, set: 'Casa modernă' })).toBe(
+      'O serie are 20 de exerciții și îți aduce piese pentru Casa modernă.',
+    )
+  })
+
   it('render primește { key, params }', () => {
     expect(render({ key: 'prompt.compute' })).toBe('Calculează')
     expect(hasMessage('prompt.compute')).toBe(true)

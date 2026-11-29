@@ -1,0 +1,56 @@
+/* Tokenii design system-ului „Curcubeu de cărămizi” (docs/design/design-system.md).
+   Orice culoare, font sau durată din aplicație vine de aici. */
+:root {
+  color-scheme: light;
+
+  /* Culori */
+  --bg: #f2f4ff;
+  --surface: #ffffff;
+  --ink: #1b1d3a;
+  --muted: #646a8c;
+  --line: #dde1f5;
+  --primary: #5338f5;
+  --primary-dark: #3720c9;
+  --on-primary: #ffffff;
+  --secondary: #ff4d6d;
+  --secondary-strong: #d52a4c;
+  --accent: #ffd23f;
+  --accent-dark: #d6a900;
+  --success: #0fa87a;
+  --success-strong: #0a7d5a;
+  --success-bg: #d7f5ea;
+  --success-ink: #07644a;
+  --retry: #f2871e;
+  --retry-strong: #b4560a;
+  --retry-bg: #ffeed9;
+  --retry-ink: #8c480a;
+  --stage: #e6e9ff;
+  --locked: #eceef8;
+
+  /* Fonturi (găzduite local prin @fontsource) */
+  --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --font-display-weight: 800;
+  --font-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Forme */
+  --radius: 14px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --brick-depth: 5px;
+
+  /* Spațiere */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Mișcare */
+  --press-ms: 90ms;
+  --pop-ms: 150ms;
+  --sheet-ms: 240ms;
+  --progress-ms: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

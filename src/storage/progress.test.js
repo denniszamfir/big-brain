@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest'
+import { defaultProgress, loadProgress, saveProgress, setProgressOf, STORAGE_KEY } from './progress.js'
+
+// Un localStorage fals, în memorie.
+function memoryStorage(initial = {}) {
+  const data = { ...initial }
+  return {
+    getItem: (key) => (key in data ? data[key] : null),
+    setItem: (key, value) => {
+      data[key] = String(value)
+    },
+    data,
+  }
+}
+
+describe('progresul', () => {
+  it('pornește cu valorile implicite dacă nu e nimic salvat', () => {
+    expect(loadProgress(memoryStorage())).toEqual(defaultProgress())
+  })
+
+  it('salvează și citește înapoi aceleași date', () => {
+    const storage = memoryStorage()
+    const progress = { ...defaultProgress(), selection: { grade: 2, setId: '31153', chapterId: 'g2.ch4' } }
+    expect(saveProgress(progress, storage)).toBe(true)
+    expect(loadProgress(storage)).toEqual(progress)
+  })
+
+  it('pornește curat la JSON stricat sau altă versiune', () => {
+    expect(loadProgress(memoryStorage({ [STORAGE_KEY]: '{stricat' }))).toEqual(defaultProgress())
+    expect(loadProgress(memoryStorage({ [STORAGE_KEY]: '{"version":99}' }))).toEqual(defaultProgress())
+  })
+
+  it('completează câmpurile noi lipsă din datele vechi', () => {
+    const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify({ version: 1, selection: { grade: 2 } }) })
+    const progress = loadProgress(storage)
+    expect(progress.selection).toEqual({ grade: 2, setId: null, chapterId: null })
+    expect(progress.settings.sound).toBe(true)
+  })
+
+  it('nu se blochează dacă browserul refuză stocarea', () => {
+    const broken = {
+      getItem: () => {
+        throw new Error('blocat')
+      },
+      setItem: () => {
+        throw new Error('blocat')
+      },
+    }
+    expect(loadProgress(broken)).toEqual(defaultProgress())
+    expect(saveProgress(defaultProgress(), broken)).toBe(false)
+    expect(loadProgress(undefined)).toEqual(defaultProgress())
+  })
+
+  it('progresul unui set nou începe de la zero', () => {
+    expect(setProgressOf(defaultProgress(), '31153').exercisesDone).toBe(0)
+  })
+})

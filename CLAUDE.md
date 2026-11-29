@@ -52,20 +52,26 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 
 ```
 src/
-  screens/      ecrane întregi (alegere set, serie de exerciții, final de serie, panou părinți)   [de creat]
-  components/   bucăți de UI refolosibile (butoane, numpad, ceas, bară de progres)                 [de creat]
+  App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
+  app/          state.js: reducer pur pentru flow (clasă → set → subiect → exerciții, Continuă, Înapoi)
+  screens/      un fișier per ecran (GradeScreen, SetScreen, TopicScreen, ContinueScreen, …) + Screen.css
+  components/   UI refolosibil: BrickButton, PickCard, TopBar, SetSilhouette, icons (fiecare cu CSS-ul ei)
+  catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
+  styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
   skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei
-  build/        viewer-ul LDraw și logica „exercițiu → pași de construcție”                       [de creat]
   i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
-  storage/      citire/scriere progres în localStorage                                           [de creat]
-  spike/        experimentul LDraw (temporar; se mută în build/)
+  storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
+  build/        viewer-ul LDraw și logica „exercițiu → pași de construcție”                       [PR B]
+  spike/        experimentul LDraw, la #spike, încărcat separat (se mută în build/ în PR B)
 scripts/        unelte de dezvoltare (sample-series.mjs)
 public/models/  modelele LDraw ale seturilor
-docs/           concept, decizii, design, spike-uri
+public/sets/    imaginile seturilor
+docs/           concept, flow, design, spike-uri
 ```
 
-Testele stau lângă cod (`*.test.js`).
+Testele stau lângă cod (`*.test.js`). Componentele folosesc doar tokenii din `styles/tokens.css`
+și textele din `i18n/ro.js` (niciun text sau culoare scrise direct).
 
 ## Exerciții: cum adaugi un skill nou
 
@@ -108,7 +114,8 @@ Decizii luate:
   dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
 - Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine.
 - **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
-  galben, fonturi Lilita One + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
+  galben, fonturi Baloo 2 ExtraBold + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
+  Orice font nou trebuie să aibă ă, ș, ț (vezi `src/styles/fonts.test.js`).
 - **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
 - **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
   bărbatul → casa completă.
@@ -124,6 +131,7 @@ traducerea interfeței în engleză, versiune de telefon.
 - `docs/spikes/ldraw.md`: rezultatele spike-ului 3D, ce e posibil și limitele.
 - `docs/design/duolingo-patterns.md`: tiparele de UI preluate din Duolingo, adaptate pentru web.
 - `docs/design/design-system.md`: culori, fonturi, componente, sunete. Sursa de adevăr pentru UI.
+- `docs/design/flow.md`: ecranele în ordine și ce urmează după fiecare (PR A–D).
 
 ## Constrângeri
 

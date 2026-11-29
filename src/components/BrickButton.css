@@ -1,0 +1,51 @@
+.brick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform var(--press-ms) ease,
+    box-shadow var(--press-ms) ease;
+}
+
+.brick-btn--md {
+  padding: 14px 22px;
+  font-size: 0.95rem;
+}
+
+.brick-btn--lg {
+  padding: 18px 32px;
+  font-size: 1.15rem;
+  min-width: 260px;
+}
+
+.brick-btn--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 var(--brick-depth) 0 var(--primary-dark);
+}
+
+.brick-btn--secondary {
+  background: var(--surface);
+  color: var(--primary);
+  border: 2px solid var(--line);
+  box-shadow: 0 var(--brick-depth) 0 var(--line);
+}
+
+.brick-btn:active:not(:disabled) {
+  transform: translateY(var(--brick-depth));
+  box-shadow: 0 0 0 transparent;
+}
+
+.brick-btn:disabled {
+  background: var(--line);
+  color: var(--muted);
+  box-shadow: 0 var(--brick-depth) 0 var(--line);
+  cursor: default;
+}
