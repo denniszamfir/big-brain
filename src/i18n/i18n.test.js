@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import { hasMessage, render, t } from './index.js'
+import { countNoun, NOUNS } from './ro.js'
+
+describe('countNoun (regula lui „de”)', () => {
+  const apple = NOUNS.apple
+  it.each([
+    [1, '1 măr'],
+    [2, '2 mere'],
+    [15, '15 mere'],
+    [19, '19 mere'],
+    [20, '20 de mere'],
+    [47, '47 de mere'],
+    [100, '100 de mere'],
+    [101, '101 mere'],
+    [112, '112 mere'],
+    [119, '119 mere'],
+    [120, '120 de mere'],
+    [305, '305 mere'],
+    [999, '999 de mere'],
+    [1000, '1000 de mere'],
+  ])('%i → „%s”', (n, expected) => {
+    expect(countNoun(n, apple)).toBe(expected)
+  })
+})
+
+describe('t', () => {
+  it('completează parametrii', () => {
+    expect(t('prompt.parity', { n: 47 })).toBe('Numărul 47 este par sau impar?')
+  })
+
+  it('aruncă eroare pentru o cheie lipsă', () => {
+    expect(() => t('nu.exista')).toThrow(/Lipsește textul/)
+  })
+
+  it('aruncă eroare pentru un parametru lipsă', () => {
+    expect(() => t('prompt.parity', {})).toThrow(/Lipsește parametrul/)
+  })
+
+  it('folosește funcțiile pentru gramatică', () => {
+    expect(t('problem.gain', { name: 'Sof', a: 47, b: 1, noun: 'brick' })).toBe(
+      'Sof are 47 de cărămizi și primește încă 1 cărămidă. Câte cărămizi are acum?',
+    )
+  })
+
+  it('render primește { key, params }', () => {
+    expect(render({ key: 'prompt.compute' })).toBe('Calculează')
+    expect(hasMessage('prompt.compute')).toBe(true)
+  })
+})

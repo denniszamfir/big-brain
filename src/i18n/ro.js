@@ -1,0 +1,110 @@
+// Toate textele din interfață, în română.
+// Un mesaj e fie text cu {parametri}, fie o funcție (când e nevoie de gramatică).
+
+// „1 măr”, „15 mere”, „47 de mere”, „101 mere”, „120 de mere”.
+// Regula: după 20 și peste, „de” apare înaintea substantivului, cu excepția numerelor
+// ale căror ultime două cifre sunt între 01 și 19.
+export function countNoun(n, noun) {
+  if (n === 1) return `1 ${noun.one}`
+  const lastTwo = n % 100
+  const needsDe = n >= 20 && (lastTwo === 0 || lastTwo >= 20)
+  return `${n} ${needsDe ? 'de ' : ''}${noun.many}`
+}
+
+// Doar substantive cu plural la care „câte” e corect (neutre și feminine).
+export const NOUNS = {
+  apple: { one: 'măr', many: 'mere' },
+  brick: { one: 'cărămidă', many: 'cărămizi' },
+  pencil: { one: 'creion', many: 'creioane' },
+  book: { one: 'carte', many: 'cărți' },
+  flower: { one: 'floare', many: 'flori' },
+  candy: { one: 'bomboană', many: 'bomboane' },
+  sticker: { one: 'abțibild', many: 'abțibilduri' },
+  piece: { one: 'piesă', many: 'piese' },
+}
+
+export const NAMES = ['Sof', 'Ana', 'Mihai', 'Ioana', 'Radu', 'Maria', 'Andrei', 'Elena', 'Tudor', 'Irina']
+
+const c = (n, noun) => countNoun(n, NOUNS[noun])
+const many = (noun) => NOUNS[noun].many
+
+export const ro = {
+  // Cerințe
+  'prompt.compute': 'Calculează',
+  'prompt.missing': 'Ce număr lipsește?',
+  'prompt.compare': 'Ce semn se potrivește?',
+  'prompt.formNumber': 'Ce număr se formează?',
+  'prompt.digitHundreds': 'Câte sute are numărul {n}?',
+  'prompt.digitTens': 'Câte zeci are numărul {n}?',
+  'prompt.digitUnits': 'Câte unități are numărul {n}?',
+  'prompt.parity': 'Numărul {n} este par sau impar?',
+  'prompt.roundTens': 'Rotunjește la zeci numărul {n}.',
+  'prompt.roundHundreds': 'Rotunjește la sute numărul {n}.',
+  'prompt.predecessor': 'Care este predecesorul numărului {n}?',
+  'prompt.successor': 'Care este succesorul numărului {n}?',
+  'prompt.orderAsc': 'Care șir este ordonat crescător?',
+  'prompt.orderDesc': 'Care șir este ordonat descrescător?',
+  'prompt.problem': 'Rezolvă problema',
+
+  // Variante de răspuns cu text
+  'choice.even': 'par',
+  'choice.odd': 'impar',
+
+  // Indicii: numere
+  'hint.place.form3': '{h} sute, {t} zeci și {u} unități se scriu una după alta.',
+  'hint.place.form2': '{t} zeci și {u} unități se scriu una după alta.',
+  'hint.place.digits3': '{n} are {h} sute, {t} zeci și {u} unități.',
+  'hint.place.digits2': '{n} are {t} zeci și {u} unități.',
+  'hint.compare.order3': 'Compară întâi sutele, apoi zecile, apoi unitățile.',
+  'hint.compare.order2': 'Compară întâi zecile, apoi unitățile.',
+  'hint.compare.signs': 'Semnul „<” arată spre numărul mai mic.',
+  'hint.parity.lastDigit': 'Uită-te la ultima cifră: {u}.',
+  'hint.parity.rule': 'Numerele pare se termină în 0, 2, 4, 6 sau 8.',
+  'hint.round.between': '{n} este între {low} și {high}.',
+  'hint.round.ruleTens': 'Uită-te la unități ({d}): dacă sunt 5 sau mai mult, rotunjești în sus; altfel, în jos.',
+  'hint.round.ruleHundreds': 'Uită-te la zeci ({d}): dacă sunt 5 sau mai mult, rotunjești în sus; altfel, în jos.',
+  'hint.neighbor.predecessor': 'Predecesorul vine imediat înainte: {n} − 1.',
+  'hint.neighbor.successor': 'Succesorul vine imediat după: {n} + 1.',
+  'hint.order.asc': 'Crescător înseamnă de la cel mai mic la cel mai mare.',
+  'hint.order.desc': 'Descrescător înseamnă de la cel mai mare la cel mai mic.',
+  'hint.order.compare': 'Compară numerele două câte două.',
+
+  // Indicii: calcul mintal până la 100
+  'hint.mental.addTens': 'Adună întâi zecile: {a} + {b} = {r}.',
+  'hint.mental.addUnits': 'Apoi unitățile: {a} + {b} = {r}.',
+  'hint.mental.addJoin': 'La final: {a} + {b}.',
+  'hint.mental.subTens': 'Scade întâi zecile: {a} − {b} = {r}.',
+  'hint.mental.subUnits': 'Apoi scade unitățile: {a} − {b}.',
+
+  // Indicii: calcul în scris (pe coloane)
+  'hint.written.units': 'Adună unitățile: {a} + {b} = {r}.',
+  'hint.written.tens': 'Adună zecile: {a} + {b} = {r}.',
+  'hint.written.tensCarry': 'Adună zecile și 1 ținut minte: {a} + {b} + 1 = {r}.',
+  'hint.written.hundreds': 'Adună sutele: {a} + {b} = {r}.',
+  'hint.written.hundredsCarry': 'Adună sutele și 1 ținut minte: {a} + {b} + 1 = {r}.',
+  'hint.written.keep': 'Scrii {d} și ții minte 1.',
+  'hint.writtenSub.units': 'Scade unitățile: {a} − {b} = {r}.',
+  'hint.writtenSub.borrowUnits': '{a} unități sunt mai puține decât {b}, așa că împrumuți 1 zece: {a10} − {b} = {r}.',
+  'hint.writtenSub.tens': 'Scade zecile: {a} − {b} = {r}.',
+  'hint.writtenSub.borrowTens': '{a} zeci sunt mai puține decât {b}, așa că împrumuți 1 sută: {a10} − {b} = {r}.',
+  'hint.writtenSub.hundreds': 'Scade sutele: {a} − {b} = {r}.',
+  'hint.writtenSub.lent': 'Ai dat 1 împrumut, deci aici rămân {r}.',
+
+  // Indicii: numărul necunoscut
+  'hint.missing.addend': 'Termenul necunoscut se află prin scădere: {sum} − {known}.',
+  'hint.missing.minuend': 'Descăzutul se află prin adunare: {diff} + {sub}.',
+  'hint.missing.subtrahend': 'Scăzătorul se află prin scădere: {minuend} − {diff}.',
+
+  // Probleme cu o operație
+  'problem.gain': (p) => `${p.name} are ${c(p.a, p.noun)} și primește încă ${c(p.b, p.noun)}. Câte ${many(p.noun)} are acum?`,
+  'problem.twoShelves': (p) => `Pe un raft sunt ${c(p.a, p.noun)}, iar pe altul ${c(p.b, p.noun)}. Câte ${many(p.noun)} sunt în total?`,
+  'problem.giveAway': (p) => `${p.name} are ${c(p.a, p.noun)} și dă ${c(p.b, p.noun)} unui prieten. Câte ${many(p.noun)} i-au rămas?`,
+  'problem.more': (p) => `${p.name} are ${c(p.a, p.noun)}. ${p.name2} are cu ${p.b} mai multe. Câte ${many(p.noun)} are ${p.name2}?`,
+  'problem.less': (p) => `${p.name} are ${c(p.a, p.noun)}. ${p.name2} are cu ${p.b} mai puține. Câte ${many(p.noun)} are ${p.name2}?`,
+  'problem.difference': (p) => `${p.name} are ${c(p.a, p.noun)}, iar ${p.name2} are ${c(p.b, p.noun)}. Cu câte ${many(p.noun)} are ${p.name} mai mult decât ${p.name2}?`,
+  'hint.problem.add': 'Afli totalul, deci aduni: {a} + {b}.',
+  'hint.problem.sub': 'Afli cât a rămas, deci scazi: {a} − {b}.',
+  'hint.problem.more': '„Cu {b} mai multe” înseamnă că aduni: {a} + {b}.',
+  'hint.problem.less': '„Cu {b} mai puține” înseamnă că scazi: {a} − {b}.',
+  'hint.problem.difference': 'Ca să afli cu cât e mai mult, scazi: {a} − {b}.',
+}
