@@ -8,7 +8,11 @@ import { createRng } from './rng.js'
 import { buildSeries } from './series.js'
 
 const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'none'])
-const clean = (text) => expect(text).not.toMatch(/undefined|NaN|\{|\}/)
+// Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 sute”, „1 unități”, „1 mere”.
+const clean = (text) => {
+  expect(text).not.toMatch(/undefined|NaN|\{|\}/)
+  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese)\b/)
+}
 
 describe('registry', () => {
   it('fiecare skill din taxonomie are generator, și invers', () => {

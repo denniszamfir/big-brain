@@ -43,6 +43,11 @@ describe('t', () => {
     )
   })
 
+  it('acordă sutele, zecile și unitățile la singular', () => {
+    expect(t('hint.place.digits3', { n: 111, h: 1, t: 1, u: 1 })).toBe('111 are 1 sută, 1 zece și 1 unitate.')
+    expect(t('hint.place.digits2', { n: 40, t: 4, u: 0 })).toBe('40 are 4 zeci și 0 unități.')
+  })
+
   it('render primește { key, params }', () => {
     expect(render({ key: 'prompt.compute' })).toBe('Calculează')
     expect(hasMessage('prompt.compute')).toBe(true)

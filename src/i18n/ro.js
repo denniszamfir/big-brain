@@ -23,7 +23,15 @@ export const NOUNS = {
   piece: { one: 'piesă', many: 'piese' },
 }
 
-export const NAMES = ['Sof', 'Ana', 'Mihai', 'Ioana', 'Radu', 'Maria', 'Andrei', 'Elena', 'Tudor', 'Irina']
+// Ordinele: „1 sută”, „3 sute”, „1 zece”, „0 zeci”, „1 unitate”.
+export const PLACE_NOUNS = {
+  hundred: { one: 'sută', many: 'sute' },
+  ten: { one: 'zece', many: 'zeci' },
+  unit: { one: 'unitate', many: 'unități' },
+}
+const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
+
+export const NAMES =['Sof', 'Ana', 'Mihai', 'Ioana', 'Radu', 'Maria', 'Andrei', 'Elena', 'Tudor', 'Irina']
 
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
@@ -89,10 +97,11 @@ export const ro = {
   'choice.odd': 'impar',
 
   // Indicii: numere
-  'hint.place.form3': '{h} sute, {t} zeci și {u} unități se scriu una după alta.',
-  'hint.place.form2': '{t} zeci și {u} unități se scriu una după alta.',
-  'hint.place.digits3': '{n} are {h} sute, {t} zeci și {u} unități.',
-  'hint.place.digits2': '{n} are {t} zeci și {u} unități.',
+  'hint.place.form3': (p) =>
+    `${place(p.h, 'hundred')}, ${place(p.t, 'ten')} și ${place(p.u, 'unit')}: cifrele ${p.h}, ${p.t} și ${p.u} se scriu una după alta.`,
+  'hint.place.form2': (p) => `${place(p.t, 'ten')} și ${place(p.u, 'unit')}: cifrele ${p.t} și ${p.u} se scriu una după alta.`,
+  'hint.place.digits3': (p) => `${p.n} are ${place(p.h, 'hundred')}, ${place(p.t, 'ten')} și ${place(p.u, 'unit')}.`,
+  'hint.place.digits2': (p) => `${p.n} are ${place(p.t, 'ten')} și ${place(p.u, 'unit')}.`,
   'hint.compare.order3': 'Compară întâi sutele, apoi zecile, apoi unitățile.',
   'hint.compare.order2': 'Compară întâi zecile, apoi unitățile.',
   'hint.compare.signs': 'Semnul „<” arată spre numărul mai mic.',
@@ -122,12 +131,12 @@ export const ro = {
   'hint.written.hundredsCarry': 'Adună sutele și 1 ținut minte: {a} + {b} + 1 = {r}.',
   'hint.written.keep': 'Scrii {d} și ții minte 1.',
   'hint.writtenSub.units': 'Scade unitățile: {a} − {b} = {r}.',
-  'hint.writtenSub.borrowUnits': '{a} unități sunt mai puține decât {b}, așa că împrumuți 1 zece: {a10} − {b} = {r}.',
+  'hint.writtenSub.borrowUnits': 'La unități, {a} e mai mic decât {b}, așa că împrumuți 1 zece: {a10} − {b} = {r}.',
   'hint.writtenSub.tens': 'Scade zecile: {a} − {b} = {r}.',
-  'hint.writtenSub.borrowTens': '{a} zeci sunt mai puține decât {b}, așa că împrumuți 1 sută: {a10} − {b} = {r}.',
+  'hint.writtenSub.borrowTens': 'La zeci, {a} e mai mic decât {b}, așa că împrumuți 1 sută: {a10} − {b} = {r}.',
   'hint.writtenSub.hundreds': 'Scade sutele: {a} − {b} = {r}.',
-  'hint.writtenSub.lentTens': 'La zeci ai dat 1 împrumut, deci au rămas {r} zeci.',
-  'hint.writtenSub.lentHundreds': 'La sute ai dat 1 împrumut, deci au rămas {r} sute.',
+  'hint.writtenSub.lentTens': 'La zeci ai dat 1 împrumut, deci acolo a rămas {r}.',
+  'hint.writtenSub.lentHundreds': 'La sute ai dat 1 împrumut, deci acolo a rămas {r}.',
 
   // Indicii: numărul necunoscut
   'hint.missing.addend': 'Termenul necunoscut se află prin scădere: {sum} − {known}.',
