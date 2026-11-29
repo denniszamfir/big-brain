@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { stepsForSolved } from '../build/steps.js'
 import { getSet } from '../catalog/catalog.js'
+import { SERIES_LENGTH } from '../exercises/series.js'
 import BrickButton from '../components/BrickButton.jsx'
 import Confetti from '../components/Confetti.jsx'
 import StatCard from '../components/StatCard.jsx'
@@ -11,8 +12,6 @@ import { t } from '../i18n/index.js'
 import { sounds } from '../sound/sounds.js'
 import { setProgressOf } from '../storage/progress.js'
 import './SeriesSummaryScreen.css'
-
-const SERIES_LENGTH = 20
 
 // Titlul după cât a rezolvat din prima. Niciodată un mesaj negativ.
 const titleTier = (percent) => (percent === 100 ? 'perfect' : percent >= 80 ? 'great' : percent >= 50 ? 'good' : 'done')
