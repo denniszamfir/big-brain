@@ -2,9 +2,14 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { hasMessage } from '../i18n/index.js'
 import { CHAPTERS } from '../skills/taxonomy.js'
-import { GRADES, getSet, getTopic, isAvailableGrade, SETS, TOPICS } from './catalog.js'
+import { assetUrl, GRADES, getSet, getTopic, isAvailableGrade, SETS, TOPICS } from './catalog.js'
 
 describe('catalog', () => {
+  it('căile fișierelor din public/ primesc prefixul site-ului (/ local, /big-brain/ pe GitHub Pages)', () => {
+    expect(assetUrl('models/casa.mpd')).toBe(`${import.meta.env.BASE_URL}models/casa.mpd`)
+    expect(assetUrl('models/casa.mpd')).toBe('/models/casa.mpd') // în teste, prefixul e /
+  })
+
   it('doar clasa a II-a e disponibilă', () => {
     expect(GRADES.filter((g) => g.available).map((g) => g.id)).toEqual([2])
     expect(isAvailableGrade(2)).toBe(true)
