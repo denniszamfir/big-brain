@@ -17,18 +17,44 @@
   gap: var(--space-5);
 }
 
-.card-grid--small {
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-}
-
-/* Cele 5 capitole pe un rând pe laptop; mai puține coloane pe ecrane înguste. */
+/* Subiectele: maximum 3 pe rând, ca fiecare card să aibă loc; 2 sau 1 pe ecrane înguste. */
 .card-grid--topics {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-@media (max-width: 1000px) {
+.card-grid--topics .number-brick--small {
+  height: 104px;
+  font-size: 3.2rem;
+}
+
+/* Subiectele „în curând”: aceeași grilă, carduri mai scunde. */
+.card-grid--soon .pick-card {
+  padding: var(--space-4) var(--space-5);
+}
+
+/* „Toate subiectele”: cărămida galbenă și conturul în culoarea accent, ca să se vadă că e altfel. */
+.pick-card--mixed {
+  border-color: var(--accent);
+  box-shadow: 0 6px 0 var(--accent-dark);
+}
+
+.pick-card--mixed .pick-card__media {
+  background: var(--accent);
+}
+
+.pick-card--mixed .number-brick {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
   .card-grid--topics {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .card-grid--topics {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

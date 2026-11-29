@@ -1,4 +1,5 @@
-// ③ Alege subiectul: capitolele din programă, apoi subiectele „în curând”.
+// ③ Alege subiectul: „Toate subiectele”, capitolele din programă, apoi subiectele „în curând”.
+// Maximum 3 carduri pe rând, ca fiecare să aibă loc.
 import { TOPICS } from '../catalog/catalog.js'
 import PickCard from '../components/PickCard.jsx'
 import TopBar from '../components/TopBar.jsx'
@@ -20,7 +21,12 @@ export default function TopicScreen({ state, dispatch }) {
         {available.map((topic) => (
           <PickCard
             key={topic.id}
-            media={<span className="number-brick number-brick--small">{topic.number}</span>}
+            className={topic.mixed ? 'pick-card--mixed' : ''}
+            media={
+              <span className="number-brick number-brick--small">
+                {topic.mixed ? t('screen.topic.allNumbers') : topic.number}
+              </span>
+            }
             title={t(`chapter.${topic.id}`)}
             subtitle={t(`topic.example.${topic.id}`)}
             onClick={() => dispatch({ type: 'chooseTopic', chapterId: topic.id, seed: Date.now() })}
@@ -28,7 +34,7 @@ export default function TopicScreen({ state, dispatch }) {
         ))}
       </div>
       <h2 className="section-label">{t('screen.topic.soon')}</h2>
-      <div className="card-grid card-grid--small">
+      <div className="card-grid card-grid--topics card-grid--soon">
         {upcoming.map((topic) => (
           <PickCard key={topic.id} locked title={t(`topic.${topic.id}`)} />
         ))}
