@@ -1,0 +1,79 @@
+/* ⑦ Casa terminată: casa mare în stânga, titlul, cardurile și butoanele în dreapta. */
+.house-done {
+  max-width: 1240px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'top top'
+    'stage info';
+  gap: var(--space-5) var(--space-6);
+}
+
+.house-done > .top-bar {
+  grid-area: top;
+}
+
+.house-done__stage {
+  grid-area: stage;
+  min-height: 420px;
+  height: calc(100svh - 150px);
+  max-height: 720px;
+}
+
+.house-done__info {
+  grid-area: info;
+  align-self: center;
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+  text-align: center;
+}
+
+.house-done__head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.house-done__title {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+.house-done__text {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.house-done__cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.house-done__cards .stat-card__value {
+  font-size: 1.8rem;
+}
+
+.house-done__actions {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+@media (max-width: 860px) {
+  .house-done {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'top'
+      'stage'
+      'info';
+  }
+
+  .house-done__stage {
+    height: 60svh;
+  }
+}

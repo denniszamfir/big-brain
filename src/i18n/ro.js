@@ -116,9 +116,25 @@ export const ro = {
   'summary.firstTry': 'Din prima',
   'summary.percent': '{n}%',
   'summary.time': 'Timp',
-  'summary.minutes': (p) => (p.n < 1 ? 'sub 1 min' : `${p.n} min`),
+  // Timpul în minute: „sub 1 min”, „12 min”, „1 h 15 min” (un set întreg poate trece de o oră).
+  'summary.minutes': (p) => {
+    if (p.n < 1) return 'sub 1 min'
+    if (p.n < 60) return `${p.n} min`
+    const hours = Math.floor(p.n / 60)
+    const minutes = p.n % 60
+    return minutes ? `${hours} h ${minutes} min` : `${hours} h`
+  },
   'summary.again': 'Încă o serie',
   'summary.done': 'Gata pe azi',
+
+  // ⑦ Casa terminată (cardurile „Din prima” și „Timp” folosesc textele rezumatului)
+  'houseDone.title': 'Ai construit {set}!',
+  'houseDone.text': (p) =>
+    `Ai rezolvat ${countNoun(p.exercises, { one: 'exercițiu', many: 'exerciții' })} și ai pus fiecare piesă la locul ei.`,
+  'houseDone.pieces': 'Piese',
+  'houseDone.exercises': 'Exerciții',
+  'houseDone.replay': 'Vezi cum ai construit-o',
+  'houseDone.done': 'Gata',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',
