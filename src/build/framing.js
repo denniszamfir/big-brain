@@ -9,6 +9,13 @@ export const MIN_SHARE = 0.35
 // Distanța camerei față de centru, în raze (aceeași ca la încadrarea casei complete).
 export const DISTANCE_PER_RADIUS = 2.4
 
+// Distanța camerei pentru o rază dată. DISTANCE_PER_RADIUS e gândit pentru înălțimea cadrului;
+// pe o scenă mai îngustă decât înaltă (aspect < 1), lățimea e cea care contează, deci camera
+// stă proporțional mai departe, ca modelul să nu iasă prin laterale când se rotește.
+export function cameraDistance(radius, aspect = 1) {
+  return (radius * DISTANCE_PER_RADIUS) / Math.min(1, aspect)
+}
+
 const center = (box) => box.min.map((v, i) => (v + box.max[i]) / 2)
 const radius = (box) => Math.hypot(...box.max.map((v, i) => v - box.min[i])) / 2
 

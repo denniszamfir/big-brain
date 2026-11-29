@@ -17,7 +17,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js'
 import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js'
-import { DISTANCE_PER_RADIUS, frameFor } from './framing.js'
+import { cameraDistance, frameFor } from './framing.js'
 import { landingShift } from './landing.js'
 import { regularSteps, stepLimit } from './steps.js'
 
@@ -150,7 +150,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     const radius = box.getSize(new THREE.Vector3()).length() * 0.5
     modelRadius = radius
     controls.target.copy(center)
-    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(radius * DISTANCE_PER_RADIUS).add(center)
+    camera.position.set(-1.6, 0.9, 1.4).normalize().multiplyScalar(cameraDistance(radius, camera.aspect)).add(center)
     camera.near = radius / 100
     camera.far = radius * 20
     camera.updateProjectionMatrix()
@@ -223,7 +223,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     const visible = whole ? fullBox : visibleBox(model)
     const frame = frameFor(visible.isEmpty() ? null : toPlain(visible), toPlain(fullBox))
     const toTarget = new THREE.Vector3(...frame.center)
-    const toDistance = frame.radius * DISTANCE_PER_RADIUS
+    const toDistance = cameraDistance(frame.radius, camera.aspect)
     if (!animate || prefersReducedMotion()) {
       cameraMove = null
       placeCamera(toTarget, toDistance)
@@ -451,7 +451,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     if (groundDisc) groundDisc.visible = false
     cameraMove = null
     const radius = box.getSize(new THREE.Vector3()).length() * 0.5
-    placeCamera(center, radius * DISTANCE_PER_RADIUS * 1.4)
+    placeCamera(center, cameraDistance(radius, camera.aspect) * 1.4)
   }
 
   function leaveAlone() {

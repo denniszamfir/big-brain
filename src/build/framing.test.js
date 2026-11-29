@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { frameFor, MIN_SHARE } from './framing.js'
+import { cameraDistance, DISTANCE_PER_RADIUS, frameFor, MIN_SHARE } from './framing.js'
+
+describe('cameraDistance', () => {
+  it('pe o scenă lată sau pătrată, distanța obișnuită', () => {
+    expect(cameraDistance(100, 1)).toBe(100 * DISTANCE_PER_RADIUS)
+    expect(cameraDistance(100, 1.6)).toBe(100 * DISTANCE_PER_RADIUS)
+  })
+
+  it('pe o scenă îngustă, camera stă mai departe (cât să încapă pe lățime)', () => {
+    expect(cameraDistance(100, 0.5)).toBe(200 * DISTANCE_PER_RADIUS)
+  })
+})
 
 // Casa completă: 400 × 300 × 0 → diagonala 500, raza 250.
 const full = { min: [0, 0, 0], max: [400, 300, 0] }
