@@ -10,6 +10,7 @@ const EXERCISES_PER_SET = 80
 const stepAfterExercise = (k, numSteps) => Math.round((k / EXERCISES_PER_SET) * numSteps) - 1
 
 const MODELS = [
+  { id: 'house', label: 'Modern House 31153 (setul ales)', url: '/models/31153-1-ModernHouse.mpd_Packed.mpd' },
   { id: 'atst', label: 'AT-ST UCS (mare)', url: '/models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd' },
   { id: 'xwing', label: 'X-wing (mediu)', url: '/models/7140-1-X-wingFighter.mpd_Packed.mpd' },
 ]
