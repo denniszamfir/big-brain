@@ -1,0 +1,82 @@
+# Flow-ul aplicației big-brain
+
+**Definit:** 29.11.2026, împreună cu utilizatorul. Ecranele, în ordine, și ce se întâmplă între ele.
+
+```
+Prima vizită:  ① Clasa → ② Setul → ③ Subiectul → ④ Exerciții
+Revenire:      Continuă ───────────────────────→ ④ Exerciții     (link „Schimbă” → ③ sau ②)
+
+④ Exerciții (o serie = 20):
+     răspuns corect → piese în cutie → „Construiește!” → piesele aterizează pe casă
+După 20:  ⑤ Surpriză (full screen) → „Pune-o în casă” → ⑥ Rezumatul seriei
+După 80:  ⑦ Casa terminată
+```
+
+## ① Clasa
+
+- 4 carduri mari: Clasa 1, 2, 3, 4. Doar **clasa a II-a** e disponibilă; celelalte au lacăt și „În curând”.
+- Alegerea se ține minte.
+- Un link discret **„Pentru părinți”** (panoul vine mai târziu; până atunci „În curând”).
+
+## ② Setul
+
+- **Casa modernă** (31153) disponibilă, cu progresul: „Exercițiul 34 din 80” și imaginea casei.
+- 2–3 seturi „În curând”, cu **siluete proprii**, nu imagini oficiale ale seturilor.
+
+## ③ Subiectul
+
+- Cele **5 capitole** din programa clasei a II-a, în ordinea de la școală:
+  Numerele 0–100 · Adunarea și scăderea 0–100 · Numerele 100–1000 ·
+  Adunarea și scăderea 100–1000 · Scăderea cu împrumut, numărul necunoscut, probleme.
+- Sub ele, cu lacăt, **„În curând”**: Înmulțirea, Împărțirea, Ceasul, Banii.
+- Seria amestecă ~60% capitolul ales și ~40% recapitulare din capitolele anterioare.
+- **Casa crește la fel, indiferent de subiect**: progresul ține de set, nu de subiect.
+
+## Continuă (de la a doua vizită)
+
+- „Bună, Sof!”, imaginea casei în starea de acum, progresul și un buton mare **Continuă**.
+- Linkuri mici: **Schimbă subiectul** (→ ③) și **Schimbă setul** (→ ②).
+- Scopul: primul exercițiu la un singur clic distanță, în fiecare zi.
+
+## ④ Exerciții
+
+Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design-system.md`).
+
+- Numpad pe ecran **și** tastatura; 2–4 variante pentru exercițiile cu alegere.
+- Greșeală: animație blândă + **indiciile apar pe rând** (primul pas, apoi restul la cerere) +
+  încă o încercare. Fără „vieți”.
+- Răspuns corect: sunet + piesele câștigate „zboară” într-o **cutie cu piese** sub casă.
+- Butonul **„Construiește!”** (sau tasta **B**) pune piesele pe casă, cu animația de cădere și
+  click de cărămidă. Sof alege: după fiecare exercițiu sau mai multe deodată. Butonul pulsează
+  discret cât timp sunt piese în cutie.
+- La finalul seriei, piesele rămase în cutie se pun automat.
+- **✕ Ieșire:** „Vrei să te oprești? Seria rămâne salvată.” Seria se reia exact de unde a rămas.
+- Butonul de **sunet** e vizibil pe toate ecranele.
+
+## ⑤ Surpriza (după fiecare serie de 20)
+
+- Full screen, fundal întunecat, **confetti**, animație fină.
+- Surpriza **în 3D, rotindu-se**: seria 1 femeia, seria 2 papagalul, seria 3 bărbatul.
+- Mesaj: „Ai deblocat: Papagalul!” + sunet de sclipici.
+- Butonul **„Pune-o în casă”**: surpriza zboară la locul ei pe model.
+
+## ⑥ Rezumatul seriei
+
+- 3 carduri: pași câștigați, % din prima, timp.
+- **Încă o serie** sau **Gata pe azi**.
+
+## ⑦ Casa terminată (după 80 de exerciții)
+
+- Casa completă, **rotire de sărbătoare** și confetti.
+- **„Vezi cum ai construit-o”**: reluarea construcției în ~10 secunde.
+- Statisticile întregului set.
+- Mai târziu: o **diplomă** („Sof a construit Casa modernă!”, cu data) de descărcat sau printat.
+
+## Ordinea de construire (PR-uri)
+
+| PR | Ecrane |
+|---|---|
+| A | ①, ②, ③, Continuă (+ ecran temporar în locul exercițiilor) |
+| B | ④ Exerciții, cutia cu piese, sunete, ieșirea din serie |
+| C | ⑤ Surpriza, ⑥ Rezumatul seriei |
+| D | ⑦ Casa terminată |
