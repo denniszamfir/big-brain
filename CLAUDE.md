@@ -87,6 +87,13 @@ Decizii luate:
   (via Mobbin): preluăm tipare, structură și animații (`docs/design/duolingo-patterns.md`),
   dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
 - Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine.
+- **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
+  galben, fonturi Lilita One + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
+- **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
+- **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
+  bărbatul → casa completă.
+- **Sunete** scurte și blânde (corect, mai încearcă, click de cărămidă, combo, final, surpriză),
+  cu buton de oprire mereu vizibil, fără muzică de fundal.
 
 Mai târziu (nu în prima versiune): mai multe seturi de ales, subiecte Comper 2025-2026
 (etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, viață de zi cu zi,
@@ -96,6 +103,7 @@ traducerea interfeței în engleză, versiune de telefon.
 
 - `docs/spikes/ldraw.md`: rezultatele spike-ului 3D, ce e posibil și limitele.
 - `docs/design/duolingo-patterns.md`: tiparele de UI preluate din Duolingo, adaptate pentru web.
+- `docs/design/design-system.md`: culori, fonturi, componente, sunete. Sursa de adevăr pentru UI.
 
 ## Constrângeri
 

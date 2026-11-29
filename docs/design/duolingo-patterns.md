@@ -45,7 +45,7 @@ Duolingo dă recompensa **la final** de lecție. Pe ecranul lat de laptop putem 
 - **Dreapta:** viewer-ul 3D (din spike-ul LDraw), cu progresul setului.
 - **Telefon (mai târziu):** modelul se strânge într-o fereastră mică deasupra exercițiului.
 
-*Status: propunere, de confirmat la design.*
+*Status: **decis** (29.11.2026).*
 
 ---
 
@@ -169,8 +169,10 @@ fără fizică realistă; efectele multe costă performanță (atenție pe telef
 - Contrast suficient pentru text (WCAG AA).
 - 2–3 variante de paletă, din care alege utilizatorul.
 
-## Întrebări deschise
+## Decizii (29.11.2026)
 
-- Confirmăm layout-ul în două coloane (exercițiu | model 3D)?
-- Ce surprize punem între serii, dacă setul ales nu are minifigurine?
-- Vrem sunete (corect, combo, final)? Cu buton de oprire?
+- **Layout:** două coloane, exercițiul în stânga, casa 3D în dreapta.
+- **Surprize între serii** (Modern House): femeia → papagalul → bărbatul → casa completă.
+- **Sunete:** da, scurte și blânde, cu buton de oprire vizibil; detalii în
+  `docs/design/design-system.md`.
+- **Paleta:** „Curcubeu de cărămizi”, în `docs/design/design-system.md`.
