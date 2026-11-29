@@ -44,8 +44,9 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 - CI: `.github/workflows/ci.yml` rulează lint + teste + build la fiecare pull request
 - Datele (progres, scoruri) se țin în `localStorage`, în browser. Fără backend până nu e nevoie.
 - Construcția 3D: modele LDraw afișate cu three.js (`LDrawLoader`), pas cu pas.
-  Spike încheiat cu succes (~1 s încărcare pentru 1065 piese, 60 FPS); viewer-ul de pornire
-  e în `src/spike/ldrawViewer.js` și se mută în `src/build/` la primul feature real.
+  Viewer-ul e în `src/build/ldrawViewer.js`; surprizele (minifigurine, papagal) se ascund după
+  numele sub-modelului (`catalog.js`), iar casa arată doar pașii obișnuiți (`src/build/steps.js`).
+- Sunete: generate în cod cu Web Audio (`src/sound/sounds.js`), fără fișiere audio.
 - Hosting planificat: Netlify (sau alternativă cu protecție prin parolă), deploy automat din GitHub.
 
 ## Structura
@@ -53,17 +54,19 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 ```
 src/
   App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
-  app/          state.js: reducer pur pentru flow (clasă → set → subiect → exerciții, Continuă, Înapoi)
-  screens/      un fișier per ecran (GradeScreen, SetScreen, TopicScreen, ContinueScreen, …) + Screen.css
-  components/   UI refolosibil: BrickButton, PickCard, TopBar, SetSilhouette, icons (fiecare cu CSS-ul ei)
+  app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie
+  screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, SeriesDone) + Screen.css
+  components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
+                FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, icons (fiecare cu CSS-ul ei)
   catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
   skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei
   i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
-  build/        viewer-ul LDraw și logica „exercițiu → pași de construcție”                       [PR B]
-  spike/        experimentul LDraw, la #spike, încărcat separat (se mută în build/ în PR B)
+  build/        ldrawViewer.js (three.js), BuildStage.jsx (casa, încărcată separat), steps.js
+  sound/        sounds.js: sunetele generate în cod
+  spike/        pagina de test 3D, la #spike (folosește viewer-ul din build/)
 scripts/        unelte de dezvoltare (sample-series.mjs)
 public/models/  modelele LDraw ale seturilor
 public/sets/    imaginile seturilor

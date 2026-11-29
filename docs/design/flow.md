@@ -43,8 +43,10 @@ După 80:  ⑦ Casa terminată
 Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design-system.md`).
 
 - Numpad pe ecran **și** tastatura; 2–4 variante pentru exercițiile cu alegere.
-- Greșeală: animație blândă + **indiciile apar pe rând** (primul pas, apoi restul la cerere) +
-  încă o încercare. Fără „vieți”.
+- Greșeală: animație blândă + **indiciile apar pe rând** (prima greșeală: primul pas; a doua:
+  toată rezolvarea) + încă o încercare. Fără „vieți”. **Nu treci mai departe până nu răspunzi
+  corect**, deci casa se termină după exact 80 de exerciții (4 serii).
+- „N la rând” crește doar la răspunsuri corecte din prima, fără indiciu (★ în cutie).
 - Răspuns corect: sunet + piesele câștigate „zboară” într-o **cutie cu piese** sub casă.
 - Butonul **„Construiește!”** (sau tasta **B**) pune piesele pe casă, cu animația de cădere și
   click de cărămidă. Sof alege: după fiecare exercițiu sau mai multe deodată. Butonul pulsează
@@ -76,7 +78,7 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 
 | PR | Ecrane |
 |---|---|
-| A | ①, ②, ③, Continuă (+ ecran temporar în locul exercițiilor) |
-| B | ④ Exerciții, cutia cu piese, sunete, ieșirea din serie |
+| A ✅ | ①, ②, ③, Continuă (+ ecran temporar în locul exercițiilor) |
+| B ✅ | ④ Exerciții, cutia cu piese, sunete, ieșirea din serie (+ final de serie temporar) |
 | C | ⑤ Surpriza, ⑥ Rezumatul seriei |
 | D | ⑦ Casa terminată |
