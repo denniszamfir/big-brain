@@ -5,6 +5,9 @@
 //   viewer.setStep(n, { animate: true })           // toate piesele până la pasul n (spike)
 //   const count = viewer.markSurprises([...nume])   // ascunde surprizele, întoarce nr. de pași obișnuiți
 //   viewer.showRegular(k, { animate: true })        // primii k pași obișnuiți + camera pe ei (aplicația)
+//   viewer.revealSurprises([...nume])               // surprizele deja câștigate stau în casă
+//   viewer.showSurpriseAlone(nume)                  // doar surpriza, rotindu-se (ecranul surprizei)
+//   const ms = viewer.placeSurprise(nume, k)         // surpriza zboară în casă (k pași construiți)
 //   viewer.dispose()
 
 import * as THREE from 'three'
@@ -13,6 +16,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js'
 import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js'
 import { DISTANCE_PER_RADIUS, frameFor } from './framing.js'
+import { landingShift } from './landing.js'
 import { regularSteps, stepLimit } from './steps.js'
 
 const ANIM_DURATION_MS = 450
@@ -22,8 +26,12 @@ const GLOW_MS = 1500
 const GLOW_STRENGTH = 0.9
 const SPARKLE_MS = 1200
 const SPARKLE_MAX = 120
+const FLIGHT_MS = 1100 // zborul surprizei în casă
+const HOP_MS = 600 // surpriza urcă la locul ei când casa crește
+const SPIN_PER_MS = 0.0012 // rotirea surprizei pe ecranul ei (radiani pe ms)
 
-export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glow = 0xffd23f } = {}) {
+// ground: culoarea discului de sol de sub casă (null = fără sol, ca în spike).
+export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glow = 0xffd23f, ground = null } = {}) {
   // --- scena, camera, renderer ---
   const renderer = new THREE.WebGLRenderer({ antialias: true })
   renderer.setPixelRatio(window.devicePixelRatio)
@@ -51,6 +59,11 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
   let glows = [] // { meshes: [{ mesh, original, copy }], start }
   let sparkles = [] // { points, start }
   const glowColor = new THREE.Color(glow)
+  const surpriseRoots = new Map() // nume → grupurile sub-modelului (de obicei unul)
+  let flights = [] // { obj, from, to, start, duration, arc } — poziții în lume
+  let alone = null // grupul cu surpriza afișată singură, care se rotește
+  let lastFrame = null
+  let groundDisc = null // solul de sub casă, ca surprizele puse „pe sol” să nu pară că plutesc
 
   // --- redimensionare automată după container ---
   const resize = () => {
@@ -73,6 +86,9 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     updateGlows(now)
     updateSparkles(now)
     updateCameraMove(now)
+    updateFlights(now)
+    if (alone && lastFrame !== null && !prefersReducedMotion()) alone.rotation.y += (now - lastFrame) * SPIN_PER_MS
+    lastFrame = now
     controls.update()
     renderer.render(scene, camera)
 
@@ -133,6 +149,32 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     camera.far = radius * 20
     camera.updateProjectionMatrix()
     controls.update()
+    addGround(box, radius)
+  }
+
+  // Un disc estompat sub casă, la nivelul solului.
+  function addGround(box, radius) {
+    if (ground === null) return
+    if (groundDisc) {
+      scene.remove(groundDisc)
+      groundDisc.geometry.dispose()
+      groundDisc.material.dispose()
+    }
+    groundDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(radius * 0.8, 64),
+      new THREE.MeshBasicMaterial({
+        color: ground,
+        map: sparkleTexture(),
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+        toneMapped: false, // culoarea exactă a tokenului
+      }),
+    )
+    groundDisc.rotation.x = -Math.PI / 2
+    const center = box.getCenter(new THREE.Vector3())
+    groundDisc.position.set(center.x, box.min.y - 0.5, center.z)
+    scene.add(groundDisc)
   }
 
   // Arată doar piesele până la pasul `step` inclusiv. -1 = nimic construit.
@@ -153,8 +195,12 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     const previous = currentStep
     currentStep = Math.max(-1, Math.min(step, last))
     model.traverse((obj) => {
-      // O surpriză ascunsă rămâne ascunsă, cu tot ce conține, indiferent de pas.
-      if (obj.isGroup) obj.visible = obj.userData.buildingStep <= currentStep && !obj.userData.hiddenSurprise
+      if (!obj.isGroup) return
+      // O surpriză ascunsă rămâne ascunsă, cu tot ce conține; una dezvăluită se vede întreagă,
+      // indiferent de pas (pașii ei din model vin după casă).
+      obj.visible = obj.userData.inSurprise
+        ? !obj.userData.hiddenSurprise
+        : obj.userData.buildingStep <= currentStep
     })
     return previous
   }
@@ -206,8 +252,11 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     if (!model) return 0
     const wanted = names.map((name) => name.toLowerCase())
     model.traverse((obj) => {
-      if (!obj.isGroup || !wanted.some((name) => obj.name.toLowerCase().endsWith(name))) return
+      const name = obj.isGroup && wanted.find((n) => obj.name.toLowerCase().endsWith(n))
+      if (!name || obj.userData.inSurprise) return
       obj.userData.hiddenSurprise = true
+      obj.userData.home = obj.position.clone() // locul din model, înainte de orice coborâre
+      surpriseRoots.set(name, [...(surpriseRoots.get(name) ?? []), obj])
       obj.traverse((inner) => {
         inner.userData.inSurprise = true
       })
@@ -224,6 +273,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
   function showRegular(count, { animate = false, glowSteps = [] } = {}) {
     if (!model || !regular) return
     const previous = applyStep(stepLimit(regular, count))
+    settleSurprises({ animate })
     frameVisible({ animate })
     if (!animate || currentStep <= previous) return
 
@@ -334,6 +384,108 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     s.points.material.dispose()
   }
 
+  // --- surprizele ---
+  const rootsOf = (name) => surpriseRoots.get(name.toLowerCase()) ?? []
+  const revealedRoots = () => [...surpriseRoots.values()].flat().filter((root) => !root.userData.hiddenSurprise)
+
+  // Surprizele câștigate înainte stau în casă (fără animație).
+  function revealSurprises(names) {
+    if (!model) return
+    names.forEach((name) => rootsOf(name).forEach((root) => (root.userData.hiddenSurprise = false)))
+    applyStep(currentStep)
+    settleSurprises({ animate: false })
+  }
+
+  // Unde stă acum fiecare surpriză din casă (vezi landing.js); cu { animate }, urcă printr-un salt.
+  function settleSurprises({ animate }) {
+    const built = collectParts(model, (p) => !p.userData.inSurprise && isRendered(p)).map((p) =>
+      toPlain(new THREE.Box3().setFromObject(p)),
+    )
+    for (const root of revealedRoots()) {
+      if (flights.some((f) => f.obj === root)) continue
+      const from = root.getWorldPosition(new THREE.Vector3())
+      root.position.copy(root.userData.home)
+      root.updateMatrixWorld(true)
+      const shift = landingShift(toPlain(new THREE.Box3().setFromObject(root)), built, fullBox.min.y)
+      const to = root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, shift, 0))
+      setWorldPosition(root, to)
+      const moved = from.distanceTo(to) > 0.5
+      if (animate && root.userData.placed && moved && !prefersReducedMotion()) {
+        startFlight(root, from, to, HOP_MS, modelRadius * 0.08)
+      }
+      root.userData.placed = true
+    }
+  }
+
+  // Doar surpriza, mărită și rotindu-se, pe o copie (casa rămâne neatinsă, dar ascunsă).
+  function showSurpriseAlone(name) {
+    const [root] = rootsOf(name)
+    if (!model || !root) return
+    leaveAlone()
+    model.updateMatrixWorld(true)
+    const copy = root.clone(true)
+    copy.traverse((obj) => (obj.visible = true))
+    root.matrixWorld.decompose(copy.position, copy.quaternion, copy.scale)
+    copy.updateMatrixWorld(true)
+    const box = new THREE.Box3().setFromObject(copy)
+    const center = box.getCenter(new THREE.Vector3())
+    alone = new THREE.Group()
+    alone.position.copy(center)
+    copy.position.sub(center)
+    alone.add(copy)
+    scene.add(alone)
+    model.visible = false
+    if (groundDisc) groundDisc.visible = false
+    cameraMove = null
+    const radius = box.getSize(new THREE.Vector3()).length() * 0.5
+    placeCamera(center, radius * DISTANCE_PER_RADIUS * 1.4)
+  }
+
+  function leaveAlone() {
+    if (!alone) return
+    scene.remove(alone) // geometria și materialele sunt ale casei; nu le eliberăm
+    alone = null
+    model.visible = true
+    if (groundDisc) groundDisc.visible = true
+  }
+
+  // Surpriza zboară în casă și aterizează la locul ei (sau sub el). `count` = pași obișnuiți construiți.
+  // Piesele încă necăzute până la `count` cad în același timp. Întoarce durata zborului (ms).
+  function placeSurprise(name, count) {
+    const roots = rootsOf(name)
+    if (!model || roots.length === 0) return 0
+    leaveAlone()
+    roots.forEach((root) => {
+      root.userData.hiddenSurprise = false
+      root.userData.placed = false
+    })
+    showRegular(count, { animate: true }) // pune și surpriza la locul ei, apoi încadrează camera
+    if (prefersReducedMotion()) return 0
+    roots.forEach((root) => {
+      const to = root.getWorldPosition(new THREE.Vector3())
+      const from = to.clone().add(new THREE.Vector3(0, modelRadius * 0.6, 0))
+      setWorldPosition(root, from)
+      startFlight(root, from, to, FLIGHT_MS, modelRadius * 0.25)
+    })
+    return FLIGHT_MS
+  }
+
+  function startFlight(obj, from, to, duration, arc) {
+    flights = flights.filter((f) => f.obj !== obj)
+    flights.push({ obj, from, to, start: performance.now(), duration, arc })
+  }
+
+  function updateFlights(now) {
+    if (flights.length === 0) return
+    flights = flights.filter((f) => {
+      const t = Math.min(1, Math.max(0, (now - f.start) / f.duration))
+      const pos = f.from.clone().lerp(f.to, easeInOutCubic(t))
+      pos.y += Math.sin(Math.PI * t) * f.arc
+      setWorldPosition(f.obj, pos)
+      return t < 1
+    })
+  }
+
   // Pentru fiecare piesă nouă: pornește deasupra (în coordonatele lumii) și coboară la locul ei.
   // Întoarce momentul în care pornește fiecare piesă (în ordinea din `parts`).
   function startDropAnimations(parts) {
@@ -384,6 +536,11 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     glows = []
     sparkles.forEach(removeSparkles)
     sparkles = []
+    flights = []
+    if (alone) scene.remove(alone)
+    alone = null
+    groundDisc?.geometry.dispose()
+    groundDisc?.material.dispose()
     renderer.setAnimationLoop(null)
     resizeObserver.disconnect()
     controls.dispose()
@@ -394,7 +551,28 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     renderer.domElement.remove()
   }
 
-  return { load, setStep, markSurprises, showRegular, dispose }
+  return {
+    load,
+    setStep,
+    markSurprises,
+    showRegular,
+    revealSurprises,
+    showSurpriseAlone,
+    placeSurprise,
+    dispose,
+  }
+}
+
+// Mută un obiect astfel încât să ajungă în punctul `world` (părintele poate fi rotit).
+function setWorldPosition(obj, world) {
+  obj.position.copy(obj.parent.worldToLocal(world.clone()))
+  obj.updateMatrixWorld(true)
+}
+
+// Se vede cu adevărat doar dacă și toți părinții lui se văd.
+function isRendered(obj) {
+  for (let o = obj; o; o = o.parent) if (!o.visible) return false
+  return true
 }
 
 // O „piesă” = un grup de tip Part. Nu numărăm piesele aflate în interiorul altei piese.
@@ -461,6 +639,7 @@ const toPlain = (box) => ({ min: box.min.toArray(), max: box.max.toArray() })
 const prefersReducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3)
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 const easeOutBack = (t) => {
   const c1 = 1.70158

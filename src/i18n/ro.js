@@ -11,6 +11,13 @@ export function countNoun(n, noun) {
   return `${n} ${needsDe ? 'de ' : ''}${noun.many}`
 }
 
+// Surprizele setului: numele afișat și pronumele din „Pune-o / Pune-l în casă”.
+const SURPRISES = {
+  woman: { name: 'Femeia', pronoun: 'o' },
+  parrot: { name: 'Papagalul', pronoun: 'l' },
+  man: { name: 'Bărbatul', pronoun: 'l' },
+}
+
 // Doar substantive cu plural la care „câte” e corect (neutre și feminine).
 export const NOUNS = {
   apple: { one: 'măr', many: 'mere' },
@@ -89,6 +96,14 @@ export const ro = {
   'tray.loading': 'Piese noi de construit',
   'tray.build': 'Construiește!',
   'tray.key': 'sau apasă B',
+
+  // ⑤ Surpriza de la finalul seriei
+  'surprise.kicker': 'Seria {n} e gata!',
+  'surprise.unlocked': (p) => `Ai deblocat: ${SURPRISES[p.id].name}!`,
+  // „Pune-o” pentru femeie, „Pune-l” pentru papagal și bărbat.
+  'surprise.place': (p) => `Pune-${SURPRISES[p.id].pronoun} în casă`,
+  'surprise.continue': 'Continuă',
+  'surprise.stage': (p) => `${SURPRISES[p.id].name}, în 3D`,
 
   // Final de serie (temporar, până la surpriză și rezumat)
   'seriesDone.title': 'Serie terminată!',

@@ -73,6 +73,13 @@ export const sounds = {
     if (!ctx) return
     tone(ctx, { freq: comboFrequency(combo), start: 0.24, dur: 0.16, type: 'triangle', gain: 0.12 })
   },
+  // Sclipici pentru surpriză: note sus, repezi, care urcă, cu o licărire la final.
+  sparkle() {
+    const ctx = audio()
+    if (!ctx) return
+    ;[1318.5, 1568, 1975.5, 2637].forEach((freq, i) => tone(ctx, { freq, start: i * 0.07, dur: 0.22, gain: 0.08 }))
+    tone(ctx, { freq: 3136, endFreq: 3520, start: 0.3, dur: 0.45, type: 'triangle', gain: 0.05 })
+  },
   // Câte un click pentru fiecare grup de piese (maxim 10), în cascadă, ca animația.
   build(steps) {
     const ctx = audio()

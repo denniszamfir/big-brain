@@ -6,6 +6,7 @@ import ExerciseScreen from './screens/ExerciseScreen.jsx'
 import GradeScreen from './screens/GradeScreen.jsx'
 import SeriesDoneScreen from './screens/SeriesDoneScreen.jsx'
 import SetScreen from './screens/SetScreen.jsx'
+import SurpriseScreen from './screens/SurpriseScreen.jsx'
 import TopicScreen from './screens/TopicScreen.jsx'
 import { setSoundEnabled } from './sound/sounds.js'
 import { loadProgress, saveProgress } from './storage/progress.js'
@@ -29,7 +30,7 @@ const SCREEN_COMPONENTS = {
   topic: TopicScreen,
   continue: ContinueScreen,
   exercises: ExerciseScreen,
-  surprise: SeriesDoneScreen,
+  surprise: SurpriseScreen,
   seriesSummary: SeriesDoneScreen,
 }
 

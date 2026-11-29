@@ -1,4 +1,4 @@
-// Casa 3D: arată exact câte exerciții sunt construite, fără surprize.
+// Casa 3D: arată exact câte exerciții sunt construite, plus surprizele deja câștigate.
 // Se încarcă separat (React.lazy), ca three.js să nu încetinească restul aplicației.
 import { useEffect, useRef, useState } from 'react'
 import { createLDrawViewer } from './ldrawViewer.js'
@@ -7,7 +7,8 @@ import { tokenColor } from './tokens.js'
 import './BuildStage.css'
 
 // firstTry: numerele exercițiilor din set (de la 1) rezolvate din prima; piesele lor strălucesc.
-export default function BuildStage({ set, built, firstTry = [], onStepsKnown }) {
+// unlocked: id-urile surprizelor câștigate (stau în casă).
+export default function BuildStage({ set, built, firstTry = [], unlocked = [], onStepsKnown }) {
   const containerRef = useRef(null)
   const viewerRef = useRef(null)
   const stepCountRef = useRef(null)
@@ -26,12 +27,15 @@ export default function BuildStage({ set, built, firstTry = [], onStepsKnown }) 
     const viewer = createLDrawViewer(containerRef.current, {
       background: tokenColor('--stage', '#e6e9ff'),
       glow: tokenColor('--accent', '#ffd23f'),
+      ground: tokenColor('--stage-ground', '#d3d8f5'),
     })
     viewerRef.current = viewer
     let cancelled = false
     viewer.load(set.model).then((info) => {
       if (cancelled || !info) return
       const count = viewer.markSurprises(set.surprises.map((s) => s.submodel))
+      // Surprizele se schimbă doar între serii (alt ecran), deci le citim o dată, la încărcare.
+      viewer.revealSurprises(set.surprises.filter((s) => unlocked.includes(s.id)).map((s) => s.submodel))
       stepCountRef.current = count
       onStepsKnown?.(count)
       setReady(true)

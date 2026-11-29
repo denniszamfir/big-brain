@@ -100,7 +100,7 @@ export default function ExerciseScreen({ state, dispatch }) {
   const exercise = currentExercise(session)
   const total = seriesExercises(session).length
   const set = getSet(session.setId)
-  const { exercisesDone, built } = setProgressOf(state.progress, set.id)
+  const { exercisesDone, built, surprises = [] } = setProgressOf(state.progress, set.id)
   const stepsAt = (solved) => stepsForSolved(solved, regularStepCount, set.exercises)
   const pending = exercisesDone - built
   const pendingSteps = regularStepCount ? stepsAt(exercisesDone) - stepsAt(built) : null
@@ -228,7 +228,7 @@ export default function ExerciseScreen({ state, dispatch }) {
         </header>
         <div className="exercise__stage">
           <Suspense fallback={<img className="set-image" src={set.image} alt="" />}>
-            <BuildStage set={set} built={built} firstTry={firstTry} onStepsKnown={onStepsKnown} />
+            <BuildStage set={set} built={built} firstTry={firstTry} unlocked={surprises} onStepsKnown={onStepsKnown} />
           </Suspense>
         </div>
         <PieceTray
