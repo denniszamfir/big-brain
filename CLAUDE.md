@@ -38,26 +38,46 @@ Doar pentru familie, momentan: fără reclame, fără monetizare, fără clasame
 - `npm run dev` – dev server local pe http://localhost:5173
 - `npm run build` – build de producție în `dist/`
 - `npm run lint` – verificare cod (oxlint)
+- `npm test` – testele automate (Vitest); `npm run test:watch` le rulează la fiecare salvare
+- `npm run sample -- --chapter g2.ch4 [--seed 7]` – afișează o serie de exerciții în terminal,
+  ca să citim formulările (testele prind matematica, nu și gramatica ciudată)
+- CI: `.github/workflows/ci.yml` rulează lint + teste + build la fiecare pull request
 - Datele (progres, scoruri) se țin în `localStorage`, în browser. Fără backend până nu e nevoie.
 - Construcția 3D: modele LDraw afișate cu three.js (`LDrawLoader`), pas cu pas.
   Spike încheiat cu succes (~1 s încărcare pentru 1065 piese, 60 FPS); viewer-ul de pornire
   e în `src/spike/ldrawViewer.js` și se mută în `src/build/` la primul feature real.
 - Hosting planificat: Netlify (sau alternativă cu protecție prin parolă), deploy automat din GitHub.
 
-## Structura (propusă; se confirmă la primul feature)
+## Structura
 
 ```
 src/
-  screens/      ecrane întregi (alegere set, serie de exerciții, final de serie, panou părinți)
-  components/   bucăți de UI refolosibile (butoane, numpad, ceas, bară de progres)
-  exercises/    generatoare de exerciții, funcții pure, câte un fișier per capitol
-  skills/       taxonomia de skill-uri și calculul scorurilor
-  build/        viewer-ul LDraw și logica „exercițiu → pași de construcție”
-  i18n/         toate textele din interfață (ro acum, en mai târziu)
-  storage/      citire/scriere progres în localStorage
+  screens/      ecrane întregi (alegere set, serie de exerciții, final de serie, panou părinți)   [de creat]
+  components/   bucăți de UI refolosibile (butoane, numpad, ceas, bară de progres)                 [de creat]
+  exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
+  skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei
+  build/        viewer-ul LDraw și logica „exercițiu → pași de construcție”                       [de creat]
+  i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
+  storage/      citire/scriere progres în localStorage                                           [de creat]
+  spike/        experimentul LDraw (temporar; se mută în build/)
+scripts/        unelte de dezvoltare (sample-series.mjs)
 public/models/  modelele LDraw ale seturilor
-docs/           concept, decizii, backlog
+docs/           concept, decizii, design, spike-uri
 ```
+
+Testele stau lângă cod (`*.test.js`).
+
+## Exerciții: cum adaugi un skill nou
+
+1. Skill-ul în `src/skills/taxonomy.js` (în capitolul potrivit) și eticheta `skill.<id>` în `ro.js`.
+2. Generatorul în `src/exercises/math/grade2/…`: primește `rng`, întoarce un exercițiu prin
+   `makeExercise` (`prompt`, `body`, `answer`, `hint` = listă de pași `{ key, params }`).
+3. Textele noi în `src/i18n/ro.js` (gramatică → funcție, nu text simplu).
+4. Legătura în `src/exercises/registry.js`.
+5. Teste pe 10.000 de seed-uri care recalculează răspunsul independent; apoi `npm run sample`.
+
+Exercițiile sunt date simple (fără UI). `body.kind`: `expr`, `compare`, `places`, `number`,
+`text`, `none`; `answer.kind`: `number` (numpad) sau `choice` (variante).
 
 ## Convenții de cod
 
