@@ -171,6 +171,22 @@ describe('seria și progresul', () => {
     expect(house(finished).completed).toBe(1)
   })
 
+  it('„Începe casa de la zero” în mijlocul casei: șterge casa și seria în curs, păstrează skill-urile', () => {
+    let state = complete()
+    for (let i = 0; i < 23; i++) {
+      state = solve(state)
+      if (!state.progress.currentSeries) state = reducer(state, { type: 'start', seed: i })
+    }
+    expect(house(state).exercisesDone).toBe(23)
+    expect(state.progress.currentSeries.index).toBe(3)
+    const skills = state.progress.skills
+    const restarted = reducer({ ...state, screen: 'continue' }, { type: 'rebuildSet' })
+    expect(house(restarted)).toMatchObject({ exercisesDone: 0, built: 0, seriesDone: 0, surprises: [], completed: 0 })
+    expect(restarted.progress.currentSeries).toBeNull()
+    expect(restarted.progress.skills).toBe(skills)
+    expect(reducer(restarted, { type: 'start', seed: 9 }).progress.currentSeries.index).toBe(0)
+  })
+
   it('„Construiește-o din nou”: casa de la zero, rămân skill-urile și numărul de case terminate', () => {
     let state = complete()
     for (let i = 0; i < 80; i++) {
