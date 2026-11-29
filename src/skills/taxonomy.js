@@ -1,0 +1,96 @@
+// Structura conținutului: materie → domeniu → skill, plus capitolele în ordinea programei.
+// Sursa ordinii: planificarea calendaristică Litera 2023, clasa a II-a (programa OMEN 3418/2013).
+// Etichetele pentru interfață sunt în src/i18n/ro.js: subject.*, domain.*, chapter.*, skill.*.
+
+export const SUBJECTS = [{ id: 'math' }]
+
+export const DOMAINS = [
+  { id: 'math.g2.numbers', subject: 'math' },
+  { id: 'math.g2.addSub', subject: 'math' },
+  { id: 'math.g2.problems', subject: 'math' },
+]
+
+export const CHAPTERS = [
+  {
+    id: 'g2.ch1',
+    weeks: 'I–II',
+    skills: [
+      'math.g2.num100.form',
+      'math.g2.num100.digits',
+      'math.g2.num100.compare',
+      'math.g2.num100.parity',
+      'math.g2.num100.round',
+      'math.g2.num100.neighbors',
+    ],
+  },
+  {
+    id: 'g2.ch2',
+    weeks: 'II–III',
+    skills: ['math.g2.add100.noCarry', 'math.g2.add100.carry', 'math.g2.sub100.noBorrow', 'math.g2.sub100.borrow'],
+  },
+  {
+    id: 'g2.ch3',
+    weeks: 'III–V',
+    skills: [
+      'math.g2.num1000.form',
+      'math.g2.num1000.digits',
+      'math.g2.num1000.compare',
+      'math.g2.num1000.order',
+      'math.g2.num1000.parity',
+      'math.g2.num1000.roundTens',
+      'math.g2.num1000.roundHundreds',
+    ],
+  },
+  {
+    id: 'g2.ch4',
+    weeks: 'V–VII',
+    skills: [
+      'math.g2.add1000.noCarry',
+      'math.g2.add1000.carryUnits',
+      'math.g2.add1000.carryTens',
+      'math.g2.add1000.carryBoth',
+      'math.g2.sub1000.noBorrow',
+    ],
+  },
+  {
+    id: 'g2.ch5',
+    weeks: 'VII–X',
+    skills: [
+      'math.g2.sub1000.borrowTens',
+      'math.g2.sub1000.borrowHundreds',
+      'math.g2.sub1000.borrowBoth',
+      'math.g2.missing',
+      'math.g2.problems.oneOp',
+    ],
+  },
+]
+
+const domainOf = (skillId) => {
+  if (skillId.includes('.num100.') || skillId.includes('.num1000.')) return 'math.g2.numbers'
+  if (skillId.includes('.problems.')) return 'math.g2.problems'
+  return 'math.g2.addSub'
+}
+
+export const SKILLS = CHAPTERS.flatMap((chapter) =>
+  chapter.skills.map((id) => ({ id, chapter: chapter.id, domain: domainOf(id) })),
+)
+
+const skillsById = new Map(SKILLS.map((skill) => [skill.id, skill]))
+
+export function getSkill(id) {
+  const skill = skillsById.get(id)
+  if (!skill) throw new Error(`Skill necunoscut: ${id}`)
+  return skill
+}
+
+export function getChapter(id) {
+  const chapter = CHAPTERS.find((ch) => ch.id === id)
+  if (!chapter) throw new Error(`Capitol necunoscut: ${id}`)
+  return chapter
+}
+
+// Capitolele dinaintea celui dat, în ordinea programei (pentru recapitulare).
+export function chaptersBefore(id) {
+  const index = CHAPTERS.indexOf(getChapter(id))
+  return CHAPTERS.slice(0, index)
+}
