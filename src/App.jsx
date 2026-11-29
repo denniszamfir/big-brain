@@ -7,6 +7,7 @@ import GradeScreen from './screens/GradeScreen.jsx'
 import SeriesDoneScreen from './screens/SeriesDoneScreen.jsx'
 import SetScreen from './screens/SetScreen.jsx'
 import TopicScreen from './screens/TopicScreen.jsx'
+import { setSoundEnabled } from './sound/sounds.js'
 import { loadProgress, saveProgress } from './storage/progress.js'
 
 // Pagina de spike (#spike) se încarcă separat, ca three.js să nu încetinească restul aplicației.
@@ -39,6 +40,11 @@ export default function App() {
   useEffect(() => {
     saveProgress(state.progress)
   }, [state.progress])
+
+  // Butonul de sunet pornește/oprește toate sunetele.
+  useEffect(() => {
+    setSoundEnabled(state.progress.settings.sound)
+  }, [state.progress.settings.sound])
 
   // La schimbarea ecranului, pagina pornește de sus.
   useEffect(() => {

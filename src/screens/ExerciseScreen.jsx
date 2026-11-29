@@ -1,5 +1,5 @@
 // ④ Exerciții: în stânga exercițiul, în dreapta casa (docs/design/flow.md).
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { currentExercise, hasAnswer, seriesExercises } from '../app/session.js'
 import { stepsForSolved } from '../build/steps.js'
 import { getSet } from '../catalog/catalog.js'
@@ -14,6 +14,7 @@ import PieceTray from '../components/PieceTray.jsx'
 import SeriesBar from '../components/SeriesBar.jsx'
 import { SoundOffIcon, SoundOnIcon } from '../components/icons.jsx'
 import { render, t } from '../i18n/index.js'
+import { sounds } from '../sound/sounds.js'
 import { setProgressOf } from '../storage/progress.js'
 import './ExerciseScreen.css'
 
@@ -25,6 +26,34 @@ export default function ExerciseScreen({ state, dispatch }) {
   const [confirmExit, setConfirmExit] = useState(false)
   const [pressed, setPressed] = useState(null)
   const [regularStepCount, setRegularStepCount] = useState(null) // vine de la casa 3D, după încărcare
+  const setForSounds = session ? getSet(session.setId) : null
+  const builtForSounds = setForSounds ? setProgressOf(state.progress, setForSounds.id).built : 0
+
+  // Sunete la schimbarea fazei: corect (+ combo) sau „mai încearcă”. Nimic la redeschiderea seriei.
+  const lastPhaseRef = useRef(null)
+  useEffect(() => {
+    if (!session) return
+    const now = { key: `${session.index}|${session.attempts}|${session.phase}`, phase: session.phase }
+    const previous = lastPhaseRef.current
+    lastPhaseRef.current = now
+    if (!previous || previous.key === now.key) return
+    if (now.phase === 'correct' && previous.phase !== 'correct') {
+      sounds.correct()
+      if (session.combo >= 2) sounds.combo(session.combo)
+    } else if (now.phase === 'wrong' && previous.phase !== 'wrong') {
+      sounds.retry()
+    }
+  }, [session])
+
+  // Click de cărămidă când piesele ajung pe casă.
+  const lastBuiltRef = useRef(null)
+  useEffect(() => {
+    const previous = lastBuiltRef.current
+    lastBuiltRef.current = builtForSounds
+    if (previous === null || builtForSounds <= previous || !regularStepCount || !setForSounds) return
+    const steps = (k) => stepsForSolved(k, regularStepCount, setForSounds.exercises)
+    sounds.build(steps(builtForSounds) - steps(previous))
+  }, [builtForSounds, regularStepCount, setForSounds])
 
   // Tastatura: cifre, Backspace, Enter, 1–4 pentru variante, Esc pentru ieșire.
   useEffect(() => {
