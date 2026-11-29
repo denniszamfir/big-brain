@@ -43,6 +43,27 @@ export const ro = {
   'ui.soundOff': 'Sunet oprit',
   'ui.comingSoon': 'În curând',
 
+  // Catalog: clase, seturi, subiecte
+  'grade.1': 'Clasa I',
+  'grade.2': 'Clasa a II-a',
+  'grade.3': 'Clasa a III-a',
+  'grade.4': 'Clasa a IV-a',
+  'grade.2.subtitle': 'Numere, adunare și scădere până la 1000',
+  'set.31153': 'Casa modernă',
+  'set.castle': 'Castelul',
+  'set.rocket': 'Racheta',
+  'set.bakery': 'Cofetăria',
+  'set.progress': 'Exercițiul {done} din {total}',
+  'topic.example.g2.ch1': '47 sau 52? Par sau impar?',
+  'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
+  'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',
+  'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
+  'topic.example.g2.ch5': '623 − 145   ·   probleme',
+  'topic.mul': 'Înmulțirea',
+  'topic.div': 'Împărțirea',
+  'topic.clock': 'Ceasul',
+  'topic.money': 'Banii',
+
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Matematică',
   'domain.math.g2.numbers': 'Numere',
