@@ -1,5 +1,5 @@
 // Aplicația: starea (progres + ecran curent) și ecranul afișat.
-import { useEffect, useReducer } from 'react'
+import { lazy, Suspense, useEffect, useReducer, useState } from 'react'
 import { initialState, reducer } from './app/state.js'
 import ContinueScreen from './screens/ContinueScreen.jsx'
 import ExercisesPlaceholder from './screens/ExercisesPlaceholder.jsx'
@@ -7,6 +7,19 @@ import GradeScreen from './screens/GradeScreen.jsx'
 import SetScreen from './screens/SetScreen.jsx'
 import TopicScreen from './screens/TopicScreen.jsx'
 import { loadProgress, saveProgress } from './storage/progress.js'
+
+// Pagina de spike (#spike) se încarcă separat, ca three.js să nu încetinească restul aplicației.
+const LDrawSpike = lazy(() => import('./spike/LDrawSpike.jsx'))
+
+function useHash() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return hash
+}
 
 const SCREEN_COMPONENTS = {
   grade: GradeScreen,
@@ -17,6 +30,7 @@ const SCREEN_COMPONENTS = {
 }
 
 export default function App() {
+  const hash = useHash()
   const [state, dispatch] = useReducer(reducer, undefined, () => initialState(loadProgress()))
 
   // Salvăm progresul la fiecare schimbare.
@@ -28,6 +42,14 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [state.screen])
+
+  if (hash === '#spike') {
+    return (
+      <Suspense fallback={null}>
+        <LDrawSpike />
+      </Suspense>
+    )
+  }
 
   const Screen = SCREEN_COMPONENTS[state.screen]
   return <Screen state={state} dispatch={dispatch} />
