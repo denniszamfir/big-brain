@@ -1,5 +1,5 @@
 // ⑦ Casa terminată (docs/design/flow.md): casa completă rotindu-se, confetti, statisticile
-// întregului set și „Vezi cum ai construit-o” (reluarea construcției în ~10 s).
+// întregului set, „Diploma ta” și „Vezi cum ai construit-o” (reluarea construcției în ~10 s).
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { isSetComplete } from '../app/state.js'
 import { getSet } from '../catalog/catalog.js'
@@ -93,6 +93,9 @@ export default function HouseDoneScreen({ state, dispatch }) {
         <div className="house-done__actions">
           <BrickButton size="lg" onClick={() => dispatch({ type: 'goTo', screen: 'continue' })} autoFocus>
             {t('houseDone.done')}
+          </BrickButton>
+          <BrickButton variant="secondary" onClick={() => dispatch({ type: 'goTo', screen: 'diploma' })}>
+            {t('houseDone.diploma')}
           </BrickButton>
           <BrickButton variant="secondary" onClick={startReplay} disabled={replaying}>
             {t('houseDone.replay')}

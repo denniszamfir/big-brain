@@ -89,6 +89,16 @@ describe('t', () => {
     expect(t('parents.mistakes.date', { at })).toBe('30 nov')
   })
 
+  it('diploma: regula lui „de” și data în română', () => {
+    expect(t('diploma.text', { exercises: 80 })).toBe(
+      'a rezolvat 80 de exerciții de matematică și a pus fiecare piesă la locul ei.',
+    )
+    expect(t('diploma.text', { exercises: 1 })).toBe(
+      'a rezolvat 1 exercițiu de matematică și a pus fiecare piesă la locul ei.',
+    )
+    expect(t('diploma.dateValue', { at: new Date(2026, 10, 30, 10).getTime() })).toBe('30 noiembrie 2026')
+  })
+
   it('render primește { key, params }', () => {
     expect(render({ key: 'prompt.compute' })).toBe('Calculează')
     expect(hasMessage('prompt.compute')).toBe(true)

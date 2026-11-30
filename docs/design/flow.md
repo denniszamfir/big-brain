@@ -93,7 +93,10 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 - **„Vezi cum ai construit-o”**: reluarea construcției în ~10 secunde, cu camera fixă pe casa
   completă; fiecare surpriză zboară în casă când reluarea ajunge la finalul seriei ei.
 - **Gata** → Continuă. ⑦ se poate redeschide oricând din Continuă („Vezi casa”).
-- Mai târziu: o **diplomă** („Sof a construit Casa modernă!”, cu data) de descărcat sau printat.
+- **„Diploma ta”** → diploma de constructor (card modern cu medalie): numele, setul, câte exerciții,
+  data terminării, % din prima și piesele; pe panoul indigo, **poza casei lui Sof făcută din modelul
+  3D** (cu surprizele), cu o medalie; jos, ștampila „Big Brain”. **„Printează”** deschide dialogul
+  de print (A4 orizontal; de acolo și „Salvează ca PDF”). „Înapoi” → ⑦.
 
 ## Panoul pentru părinți
 
@@ -120,4 +123,5 @@ de unde ai venit. Apar **doar subiectele deblocate**. Calculele sunt în `src/sk
 | C ✅ | ⑤ Surpriza, ⑥ Rezumatul seriei (+ camera pe piesele construite, strălucirea pieselor din prima) |
 | D ✅ | ⑦ Casa terminată, Continuă pentru casa gata („Construiește-o din nou”) |
 | Panou 1 ✅ | Greșelile concrete salvate, scorurile (`skills/scores.js`) |
-| Panou 2 | Panoul pentru părinți (ecranul, radarul, barele, lista de skill-uri) |
+| Panou 2 ✅ | Panoul pentru părinți (ecranul, radarul, barele, lista de skill-uri) |
+| Diplomă | Diploma de constructor după casa terminată (poza 3D, print A4) |
