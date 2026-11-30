@@ -1,7 +1,7 @@
 // Starea aplicației: progresul salvat + ecranul curent. Reducer pur, ușor de testat.
 import { getSet, getTopic, isAvailableGrade } from '../catalog/catalog.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
-import { newSession, sessionReducer } from './session.js'
+import { currentExercise, newSession, sessionReducer } from './session.js'
 
 export const SCREENS = ['grade', 'set', 'topic', 'continue', 'exercises', 'surprise', 'seriesSummary', 'houseDone']
 
@@ -84,6 +84,17 @@ function recordSkill(skills, result) {
   }
 }
 
+// Câte greșeli concrete păstrăm per skill (pentru panoul părinților).
+export const MISTAKES_PER_SKILL = 5
+
+// Salvează o greșeală: exercițiul (ca să poată fi afișat din nou) și ce a răspuns Sof
+// (textul tastat sau indexul variantei). Cele mai noi primele; cele vechi ies din listă.
+export function recordMistake(mistakes = {}, exercise, given, at = null) {
+  const { prompt, body, answer } = exercise
+  const list = [{ prompt, body, answer, given, at }, ...(mistakes[exercise.skillId] ?? [])]
+  return { ...mistakes, [exercise.skillId]: list.slice(0, MISTAKES_PER_SKILL) }
+}
+
 // O acțiune din serie: actualizează seria și, la nevoie, progresul setului și statisticile.
 function applySession(state, sessionAction) {
   const before = state.progress.currentSeries
@@ -92,6 +103,12 @@ function applySession(state, sessionAction) {
   if (after === before) return state
 
   let progress = { ...state.progress, currentSeries: after }
+  // Un răspuns verificat și greșit: îl ținem minte, ca părintele să vadă ce a greșit Sof.
+  if (after.phase === 'wrong' && after.attempts > before.attempts) {
+    const exercise = currentExercise(before)
+    const given = exercise.answer.kind === 'number' ? before.input : before.choice
+    progress = { ...progress, mistakes: recordMistake(progress.mistakes, exercise, given, sessionAction.at ?? null) }
+  }
   // Un exercițiu nou rezolvat (răspuns corect sau sărit în modul de test) adaugă un rezultat.
   if (after.results.length > before.results.length) {
     const total = getSet(after.setId).exercises

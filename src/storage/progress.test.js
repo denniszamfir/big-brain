@@ -35,6 +35,7 @@ describe('progresul', () => {
     const progress = loadProgress(storage)
     expect(progress.selection).toEqual({ grade: 2, setId: null, chapterId: null })
     expect(progress.settings.sound).toBe(true)
+    expect(progress.mistakes).toEqual({})
   })
 
   it('nu se blochează dacă browserul refuză stocarea', () => {
