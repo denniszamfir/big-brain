@@ -2,6 +2,7 @@
 import { lazy, Suspense, useEffect, useReducer, useState } from 'react'
 import { initialState, reducer } from './app/state.js'
 import ContinueScreen from './screens/ContinueScreen.jsx'
+import DiplomaScreen from './screens/DiplomaScreen.jsx'
 import ExerciseScreen from './screens/ExerciseScreen.jsx'
 import GradeScreen from './screens/GradeScreen.jsx'
 import HouseDoneScreen from './screens/HouseDoneScreen.jsx'
@@ -35,6 +36,7 @@ const SCREEN_COMPONENTS = {
   surprise: SurpriseScreen,
   seriesSummary: SeriesSummaryScreen,
   houseDone: HouseDoneScreen,
+  diploma: DiplomaScreen,
   parents: ParentsScreen,
 }
 

@@ -38,6 +38,11 @@ describe('progresul', () => {
     expect(progress.mistakes).toEqual({})
   })
 
+  it('un set salvat înainte de data terminării primește completedAt: null', () => {
+    const progress = { ...defaultProgress(), sets: { 31153: { exercisesDone: 80, completed: 1 } } }
+    expect(setProgressOf(progress, '31153')).toMatchObject({ completed: 1, completedAt: null })
+  })
+
   it('nu se blochează dacă browserul refuză stocarea', () => {
     const broken = {
       getItem: () => {

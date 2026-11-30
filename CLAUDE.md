@@ -62,9 +62,10 @@ Fără reclame, fără monetizare, fără clasamente. Site-ul e public (link de 
 ```
 src/
   App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
-  app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie
+  app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie;
+                diploma.js: ce scrie pe diplomă
   screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, Surprise, SeriesSummary,
-                HouseDone, Parents) + Screen.css
+                HouseDone, Diploma, Parents) + Screen.css
   components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
                 FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
                 RadarChart, DomainBars, SkillRow, MistakeItem, LevelBadge, icons (fiecare cu CSS-ul ei);
@@ -76,8 +77,9 @@ src/
                 scores.js: scorurile pentru panoul părinților (doar subiectele deblocate)
   i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
-  build/        ldrawViewer.js (three.js), BuildStage.jsx (casa) și SurpriseStage.jsx (surpriza),
-                încărcate separat; calcule pure: steps.js, framing.js, landing.js
+  build/        ldrawViewer.js (three.js), BuildStage.jsx (casa), SurpriseStage.jsx (surpriza) și
+                HousePhoto.jsx (poza casei pentru diplomă), încărcate separat;
+                calcule pure: steps.js, framing.js, landing.js
   sound/        sounds.js: sunetele generate în cod
   spike/        pagina de test 3D, la #spike (folosește viewer-ul din build/)
 scripts/        unelte de dezvoltare (sample-series.mjs)
@@ -139,6 +141,9 @@ Decizii luate:
 - **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
 - **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
   bărbatul → casa completă.
+- **Diploma** (după casa terminată, din ⑦): card modern cu medalie, poza casei lui Sof din modelul 3D,
+  ștampila „Big Brain”, buton „Printează” (A4 orizontal / PDF din dialogul de print), fără bibliotecă
+  (decizia utilizatorului, 30.11.2026).
 - **Sunete** scurte și blânde (corect, mai încearcă, click de cărămidă, combo, final, surpriză),
   cu buton de oprire mereu vizibil, fără muzică de fundal.
 

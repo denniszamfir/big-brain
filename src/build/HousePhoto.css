@@ -1,0 +1,29 @@
+/* Scena ascunsă în care se face poza: are mărime fixă (ca poza să aibă rezoluție bună),
+   dar stă în afara ecranului și nu se printează. */
+.house-photo__stage {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 1200px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.house-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Imaginea setului (până e gata poza): aceeași ramă, ușor estompată. */
+.house-photo--poster {
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+
+@media print {
+  .house-photo__stage {
+    display: none;
+  }
+}

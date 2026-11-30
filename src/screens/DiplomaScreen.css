@@ -1,0 +1,308 @@
+/* Diploma: o foaie A4 orizontală. Mărimile din interior sunt în `cqi` (procente din lățimea foii),
+   ca diploma să arate la fel pe orice ecran și la print. */
+.diploma-screen {
+  align-content: start;
+}
+
+.diploma {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 1040px);
+  aspect-ratio: 297 / 210;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 0 var(--line);
+  color: var(--ink);
+}
+
+/* --- stânga: textul --- */
+.diploma__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 6cqi 5cqi 5cqi 6cqi;
+}
+
+.diploma__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqi;
+  margin: 0;
+  font-size: 1.45cqi;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.diploma__tag svg {
+  width: 2.4cqi;
+  height: 2.4cqi;
+}
+
+.diploma__set {
+  margin: 2.2cqi 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 4.2cqi;
+  line-height: 1.05;
+}
+
+.diploma__name {
+  margin: 3cqi 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 10cqi;
+  line-height: 0.95;
+  color: var(--primary);
+}
+
+.diploma__text {
+  max-width: 40cqi;
+  margin: 1.6cqi 0 0;
+  font-size: 1.9cqi;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.diploma__facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 4cqi;
+  margin: auto 0 0;
+  padding-top: 2cqi;
+  border-top: 0.3cqi solid var(--line);
+  width: 44cqi;
+}
+
+.diploma__fact dt {
+  font-size: 1.15cqi;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.diploma__fact dd {
+  margin: 0.5cqi 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 2.3cqi;
+  white-space: nowrap;
+}
+
+/* Ștampila „Big Brain”, ușor rotită, în colțul de jos. */
+.diploma__stamp {
+  position: absolute;
+  right: 3.5cqi;
+  bottom: 3.5cqi;
+  width: 12cqi;
+  height: 12cqi;
+  transform: rotate(-14deg);
+  color: var(--secondary-strong);
+}
+
+.diploma__stamp-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
+}
+
+.diploma__stamp-inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.diploma__stamp-text {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  fill: currentColor;
+}
+
+.diploma__stamp-star {
+  fill: currentColor;
+}
+
+/* --- dreapta: panoul indigo cu poza casei --- */
+.diploma__panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+}
+
+.diploma__confetti {
+  position: absolute;
+  width: 2.4cqi;
+  height: 1.3cqi;
+  border-radius: 0.3cqi;
+  background: var(--accent);
+}
+
+.diploma__confetti--1 {
+  top: 7%;
+  left: 12%;
+  transform: rotate(24deg);
+}
+
+.diploma__confetti--2 {
+  top: 15%;
+  right: 10%;
+  transform: rotate(-32deg);
+  background: var(--secondary);
+}
+
+.diploma__confetti--3 {
+  bottom: 12%;
+  left: 16%;
+  transform: rotate(48deg);
+  background: var(--surface);
+}
+
+.diploma__confetti--4 {
+  bottom: 18%;
+  right: 14%;
+  transform: rotate(-12deg);
+}
+
+.diploma__confetti--5 {
+  top: 48%;
+  right: 4%;
+  width: 1.6cqi;
+  transform: rotate(70deg);
+  background: var(--secondary);
+}
+
+.diploma__photo {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 1.1cqi;
+  background: var(--surface);
+  border-radius: 1.6cqi;
+  transform: rotate(3deg);
+}
+
+.diploma__photo .house-photo {
+  border-radius: 0.8cqi;
+  background: var(--stage);
+}
+
+/* Medalia: o monedă galbenă cu stea și două panglici, prinsă în colțul pozei. */
+.diploma__medal {
+  position: absolute;
+  top: -4cqi;
+  left: -4cqi;
+  width: 9cqi;
+  height: 12cqi;
+  transform: rotate(-12deg);
+}
+
+.diploma__medal-coin {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9cqi;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0.8cqi solid var(--accent-dark);
+  color: var(--primary);
+}
+
+.diploma__medal-coin svg {
+  width: 4.4cqi;
+  height: 4.4cqi;
+}
+
+.diploma__medal-ribbon {
+  position: absolute;
+  top: 6cqi;
+  width: 3cqi;
+  height: 6cqi;
+  background: var(--secondary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.diploma__medal-ribbon--left {
+  left: 1.4cqi;
+  transform: rotate(14deg);
+}
+
+.diploma__medal-ribbon--right {
+  right: 1.4cqi;
+  transform: rotate(-14deg);
+}
+
+/* --- sub foaie: butonul de print --- */
+.diploma-screen__actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.diploma-screen__actions .brick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.diploma-screen__hint {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --- print: doar foaia, exact pe o pagină A4 orizontală --- */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: var(--surface);
+  }
+
+  .diploma-screen {
+    display: block;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .diploma-screen > :not(.diploma) {
+    display: none;
+  }
+
+  .diploma {
+    width: 297mm;
+    height: 210mm;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .diploma * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

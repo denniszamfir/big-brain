@@ -12,6 +12,7 @@ export const SCREENS = [
   'surprise',
   'seriesSummary',
   'houseDone',
+  'diploma',
   'parents',
 ]
 
@@ -23,6 +24,7 @@ const BACK = {
   surprise: 'continue',
   seriesSummary: 'continue',
   houseDone: 'continue',
+  diploma: 'houseDone',
 }
 
 // Setul e construit complet (toate exercițiile rezolvate).
@@ -152,6 +154,8 @@ function finishSeries(state, progress, series) {
       activeMs: p.stats.activeMs + (series.activeMs ?? 0),
     },
     completed: p.completed + (complete ? 1 : 0),
+    // Momentul ultimei acțiuni din serie (reducerul rămâne pur), pentru data de pe diplomă.
+    completedAt: complete ? (series.lastAt ?? p.completedAt) : p.completedAt,
   }))
   const lastSeries = {
     ...series,
@@ -168,18 +172,18 @@ function finishSeries(state, progress, series) {
   }
 }
 
-// „Construiește-o din nou”: casa pornește de la zero. Rămân statisticile pe skill-uri
-// și numărul de case terminate.
+// „Construiește-o din nou”: casa pornește de la zero. Rămân statisticile pe skill-uri,
+// numărul de case terminate și data ultimei terminări.
 function rebuildSet(state, setId) {
   if (!getSet(setId)?.available) return state
-  const { completed } = setProgressOf(state.progress, setId)
+  const { completed, completedAt } = setProgressOf(state.progress, setId)
   const currentSeries = state.progress.currentSeries?.setId === setId ? null : state.progress.currentSeries
   return {
     ...state,
     screen: 'continue',
     progress: {
       ...state.progress,
-      sets: { ...state.progress.sets, [setId]: { ...emptySetProgress(), completed } },
+      sets: { ...state.progress.sets, [setId]: { ...emptySetProgress(), completed, completedAt } },
       currentSeries,
     },
   }

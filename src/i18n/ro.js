@@ -149,6 +149,23 @@ export const ro = {
   'houseDone.exercises': 'Exerciții',
   'houseDone.replay': 'Vezi cum ai construit-o',
   'houseDone.done': 'Gata',
+  'houseDone.diploma': 'Diploma ta',
+
+  // Diploma (după casa terminată)
+  'diploma.title': 'Diploma',
+  'diploma.tag': 'Diplomă de constructor',
+  'diploma.text': (p) =>
+    `a rezolvat ${countNoun(p.exercises, { one: 'exercițiu', many: 'exerciții' })} de matematică și a pus fiecare piesă la locul ei.`,
+  'diploma.date': 'Data',
+  'diploma.dateValue': (p) =>
+    new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }).format(p.at),
+  'diploma.firstTry': 'Din prima',
+  'diploma.pieces': 'Piese',
+  'diploma.exercises': 'Exerciții',
+  'diploma.stamp': 'BIG BRAIN',
+  'diploma.photoAlt': '{set}, construcția lui {name}',
+  'diploma.print': 'Printează',
+  'diploma.printHint': 'Din fereastra de print poți alege și „Salvează ca PDF”.',
 
   // Catalog: clase, seturi, subiecte
   'grade.1': 'Clasa I',

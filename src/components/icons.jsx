@@ -84,6 +84,25 @@ export function StarIcon(props) {
   )
 }
 
+export function AwardIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M8.5 14L7 21l5-2.5 5 2.5-1.5-7" />
+    </svg>
+  )
+}
+
+export function PrintIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M7 9V3h10v6" />
+      <rect x="3" y="9" width="18" height="8" rx="2" />
+      <path d="M7 14h10v7H7z" />
+    </svg>
+  )
+}
+
 export function CrossIcon(props) {
   return (
     <svg {...base} {...props}>

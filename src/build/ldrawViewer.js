@@ -10,6 +10,7 @@
 //   const ms = viewer.placeSurprise(nume, k)         // surpriza zboară în casă (k pași construiți)
 //   viewer.celebrate(true)                          // rotirea de sărbătoare (casa terminată)
 //   await viewer.replay({ surprisesAt })            // reluarea construcției în ~10 s
+//   const png = viewer.snapshot()                   // poza scenei de acum (diploma)
 //   viewer.dispose()
 
 import * as THREE from 'three'
@@ -604,6 +605,18 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     animations = []
   }
 
+  // O poză a scenei de acum, ca imagine PNG (data URL). Desenăm cadrul chiar înainte de citire,
+  // deci nu e nevoie de `preserveDrawingBuffer` (care ar încetini viewer-ul tot timpul).
+  // zoom > 1 apropie camera de casă (doar pentru poză; viewer-ul se închide oricum după).
+  function snapshot({ type = 'image/png', quality, zoom = 1 } = {}) {
+    finishAnimations()
+    cameraMove = null
+    if (zoom !== 1) placeCamera(controls.target.clone(), camera.position.distanceTo(controls.target) / zoom)
+    controls.update()
+    renderer.render(scene, camera)
+    return renderer.domElement.toDataURL(type, quality)
+  }
+
   function dispose() {
     disposed = true
     stopReplay()
@@ -637,6 +650,7 @@ export function createLDrawViewer(container, { onFps, background = 0xeef3f6, glo
     placeSurprise,
     celebrate,
     replay,
+    snapshot,
     dispose,
   }
 }
