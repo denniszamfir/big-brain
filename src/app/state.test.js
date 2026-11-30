@@ -155,6 +155,10 @@ describe('seria și progresul', () => {
       state = reducer(state, { type: 'start', seed: series + 1 })
     }
     expect(ids).toEqual(['woman', 'parrot', 'man', null])
+    // Data terminării = ultima acțiune din seria a 4-a; solve() nu trimite `at`, deci rămâne
+    // momentul pornirii seriei (seed: 4).
+    expect(house(state).completedAt).toBe(4)
+    expect(house(reducer(state, { type: 'rebuildSet' })).completedAt).toBe(4)
     expect(house(state)).toMatchObject({
       exercisesDone: 80,
       built: 80,
@@ -355,6 +359,12 @@ describe('flow-ul de alegere', () => {
     const fromContinue = reducer(initialState(complete().progress), { type: 'openParents' })
     expect(reducer(fromContinue, { type: 'back' })).toMatchObject({ screen: 'continue', parentsFrom: null })
     expect(reducer(fromContinue, { type: 'openParents' })).toBe(fromContinue)
+  })
+
+  it('din diplomă, „Înapoi” duce la casa terminată', () => {
+    const diploma = reducer(fresh(), { type: 'goTo', screen: 'diploma' })
+    expect(diploma.screen).toBe('diploma')
+    expect(reducer(diploma, { type: 'back' }).screen).toBe('houseDone')
   })
 
   it('ignoră acțiuni și ecrane necunoscute', () => {
