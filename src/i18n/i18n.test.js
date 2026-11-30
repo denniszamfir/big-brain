@@ -1,6 +1,75 @@
-import { describe, expect, it } from 'vitest'
-import { hasMessage, render, t } from './index.js'
-import { countNoun, NOUNS } from './ro.js'
+import { afterEach, describe, expect, it } from 'vitest'
+import { countNoun as countNounEn, en, NOUNS as NOUNS_EN, PLACE_NOUNS as PLACE_NOUNS_EN } from './en.js'
+import { detectLanguage, getLanguage, hasMessage, render, setLanguage, t } from './index.js'
+import { countNoun, NOUNS, PLACE_NOUNS, ro } from './ro.js'
+import { NOUN_IDS } from './shared.js'
+
+// Parametrii {x} dintr-un text simplu.
+const paramsOf = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+
+describe('cele două limbi au aceleași texte', () => {
+  it('en.js are exact cheile din ro.js (niciun text doar într-o limbă)', () => {
+    expect(Object.keys(en).sort()).toEqual(Object.keys(ro).sort())
+  })
+
+  it('fiecare text are același tip și aceiași {parametri} în ambele limbi', () => {
+    for (const key of Object.keys(ro)) {
+      expect(typeof en[key], key).toBe(typeof ro[key])
+      if (typeof ro[key] === 'string') expect(paramsOf(en[key]), key).toEqual(paramsOf(ro[key]))
+    }
+  })
+
+  it('obiectele din probleme și ordinele există în ambele limbi', () => {
+    expect(Object.keys(NOUNS)).toEqual(NOUN_IDS)
+    expect(Object.keys(NOUNS_EN)).toEqual(NOUN_IDS)
+    expect(Object.keys(PLACE_NOUNS_EN)).toEqual(Object.keys(PLACE_NOUNS))
+  })
+})
+
+describe('limba', () => {
+  afterEach(() => setLanguage('ro'))
+
+  it('pornește în română; o limbă necunoscută rămâne română', () => {
+    expect(getLanguage()).toBe('ro')
+    setLanguage('fr')
+    expect(getLanguage()).toBe('ro')
+  })
+
+  it('setLanguage schimbă textele', () => {
+    setLanguage('en')
+    expect(t('prompt.parity', { n: 47 })).toBe('Is 47 even or odd?')
+    expect(t('ui.otherLanguage')).toBe('Română')
+    setLanguage('ro')
+    expect(t('ui.otherLanguage')).toBe('English')
+  })
+
+  it.each([
+    [['ro-RO'], 'ro'],
+    [['en-US', 'ro'], 'ro'],
+    [['RO'], 'ro'],
+    [['de-DE', 'en'], 'en'],
+    [[], 'en'],
+    [undefined, 'en'],
+  ])('limba browserului %j → %s', (languages, expected) => {
+    expect(detectLanguage(languages)).toBe(expected)
+  })
+
+  it('engleza: singular și plural, ordinele, problemele, data britanică', () => {
+    expect(countNounEn(1, NOUNS_EN.apple)).toBe('1 apple')
+    expect(countNounEn(47, NOUNS_EN.apple)).toBe('47 apples')
+    setLanguage('en')
+    expect(t('hint.place.digits3', { n: 111, h: 1, t: 1, u: 1 })).toBe('111 has 1 hundred, 1 ten and 1 one.')
+    expect(t('problem.gain', { name: 'Sof', a: 47, b: 1, noun: 'candy' })).toBe(
+      'Sof has 47 sweets and gets 1 more. How many sweets does Sof have now?',
+    )
+    expect(t('surprise.place', { id: 'woman' })).toBe('Put her in the house')
+    expect(t('screen.continue.completed', { n: 2 })).toBe('You have finished it twice.')
+    expect(t('diploma.text', { exercises: 80 })).toBe('solved 80 maths exercises and put every piece in its place.')
+    const at = new Date(2026, 10, 30, 10).getTime()
+    expect(t('diploma.dateValue', { at })).toBe('30 November 2026')
+    expect(t('parents.mistakes.date', { at })).toBe('30 Nov')
+  })
+})
 
 describe('countNoun (regula lui „de”)', () => {
   const apple = NOUNS.apple

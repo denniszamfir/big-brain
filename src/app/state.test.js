@@ -367,6 +367,13 @@ describe('flow-ul de alegere', () => {
     expect(reducer(diploma, { type: 'back' }).screen).toBe('houseDone')
   })
 
+  it('limba se poate schimba doar în română sau engleză', () => {
+    const english = reducer(fresh(), { type: 'setLanguage', language: 'en' })
+    expect(english.progress.settings.language).toBe('en')
+    expect(reducer(english, { type: 'setLanguage', language: 'ro' }).progress.settings.language).toBe('ro')
+    expect(reducer(english, { type: 'setLanguage', language: 'fr' })).toBe(english)
+  })
+
   it('ignoră acțiuni și ecrane necunoscute', () => {
     const state = fresh()
     expect(reducer(state, { type: 'nimic' })).toBe(state)

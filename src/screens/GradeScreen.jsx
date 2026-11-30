@@ -1,6 +1,7 @@
 // ① Alege clasa. Doar clasa a II-a e disponibilă.
 import { GRADES } from '../catalog/catalog.js'
 import PickCard from '../components/PickCard.jsx'
+import ScreenFooter from '../components/ScreenFooter.jsx'
 import TopBar from '../components/TopBar.jsx'
 import { t } from '../i18n/index.js'
 import './Screen.css'
@@ -25,11 +26,7 @@ export default function GradeScreen({ state, dispatch }) {
           />
         ))}
       </div>
-      <div className="screen-footer">
-        <button type="button" className="text-link" onClick={() => dispatch({ type: 'openParents' })}>
-          {t('ui.parents')}
-        </button>
-      </div>
+      <ScreenFooter dispatch={dispatch} />
     </main>
   )
 }

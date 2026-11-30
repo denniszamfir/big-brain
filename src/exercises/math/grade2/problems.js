@@ -1,6 +1,6 @@
 // Capitolul 5: probleme cu o operație (adunare sau scădere), rezultate până la 1000.
-// Textul problemelor e în src/i18n/ro.js (problem.*), ca gramatica să stea în fișierul de limbă.
-import { NAMES, NOUNS } from '../../../i18n/ro.js'
+// Textul problemelor e în fișierele de limbă (problem.* din ro.js și en.js), cu gramatica fiecăreia.
+import { NAMES, NOUN_IDS } from '../../../i18n/shared.js'
 import { makeExercise, msg, numberAnswer } from '../../build.js'
 
 // Tip de problemă → operația și indiciul.
@@ -18,7 +18,7 @@ export const PROBLEM_KINDS = Object.keys(KINDS)
 export function problemOneOp(rng) {
   const kind = rng.pick(PROBLEM_KINDS)
   const { op, hint } = KINDS[kind]
-  const noun = rng.pick(Object.keys(NOUNS))
+  const noun = rng.pick(NOUN_IDS)
   const [name, name2] = rng.shuffle(NAMES)
 
   let a, b

@@ -1,0 +1,359 @@
+// Toate textele din interfață, în engleză (britanică). Aceleași chei ca în ro.js (un test verifică).
+// Un mesaj e fie text cu {parametri}, fie o funcție (când e nevoie de gramatică).
+
+// „1 apple”, „47 apples”: în engleză e doar singular sau plural (fără regula lui „de”).
+export function countNoun(n, noun) {
+  return n === 1 ? `1 ${noun.one}` : `${n} ${noun.many}`
+}
+
+// Surprizele setului: numele afișat și pronumele din „Put her / it / him in the house”.
+const SURPRISES = {
+  woman: { name: 'The woman', pronoun: 'her' },
+  parrot: { name: 'The parrot', pronoun: 'it' },
+  man: { name: 'The man', pronoun: 'him' },
+}
+
+// Cheile sunt cele din NOUN_IDS (shared.js). „candy” = „sweet” în engleza britanică.
+export const NOUNS = {
+  apple: { one: 'apple', many: 'apples' },
+  brick: { one: 'brick', many: 'bricks' },
+  pencil: { one: 'pencil', many: 'pencils' },
+  book: { one: 'book', many: 'books' },
+  flower: { one: 'flower', many: 'flowers' },
+  candy: { one: 'sweet', many: 'sweets' },
+  sticker: { one: 'sticker', many: 'stickers' },
+  piece: { one: 'piece', many: 'pieces' },
+}
+
+// Ordinele, ca în școala britanică: hundreds, tens și ones (nu „units”).
+export const PLACE_NOUNS = {
+  hundred: { one: 'hundred', many: 'hundreds' },
+  ten: { one: 'ten', many: 'tens' },
+  unit: { one: 'one', many: 'ones' },
+}
+const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
+
+const c = (n, noun) => countNoun(n, NOUNS[noun])
+const many = (noun) => NOUNS[noun].many
+const longDate = (at) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(at)
+
+export const en = {
+  // Interfață comună
+  'ui.back': 'Back',
+  'ui.soundOn': 'Sound on',
+  'ui.soundOff': 'Sound off',
+  'ui.comingSoon': 'Coming soon',
+  'ui.parents': 'For parents',
+  // Linkul care schimbă limba e scris în limba spre care duce.
+  'ui.otherLanguage': 'Română',
+
+  // Ecrane
+  'screen.grade.title': 'Choose your grade',
+  'screen.set.title': 'What shall we build?',
+  'screen.topic.title': 'What shall we practise today?',
+  'screen.topic.soon': 'Coming next',
+  'screen.topic.allNumbers': '1–5',
+  'screen.continue.hello': 'Hi, {name}!',
+  'screen.continue.topic': 'Practising: {topic}',
+  'screen.continue.cta': 'Continue',
+  'screen.continue.changeTopic': 'Change topic',
+  'screen.continue.changeSet': 'Change set',
+  'screen.continue.houseDone': 'The house is finished!',
+  'screen.continue.completed': (p) =>
+    `You have finished it ${p.n === 1 ? 'once' : p.n === 2 ? 'twice' : `${p.n} times`}.`,
+  'screen.continue.seeHouse': 'See the house',
+  'screen.continue.rebuild': 'Build it again',
+  'screen.continue.rebuildTitle': 'Build it again?',
+  'screen.continue.rebuildText':
+    'The house starts from scratch, with new surprises to win. Everything you have learnt stays saved.',
+  'screen.continue.rebuildConfirm': 'Yes, again',
+  'screen.continue.rebuildCancel': 'Not now',
+  'screen.continue.restart': 'Start the house from scratch',
+  'screen.continue.restartTitle': 'Start the house from scratch?',
+  'screen.continue.restartText':
+    'The pieces you placed, the surprises and the current series are cleared, and the house starts again from exercise 0. Everything you have learnt stays saved.',
+  'screen.continue.restartConfirm': 'Yes, start again',
+
+  // Ecranul de exerciții
+  'exercise.exit': 'Leave the series',
+  'exercise.check': 'Check',
+  'exercise.hint': 'Show a hint',
+  'exercise.hintTitle': 'Hint',
+  'exercise.moreHint': 'Another hint',
+  'exercise.retry': 'Try again',
+  'exercise.next': 'Continue',
+  'exercise.erase': 'Delete',
+  'exercise.answerSlot': 'Your answer',
+  'exercise.combo': '{n} in a row',
+  'exercise.seriesProgress': 'Exercise {n} of {total} in this series',
+  'exercise.praise.0': 'Well done!',
+  'exercise.praise.1': 'Exactly!',
+  'exercise.praise.2': 'Super!',
+  'exercise.praise.3': 'Correct!',
+  'exercise.wrong': 'Nearly! Try again.',
+  'exercise.gained': (p) => `You earned ${countNoun(p.steps, { one: 'building step', many: 'building steps' })}.`,
+  'exercise.gainedSoon': 'You earned new pieces for the house.',
+  'exercise.firstTry': 'First try! ★',
+  'exercise.exitTitle': 'Do you want to stop?',
+  'exercise.exitText': 'The series stays saved. Next time you carry on right from here.',
+  'exercise.exitConfirm': "I'll stop",
+  'exercise.exitCancel': 'Keep practising',
+  'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+
+  // Casa și cutia cu piese
+  'build.progress': 'Step {step} of {total}',
+  'tray.title': 'Piece box',
+  'tray.empty': 'Solve an exercise to get pieces.',
+  'tray.steps': (p) => `${countNoun(p.n, { one: 'step', many: 'steps' })} to build`,
+  'tray.loading': 'New pieces to build',
+  'tray.build': 'Build!',
+  'tray.key': 'or press B',
+
+  // ⑤ Surpriza de la finalul seriei
+  'surprise.kicker': 'Series {n} done!',
+  'surprise.unlocked': (p) => `You unlocked: ${SURPRISES[p.id].name}!`,
+  'surprise.place': (p) => `Put ${SURPRISES[p.id].pronoun} in the house`,
+  'surprise.continue': 'Continue',
+  'surprise.stage': (p) => `${SURPRISES[p.id].name}, in 3D`,
+
+  // ⑥ Rezumatul seriei (titlul depinde de cât a rezolvat din prima; mereu încurajator)
+  'summary.title.perfect': 'Perfect!',
+  'summary.title.great': "You're on a roll!",
+  'summary.title.good': 'Really good!',
+  'summary.title.done': 'You did it!',
+  'summary.text': 'You finished series {n} of {total}.',
+  'summary.steps': 'Steps built',
+  'summary.exercises': 'Exercises solved',
+  'summary.firstTry': 'First try',
+  'summary.percent': '{n}%',
+  'summary.time': 'Time',
+  // Timpul în minute: „under 1 min”, „12 min”, „1 h 15 min”.
+  'summary.minutes': (p) => {
+    if (p.n < 1) return 'under 1 min'
+    if (p.n < 60) return `${p.n} min`
+    const hours = Math.floor(p.n / 60)
+    const minutes = p.n % 60
+    return minutes ? `${hours} h ${minutes} min` : `${hours} h`
+  },
+  'summary.again': 'One more series',
+  'summary.done': 'Done for today',
+
+  // ⑦ Casa terminată
+  'houseDone.title': 'You built the {set}!',
+  'houseDone.text': (p) =>
+    `You solved ${countNoun(p.exercises, { one: 'exercise', many: 'exercises' })} and put every piece in its place.`,
+  'houseDone.pieces': 'Pieces',
+  'houseDone.exercises': 'Exercises',
+  'houseDone.replay': 'See how you built it',
+  'houseDone.done': 'Done',
+  'houseDone.diploma': 'Your certificate',
+
+  // Diploma (în engleza britanică, „certificate”)
+  'diploma.title': 'Certificate',
+  'diploma.tag': 'Builder certificate',
+  'diploma.text': (p) =>
+    `solved ${countNoun(p.exercises, { one: 'maths exercise', many: 'maths exercises' })} and put every piece in its place.`,
+  'diploma.date': 'Date',
+  'diploma.dateValue': (p) => longDate(p.at),
+  'diploma.firstTry': 'First try',
+  'diploma.pieces': 'Pieces',
+  'diploma.exercises': 'Exercises',
+  'diploma.stamp': 'BIG BRAIN',
+  'diploma.photoAlt': '{set}, built by {name}',
+  'diploma.print': 'Print',
+  'diploma.printHint': 'In the print window you can also choose “Save as PDF”.',
+
+  // Catalog: clase, seturi, subiecte
+  'grade.1': 'Grade 1',
+  'grade.2': 'Grade 2',
+  'grade.3': 'Grade 3',
+  'grade.4': 'Grade 4',
+  'grade.2.subtitle': 'Numbers, adding and subtracting up to 1000',
+  'set.31153': 'Modern House',
+  'set.castle': 'Castle',
+  'set.rocket': 'Rocket',
+  'set.bakery': 'Bakery',
+  'set.progress': 'Exercise {done} of {total}',
+  'set.done': 'Set finished!',
+  'topic.example.g2.all': 'A little of everything: numbers, adding, subtracting, problems',
+  'topic.example.g2.ch1': '47 or 52? Even or odd?',
+  'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
+  'topic.example.g2.ch3': '347 has 3 hundreds, 4 tens, 7 ones',
+  'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
+  'topic.example.g2.ch5': '623 − 145   ·   problems',
+  'topic.mul': 'Multiplication',
+  'topic.div': 'Division',
+  'topic.clock': 'Telling the time',
+  'topic.money': 'Money',
+
+  // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
+  'subject.math': 'Maths',
+  'domain.math.g2.numbers': 'Numbers',
+  'domain.math.g2.addSub': 'Adding and subtracting',
+  'domain.math.g2.problems': 'Problems',
+  'chapter.g2.all': 'All topics',
+  'chapter.g2.ch1': 'Numbers from 0 to 100',
+  'chapter.g2.ch2': 'Adding and subtracting from 0 to 100',
+  'chapter.g2.ch3': 'Numbers from 100 to 1000',
+  'chapter.g2.ch4': 'Adding and subtracting from 100 to 1000',
+  'chapter.g2.ch5': 'Subtracting with exchanging, missing numbers, problems',
+  'skill.math.g2.num100.form': 'Making numbers up to 100',
+  'skill.math.g2.num100.digits': 'Tens and ones',
+  'skill.math.g2.num100.compare': 'Comparing numbers up to 100',
+  'skill.math.g2.num100.parity': 'Even and odd numbers up to 100',
+  'skill.math.g2.num100.round': 'Rounding to the nearest ten',
+  'skill.math.g2.num100.neighbors': 'One less and one more',
+  'skill.math.g2.add100.noCarry': 'Adding up to 100, no exchanging',
+  'skill.math.g2.add100.carry': 'Adding up to 100, with exchanging',
+  'skill.math.g2.sub100.noBorrow': 'Subtracting up to 100, no exchanging',
+  'skill.math.g2.sub100.borrow': 'Subtracting up to 100, with exchanging',
+  'skill.math.g2.num1000.form': 'Making numbers up to 1000',
+  'skill.math.g2.num1000.digits': 'Hundreds, tens and ones',
+  'skill.math.g2.num1000.compare': 'Comparing numbers up to 1000',
+  'skill.math.g2.num1000.order': 'Ordering numbers',
+  'skill.math.g2.num1000.parity': 'Even and odd numbers up to 1000',
+  'skill.math.g2.num1000.roundTens': 'Rounding to the nearest ten (up to 1000)',
+  'skill.math.g2.num1000.roundHundreds': 'Rounding to the nearest hundred',
+  'skill.math.g2.add1000.noCarry': 'Adding up to 1000, no exchanging',
+  'skill.math.g2.add1000.carryUnits': 'Adding with exchanging in the ones',
+  'skill.math.g2.add1000.carryTens': 'Adding with exchanging in the tens',
+  'skill.math.g2.add1000.carryBoth': 'Adding with exchanging in the ones and tens',
+  'skill.math.g2.sub1000.noBorrow': 'Subtracting up to 1000, no exchanging',
+  'skill.math.g2.sub1000.borrowTens': 'Subtracting with exchanging from the tens',
+  'skill.math.g2.sub1000.borrowHundreds': 'Subtracting with exchanging from the hundreds',
+  'skill.math.g2.sub1000.borrowBoth': 'Subtracting with exchanging from the tens and hundreds',
+  'skill.math.g2.missing': 'Finding the missing number',
+  'skill.math.g2.problems.oneOp': 'One-step word problems',
+
+  // Etichete scurte pentru axele radarului din panoul părinților
+  'chapter.g2.ch1.short': 'Numbers 0–100',
+  'chapter.g2.ch2.short': '+ − to 100',
+  'chapter.g2.ch3.short': 'Numbers to 1000',
+  'chapter.g2.ch4.short': '+ − to 1000',
+  'chapter.g2.ch5.short': 'Exchanging, problems',
+
+  // Panoul părinților
+  'parents.title': 'For parents',
+  'parents.heading': "{name}'s progress",
+  'parents.date': (p) => longDate(p.at),
+  'parents.overall': 'right first time, across all exercises',
+  'parents.overallEmpty': 'The score appears after the first 5 exercises.',
+  'parents.percent': '{n}%',
+  'parents.none': '—',
+  'parents.card.solved': 'Exercises solved',
+  'parents.card.firstTry': 'First try',
+  'parents.card.time': 'Time spent',
+  'parents.card.houses': 'Houses finished',
+  'parents.domains.title': 'By area',
+  'parents.radar.title': 'By chapter',
+  'parents.radar.label': 'First-try score by chapter',
+  'parents.radar.empty': 'The radar fills up after a few series.',
+  'parents.timeline.title': 'Progress over time',
+  'parents.timeline.text': 'Exercises and score, day by day.',
+  'parents.strong.title': 'Going well',
+  'parents.weak.title': 'To practise',
+  'parents.lists.empty': 'Appears after at least 5 exercises on a skill.',
+  'parents.weak.none': 'Nothing to practise right now: every skill tried is going very well.',
+  'parents.strong.none': 'No skill above 60% yet.',
+  'parents.skills.title': 'All skills',
+  'parents.level.new': 'New',
+  'parents.level.few': 'Too few exercises',
+  'parents.level.learning': 'Learning',
+  'parents.level.good': 'Good',
+  'parents.level.mastered': 'Mastered',
+  'parents.solved': (p) => countNoun(p.n, { one: 'exercise', many: 'exercises' }),
+  'parents.mistakes.show': (p) => `See ${countNoun(p.n, { one: 'mistake', many: 'mistakes' })}`,
+  'parents.mistakes.title': 'Latest mistakes',
+  'parents.mistakes.given': 'Answered: {answer}',
+  'parents.mistakes.correct': 'Correct: {answer}',
+  'parents.mistakes.date': (p) =>
+    new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(p.at).replace('.', ''),
+
+  // Cerințe
+  'prompt.compute': 'Work it out',
+  'prompt.missing': 'Which number is missing?',
+  'prompt.compare': 'Which sign fits?',
+  'prompt.formNumber': 'Which number is it?',
+  'prompt.digitHundreds': 'How many hundreds are in {n}?',
+  'prompt.digitTens': 'How many tens are in {n}?',
+  'prompt.digitUnits': 'How many ones are in {n}?',
+  'prompt.parity': 'Is {n} even or odd?',
+  'prompt.roundTens': 'Round {n} to the nearest ten.',
+  'prompt.roundHundreds': 'Round {n} to the nearest hundred.',
+  'prompt.predecessor': 'Which number comes just before {n}?',
+  'prompt.successor': 'Which number comes just after {n}?',
+  'prompt.orderAsc': 'Which list goes from smallest to largest?',
+  'prompt.orderDesc': 'Which list goes from largest to smallest?',
+  'prompt.problem': 'Solve the problem',
+
+  // Variante de răspuns cu text
+  'choice.even': 'even',
+  'choice.odd': 'odd',
+
+  // Indicii: numere
+  'hint.place.form3': (p) =>
+    `${place(p.h, 'hundred')}, ${place(p.t, 'ten')} and ${place(p.u, 'unit')}: write the digits ${p.h}, ${p.t} and ${p.u} one after another.`,
+  'hint.place.form2': (p) =>
+    `${place(p.t, 'ten')} and ${place(p.u, 'unit')}: write the digits ${p.t} and ${p.u} one after another.`,
+  'hint.place.digits3': (p) => `${p.n} has ${place(p.h, 'hundred')}, ${place(p.t, 'ten')} and ${place(p.u, 'unit')}.`,
+  'hint.place.digits2': (p) => `${p.n} has ${place(p.t, 'ten')} and ${place(p.u, 'unit')}.`,
+  'hint.compare.order3': 'Compare the hundreds first, then the tens, then the ones.',
+  'hint.compare.order2': 'Compare the tens first, then the ones.',
+  'hint.compare.signs': 'The sign “<” points to the smaller number.',
+  'hint.parity.lastDigit': 'Look at the last digit: {u}.',
+  'hint.parity.rule': 'Even numbers end in 0, 2, 4, 6 or 8.',
+  'hint.round.between': '{n} is between {low} and {high}.',
+  'hint.round.ruleTens': 'Look at the ones ({d}): if there are 5 or more, round up; otherwise, round down.',
+  'hint.round.ruleHundreds': 'Look at the tens ({d}): if there are 5 or more, round up; otherwise, round down.',
+  'hint.neighbor.predecessor': 'The number just before is one less: {n} − 1.',
+  'hint.neighbor.successor': 'The number just after is one more: {n} + 1.',
+  'hint.order.asc': 'Smallest to largest means each number is bigger than the one before.',
+  'hint.order.desc': 'Largest to smallest means each number is smaller than the one before.',
+  'hint.order.compare': 'Compare the numbers two at a time.',
+
+  // Indicii: calcul mintal până la 100
+  'hint.mental.addTens': 'Add the tens first: {a} + {b} = {r}.',
+  'hint.mental.addUnits': 'Then the ones: {a} + {b} = {r}.',
+  'hint.mental.addJoin': 'Finally: {a} + {b}.',
+  'hint.mental.subTens': 'Take away the whole tens first: {a} − {b} = {r}.',
+  'hint.mental.subUnits': 'Then take away the ones: {a} − {b}.',
+
+  // Indicii: calcul în scris (pe coloane); „exchange” = „împrumut”
+  'hint.written.units': 'Add the ones: {a} + {b} = {r}.',
+  'hint.written.tens': 'Add the tens: {a} + {b} = {r}.',
+  'hint.written.tensCarry': 'Add the tens and the 1 you carried: {a} + {b} + 1 = {r}.',
+  'hint.written.hundreds': 'Add the hundreds: {a} + {b} = {r}.',
+  'hint.written.hundredsCarry': 'Add the hundreds and the 1 you carried: {a} + {b} + 1 = {r}.',
+  'hint.written.keep': 'Write {d} and carry 1.',
+  'hint.writtenSub.units': 'Subtract the ones: {a} − {b} = {r}.',
+  'hint.writtenSub.borrowUnits': 'In the ones, {a} is smaller than {b}, so exchange 1 ten: {a10} − {b} = {r}.',
+  'hint.writtenSub.tens': 'Subtract the tens: {a} − {b} = {r}.',
+  'hint.writtenSub.borrowTens': 'In the tens, {a} is smaller than {b}, so exchange 1 hundred: {a10} − {b} = {r}.',
+  'hint.writtenSub.hundreds': 'Subtract the hundreds: {a} − {b} = {r}.',
+  'hint.writtenSub.lentTens': 'You exchanged 1 ten, so the tens now have {r}.',
+  'hint.writtenSub.lentHundreds': 'You exchanged 1 hundred, so the hundreds now have {r}.',
+
+  // Indicii: numărul necunoscut
+  'hint.missing.addend': 'To find the missing part of an addition, subtract: {sum} − {known}.',
+  'hint.missing.minuend': 'To find the number you started with, add: {diff} + {sub}.',
+  'hint.missing.subtrahend': 'To find the number taken away, subtract: {minuend} − {diff}.',
+
+  // Probleme cu o operație
+  'problem.gain': (p) =>
+    `${p.name} has ${c(p.a, p.noun)} and gets ${p.b} more. How many ${many(p.noun)} does ${p.name} have now?`,
+  'problem.twoShelves': (p) =>
+    `There are ${c(p.a, p.noun)} on one shelf and ${c(p.b, p.noun)} on another. How many ${many(p.noun)} are there altogether?`,
+  'problem.giveAway': (p) =>
+    `${p.name} has ${c(p.a, p.noun)} and gives ${c(p.b, p.noun)} to a friend. How many ${many(p.noun)} does ${p.name} have left?`,
+  'problem.more': (p) =>
+    `${p.name} has ${c(p.a, p.noun)}. ${p.name2} has ${p.b} more. How many ${many(p.noun)} does ${p.name2} have?`,
+  'problem.less': (p) =>
+    `${p.name} has ${c(p.a, p.noun)}. ${p.name2} has ${p.b} fewer. How many ${many(p.noun)} does ${p.name2} have?`,
+  'problem.difference': (p) =>
+    `${p.name} has ${c(p.a, p.noun)} and ${p.name2} has ${c(p.b, p.noun)}. How many more ${many(p.noun)} does ${p.name} have than ${p.name2}?`,
+  'hint.problem.add': 'You want the total, so add: {a} + {b}.',
+  'hint.problem.sub': 'You want what is left, so subtract: {a} − {b}.',
+  'hint.problem.more': '“{b} more” means you add: {a} + {b}.',
+  'hint.problem.less': '“{b} fewer” means you subtract: {a} − {b}.',
+  'hint.problem.difference': 'To find how many more, subtract: {a} − {b}.',
+}

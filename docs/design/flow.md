@@ -17,6 +17,8 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 - 4 carduri mari: Clasa 1, 2, 3, 4. Doar **clasa a II-a** e disponibilă; celelalte au lacăt și „În curând”.
 - Alegerea se ține minte.
 - Un link discret **„Pentru părinți”** (și pe Continuă) deschide panoul părinților.
+- Lângă el, linkul de limbă: **„English”** / **„Română”** (scris în limba spre care duce; și pe Continuă).
+  Alegerea se ține minte; la prima vizită, limba e cea a browserului.
 
 ## ② Setul
 
@@ -124,4 +126,5 @@ de unde ai venit. Apar **doar subiectele deblocate**. Calculele sunt în `src/sk
 | D ✅ | ⑦ Casa terminată, Continuă pentru casa gata („Construiește-o din nou”) |
 | Panou 1 ✅ | Greșelile concrete salvate, scorurile (`skills/scores.js`) |
 | Panou 2 ✅ | Panoul pentru părinți (ecranul, radarul, barele, lista de skill-uri) |
-| Diplomă | Diploma de constructor după casa terminată (poza 3D, print A4) |
+| Diplomă ✅ | Diploma de constructor după casa terminată (poza 3D, print A4) |
+| Engleză | Interfața și exercițiile în engleză, linkul de limbă |

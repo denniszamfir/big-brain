@@ -1,8 +1,7 @@
 // Afișează în terminal o serie de exerciții, ca s-o putem citi.
-// Folosire: npm run sample -- --chapter g2.ch4 [--seed 7]   (sau --chapter g2.all: toate subiectele)
+// Folosire: npm run sample -- --chapter g2.ch4 [--seed 7] [--lang en]   (sau --chapter g2.all: toate subiectele)
 import { buildSeries } from '../src/exercises/series.js'
-import { render, t } from '../src/i18n/index.js'
-import { countNoun, PLACE_NOUNS } from '../src/i18n/ro.js'
+import { LANGUAGES, render, setLanguage, t } from '../src/i18n/index.js'
 import { CHAPTERS, isMixed, MIXED_ID } from '../src/skills/taxonomy.js'
 
 const args = process.argv.slice(2)
@@ -13,6 +12,13 @@ const option = (name, fallback) => {
 
 const chapterId = option('chapter', 'g2.ch1')
 const seed = option('seed', String(Date.now()))
+const language = option('lang', 'ro')
+
+if (!LANGUAGES.includes(language)) {
+  console.error(`Limbă necunoscută: ${language}. Limbi: ${LANGUAGES.join(', ')}`)
+  process.exit(1)
+}
+setLanguage(language)
 
 if (!isMixed(chapterId) && !CHAPTERS.some((c) => c.id === chapterId)) {
   const known = [...CHAPTERS.map((c) => c.id), MIXED_ID].join(', ')
@@ -30,9 +36,9 @@ function showBody(body) {
       return `${body.left}  ?  ${body.right}`
     case 'places':
       return [
-        body.hundreds !== undefined && countNoun(body.hundreds, PLACE_NOUNS.hundred),
-        countNoun(body.tens, PLACE_NOUNS.ten),
-        countNoun(body.units, PLACE_NOUNS.unit),
+        body.hundreds !== undefined && t('body.place', { n: body.hundreds, which: 'hundred' }),
+        t('body.place', { n: body.tens, which: 'ten' }),
+        t('body.place', { n: body.units, which: 'unit' }),
       ]
         .filter(Boolean)
         .join(', ')

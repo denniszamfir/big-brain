@@ -19,6 +19,7 @@ const SURPRISES = {
 }
 
 // Doar substantive cu plural la care „câte” e corect (neutre și feminine).
+// Cheile sunt cele din NOUN_IDS (shared.js).
 export const NOUNS = {
   apple: { one: 'măr', many: 'mere' },
   brick: { one: 'cărămidă', many: 'cărămizi' },
@@ -38,8 +39,6 @@ export const PLACE_NOUNS = {
 }
 const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
 
-export const NAMES =['Sof', 'Ana', 'Mihai', 'Ioana', 'Radu', 'Maria', 'Andrei', 'Elena', 'Tudor', 'Irina']
-
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 
@@ -50,6 +49,8 @@ export const ro = {
   'ui.soundOff': 'Sunet oprit',
   'ui.comingSoon': 'În curând',
   'ui.parents': 'Pentru părinți',
+  // Linkul care schimbă limba e scris în limba spre care duce.
+  'ui.otherLanguage': 'English',
 
   // Ecrane
   'screen.grade.title': 'Alege clasa',
