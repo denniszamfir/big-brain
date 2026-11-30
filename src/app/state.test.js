@@ -367,6 +367,12 @@ describe('flow-ul de alegere', () => {
     expect(reducer(diploma, { type: 'back' }).screen).toBe('houseDone')
   })
 
+  it('de pe Continuă, „Înapoi” duce la alegerea clasei', () => {
+    const atContinue = initialState(complete().progress)
+    expect(atContinue.screen).toBe('continue')
+    expect(reducer(atContinue, { type: 'back' }).screen).toBe('grade')
+  })
+
   it('limba se poate schimba doar în română sau engleză', () => {
     const english = reducer(fresh(), { type: 'setLanguage', language: 'en' })
     expect(english.progress.settings.language).toBe('en')

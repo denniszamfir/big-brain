@@ -40,6 +40,7 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 ## Continuă (de la a doua vizită)
 
 - „Bună, Sof!”, imaginea casei în starea de acum, progresul și un buton mare **Continuă**.
+- **Înapoi** în bara de sus (→ ① Alege clasa).
 - Linkuri mici: **Schimbă subiectul** (→ ③) și **Schimbă setul** (→ ②).
 - Scopul: primul exercițiu la un singur clic distanță, în fiecare zi.
 - **Casa gata** (80/80): „Casa e gata!” (+ „Ai terminat-o de N ori” de la a doua oară),

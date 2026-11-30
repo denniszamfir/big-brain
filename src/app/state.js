@@ -19,6 +19,7 @@ export const SCREENS = [
 
 // Unde duce „Înapoi” de pe fiecare ecran.
 const BACK = {
+  continue: 'grade',
   set: 'grade',
   topic: 'set',
   exercises: 'continue',
