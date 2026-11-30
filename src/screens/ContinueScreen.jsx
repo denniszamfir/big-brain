@@ -5,6 +5,7 @@ import { hasUnfinishedSeries, isSetComplete } from '../app/state.js'
 import { getSet } from '../catalog/catalog.js'
 import BrickButton from '../components/BrickButton.jsx'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
+import ScreenFooter from '../components/ScreenFooter.jsx'
 import TopBar from '../components/TopBar.jsx'
 import { t } from '../i18n/index.js'
 import { setProgressOf } from '../storage/progress.js'
@@ -91,11 +92,7 @@ export default function ContinueScreen({ state, dispatch }) {
           )}
         </div>
       </section>
-      <div className="screen-footer">
-        <button type="button" className="text-link" onClick={() => dispatch({ type: 'openParents' })}>
-          {t('ui.parents')}
-        </button>
-      </div>
+      <ScreenFooter dispatch={dispatch} />
 
       <ConfirmDialog
         open={confirmRebuild}

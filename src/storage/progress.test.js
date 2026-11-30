@@ -38,6 +38,14 @@ describe('progresul', () => {
     expect(progress.mistakes).toEqual({})
   })
 
+  it('limba: un vizitator nou urmează browserul (null); progresul vechi, fără limbă, rămâne în română', () => {
+    expect(defaultProgress().settings.language).toBeNull()
+    const old = memoryStorage({ [STORAGE_KEY]: JSON.stringify({ version: 1, settings: { sound: false } }) })
+    expect(loadProgress(old).settings).toEqual({ sound: false, language: 'ro' })
+    const chosen = memoryStorage({ [STORAGE_KEY]: JSON.stringify({ version: 1, settings: { language: 'en' } }) })
+    expect(loadProgress(chosen).settings.language).toBe('en')
+  })
+
   it('un set salvat înainte de data terminării primește completedAt: null', () => {
     const progress = { ...defaultProgress(), sets: { 31153: { exercisesDone: 80, completed: 1 } } }
     expect(setProgressOf(progress, '31153')).toMatchObject({ completed: 1, completedAt: null })

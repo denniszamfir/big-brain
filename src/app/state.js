@@ -1,5 +1,6 @@
 // Starea aplicației: progresul salvat + ecranul curent. Reducer pur, ușor de testat.
 import { getSet, getTopic, isAvailableGrade } from '../catalog/catalog.js'
+import { LANGUAGES } from '../i18n/index.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
 import { currentExercise, newSession, sessionReducer } from './session.js'
 
@@ -248,6 +249,12 @@ export function reducer(state, action) {
       let target = BACK[state.screen]
       if (target === 'continue' && !hasCompleteSelection(state.progress)) target = 'topic'
       return target ? { ...state, screen: target } : state
+    }
+
+    case 'setLanguage': {
+      if (!LANGUAGES.includes(action.language)) return state
+      const settings = state.progress.settings
+      return { ...state, progress: { ...state.progress, settings: { ...settings, language: action.language } } }
     }
 
     case 'toggleSound': {

@@ -8,7 +8,8 @@ export function defaultProgress() {
   return {
     version: VERSION,
     profile: { name: 'Sof' },
-    settings: { sound: true },
+    // language: 'ro' | 'en' | null (null = limba browserului, până alege cineva)
+    settings: { sound: true, language: null },
     selection: { grade: null, setId: null, chapterId: null },
     sets: {},
     currentSeries: null, // seria în desfășurare (src/app/session.js), ca să poată fi reluată
@@ -49,7 +50,9 @@ export function loadProgress(storage = globalThis.localStorage) {
     return {
       ...fresh,
       profile: { ...fresh.profile, ...saved.profile },
-      settings: { ...fresh.settings, ...saved.settings },
+      // Progresul salvat înainte să existe engleza rămâne în română (nu se schimbă singur după limba
+      // browserului); doar un vizitator nou pornește în limba browserului.
+      settings: { ...fresh.settings, language: 'ro', ...saved.settings },
       selection: { ...fresh.selection, ...saved.selection },
       sets: { ...saved.sets },
       currentSeries: saved.currentSeries ?? null,

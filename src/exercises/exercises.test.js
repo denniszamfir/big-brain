@@ -1,6 +1,6 @@
 // Teste generale: toate skill-urile, verificarea răspunsului și seria.
 import { describe, expect, it } from 'vitest'
-import { render, t } from '../i18n/index.js'
+import { LANGUAGES, render, setLanguage, t } from '../i18n/index.js'
 import { CHAPTERS, getSkill, MIXED_ID, SKILLS } from '../skills/taxonomy.js'
 import { checkAnswer } from './check.js'
 import { GENERATORS, generate } from './registry.js'
@@ -8,10 +8,23 @@ import { createRng } from './rng.js'
 import { buildSeries } from './series.js'
 
 const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'none'])
-// Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 sute”, „1 unități”, „1 mere”.
+// Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 mere” (sau „1 tens”, „1 apples”).
 const clean = (text) => {
   expect(text).not.toMatch(/undefined|NaN|\{|\}/)
   expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces)\b/)
+}
+
+// Textele exercițiilor, în limba dată (cerința, problema, toți pașii indiciului).
+function checkTexts(ex, language) {
+  setLanguage(language)
+  try {
+    clean(render(ex.prompt))
+    if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params))
+    for (const step of ex.hint) clean(render(step))
+  } finally {
+    setLanguage('ro')
+  }
 }
 
 describe('registry', () => {
@@ -25,10 +38,8 @@ describe('registry', () => {
       expect(ex.id.startsWith(`${skillId}#`)).toBe(true)
       expect(ex.chapterId).toBe(getSkill(skillId).chapter)
       expect(BODY_KINDS.has(ex.body.kind)).toBe(true)
-      clean(render(ex.prompt))
-      if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params))
       expect(ex.hint.length).toBeGreaterThan(0)
-      for (const step of ex.hint) clean(render(step))
+      for (const language of LANGUAGES) checkTexts(ex, language)
 
       if (ex.answer.kind === 'number') {
         expect(Number.isInteger(ex.answer.value)).toBe(true)

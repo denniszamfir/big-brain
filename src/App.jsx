@@ -1,6 +1,7 @@
 // Aplicația: starea (progres + ecran curent) și ecranul afișat.
 import { lazy, Suspense, useEffect, useReducer, useState } from 'react'
 import { initialState, reducer } from './app/state.js'
+import { detectLanguage, setLanguage } from './i18n/index.js'
 import ContinueScreen from './screens/ContinueScreen.jsx'
 import DiplomaScreen from './screens/DiplomaScreen.jsx'
 import ExerciseScreen from './screens/ExerciseScreen.jsx'
@@ -43,6 +44,15 @@ const SCREEN_COMPONENTS = {
 export default function App() {
   const hash = useHash()
   const [state, dispatch] = useReducer(reducer, undefined, () => initialState(loadProgress()))
+
+  // Limba aleasă sau, până alege cineva, limba browserului. Se pune înainte de desenare, ca ecranul
+  // să apară direct în limba bună (setLanguage doar ține minte limba, deci poate rula oricând).
+  const language = state.progress.settings.language ?? detectLanguage(navigator.languages)
+  setLanguage(language)
+
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
 
   // Salvăm progresul la fiecare schimbare.
   useEffect(() => {

@@ -1,0 +1,9 @@
+.screen-footer {
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.screen-footer__dot {
+  color: var(--muted);
+  font-weight: 800;
+}
