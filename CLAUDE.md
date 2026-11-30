@@ -39,7 +39,7 @@ Fără reclame, fără monetizare, fără clasamente. Site-ul e public (link de 
 - `npm run build` – build de producție în `dist/`
 - `npm run lint` – verificare cod (oxlint)
 - `npm test` – testele automate (Vitest); `npm run test:watch` le rulează la fiecare salvare
-- `npm run sample -- --chapter g2.ch4 [--seed 7]` – afișează o serie de exerciții în terminal,
+- `npm run sample -- --chapter g2.ch4 [--seed 7] [--lang en]` – afișează o serie de exerciții în terminal,
   ca să citim formulările (testele prind matematica, nu și gramatica ciudată)
 - **Tasta secretă =** (doar pentru părinte, mereu pornită, fără nimic pe ecran): pe ecranul de
   exerciții sare exercițiul curent (contează pentru casă, nu și în statisticile pe skill-uri), ca să
@@ -75,7 +75,8 @@ src/
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
   skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei;
                 scores.js: scorurile pentru panoul părinților (doar subiectele deblocate)
-  i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
+  i18n/         index.js (t, render, setLanguage, detectLanguage) + ro.js și en.js (toate textele,
+                aceleași chei, cu gramatica fiecărei limbi) + shared.js (numele și obiectele din probleme)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
   build/        ldrawViewer.js (three.js), BuildStage.jsx (casa), SurpriseStage.jsx (surpriza) și
                 HousePhoto.jsx (poza casei pentru diplomă), încărcate separat;
@@ -89,24 +90,26 @@ docs/           concept, flow, design, spike-uri
 ```
 
 Testele stau lângă cod (`*.test.js`). Componentele folosesc doar tokenii din `styles/tokens.css`
-și textele din `i18n/ro.js` (niciun text sau culoare scrise direct).
+și textele din `i18n/ro.js` + `i18n/en.js` (niciun text sau culoare scrise direct).
 
 ## Exerciții: cum adaugi un skill nou
 
-1. Skill-ul în `src/skills/taxonomy.js` (în capitolul potrivit) și eticheta `skill.<id>` în `ro.js`.
+1. Skill-ul în `src/skills/taxonomy.js` (în capitolul potrivit) și eticheta `skill.<id>` în `ro.js` și `en.js`.
 2. Generatorul în `src/exercises/math/grade2/…`: primește `rng`, întoarce un exercițiu prin
    `makeExercise` (`prompt`, `body`, `answer`, `hint` = listă de pași `{ key, params }`).
-3. Textele noi în `src/i18n/ro.js` (gramatică → funcție, nu text simplu).
+3. Textele noi în `src/i18n/ro.js` **și** `src/i18n/en.js` (gramatică → funcție, nu text simplu).
 4. Legătura în `src/exercises/registry.js`.
-5. Teste pe 10.000 de seed-uri care recalculează răspunsul independent; apoi `npm run sample`.
+5. Teste pe 10.000 de seed-uri care recalculează răspunsul independent; apoi `npm run sample`
+   (și `--lang en`).
 
 Exercițiile sunt date simple (fără UI). `body.kind`: `expr`, `compare`, `places`, `number`,
 `text`, `none`; `answer.kind`: `number` (numpad) sau `choice` (variante).
 
 ## Convenții de cod
 
-- **Niciun text de interfață scris direct în componente**: totul vine din `src/i18n/`,
-  ca traducerea în engleză să fie doar o completare.
+- **Niciun text de interfață scris direct în componente**: totul vine din `src/i18n/`.
+  **Orice text nou intră în ambele limbi** (`ro.js` și `en.js`); un test verifică aceleași chei și
+  aceiași parametri. Listele din `shared.js` doar cresc la final (seed-urile depind de ordine).
 - **Generatoarele de exerciții sunt funcții pure** (primesc un seed, întorc exerciții) și au
   teste automate: un exercițiu cu răspuns greșit e cel mai grav bug posibil.
 - **Scorurile au trei niveluri**: skill (ex. adunare cu trecere) → materie (matematică) →
@@ -141,6 +144,9 @@ Decizii luate:
 - **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
 - **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
   bărbatul → casa completă.
+- **Limba** (decizia utilizatorului, 30.11.2026): română și engleză britanică, cu tot cu exercițiile.
+  Link discret „English” / „Română” jos, pe Clasa și Continuă. Un vizitator nou pornește în limba
+  browserului (română doar dacă browserul o are); progresul salvat înainte de engleză rămâne în română.
 - **Diploma** (după casa terminată, din ⑦): card modern cu medalie, poza casei lui Sof din modelul 3D,
   ștampila „Big Brain”, buton „Printează” (A4 orizontal / PDF din dialogul de print), fără bibliotecă
   (decizia utilizatorului, 30.11.2026).
@@ -149,7 +155,7 @@ Decizii luate:
 
 Mai târziu (nu în prima versiune): mai multe seturi de ales, subiecte Comper 2025-2026
 (etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, viață de zi cu zi,
-traducerea interfeței în engleză, versiune de telefon.
+versiune de telefon.
 
 ## Documente
 
