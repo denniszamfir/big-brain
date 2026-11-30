@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest'
+import { generate } from '../exercises/registry.js'
+import { createRng } from '../exercises/rng.js'
+import { SKILLS } from '../skills/taxonomy.js'
+import { answerText, correctText, describeMistake, exerciseText } from './exerciseText.js'
+
+describe('exercițiul pe un rând', () => {
+  it('calcul cu loc gol', () => {
+    expect(exerciseText({ kind: 'expr', tokens: [47, '+', 38, '=', null] })).toBe('47 + 38 = ?')
+    expect(exerciseText({ kind: 'expr', tokens: [63, '-', null, '=', 46] })).toBe('63 − ? = 46')
+  })
+
+  it('comparație, ordine, număr', () => {
+    expect(exerciseText({ kind: 'compare', left: 45, right: 54 })).toBe('45 ? 54')
+    expect(exerciseText({ kind: 'places', hundreds: 3, tens: 1, units: 7 })).toBe('3 sute, 1 zece, 7 unități')
+    expect(exerciseText({ kind: 'number', value: 21 })).toBe('21')
+    expect(exerciseText({ kind: 'none' })).toBe('')
+  })
+
+  it('răspunsul: numărul tastat sau varianta aleasă', () => {
+    const parity = { kind: 'choice', options: ['even', 'odd'], correct: 1 }
+    expect(answerText(parity, 0)).toBe('par')
+    expect(correctText(parity)).toBe('impar')
+    expect(answerText({ kind: 'number', value: 85 }, '75')).toBe('75')
+    expect(correctText({ kind: 'number', value: 85 })).toBe('85')
+    expect(answerText({ kind: 'choice', options: [[12, 30, 45], [45, 30, 12]], correct: 0 }, 1)).toBe('45,  30,  12')
+  })
+
+  it('o greșeală salvată, gata de afișat; una stricată întoarce null', () => {
+    const mistake = {
+      prompt: { key: 'prompt.parity', params: { n: 21 } },
+      body: { kind: 'number', value: 21 },
+      answer: { kind: 'choice', options: ['even', 'odd'], correct: 1 },
+      given: 0,
+      at: 1000,
+    }
+    expect(describeMistake(mistake)).toEqual({
+      prompt: 'Numărul 21 este par sau impar?',
+      body: '21',
+      given: 'par',
+      correct: 'impar',
+      at: 1000,
+    })
+    expect(describeMistake({ ...mistake, prompt: { key: 'nu.mai.exista' } })).toBeNull()
+    expect(describeMistake({})).toBeNull()
+  })
+
+  it('orice exercițiu generat se poate scrie pe un rând, fără erori', () => {
+    for (const skill of SKILLS) {
+      for (let seed = 0; seed < 50; seed++) {
+        const exercise = generate(skill.id, createRng(seed))
+        expect(typeof exerciseText(exercise.body)).toBe('string')
+        expect(correctText(exercise.answer)).not.toBe('')
+      }
+    }
+  })
+})

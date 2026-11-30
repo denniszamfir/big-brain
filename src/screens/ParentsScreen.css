@@ -1,0 +1,142 @@
+/* Panoul părinților: o pagină lungă, de citit de sus în jos, pe fundalul aplicației. */
+.parents {
+  align-content: start;
+}
+
+.parents__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.parents__date {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.parents__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.parents__overall {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.parents__overall-value {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(2.6rem, 6vw, 3.4rem);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.parents__overall-label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.parents__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.parents__panel {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 6px 0 var(--line);
+}
+
+.parents__panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+.parents__matrix {
+  gap: var(--space-6);
+}
+
+.parents__matrix-domains,
+.parents__matrix-radar {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+/* Pe laptop: barele în stânga (una sub alta), radarul mare în dreapta. */
+@media (min-width: 960px) {
+  .parents__matrix {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  }
+
+  .parents__matrix .domain-bars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.parents__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.parents__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.parents__empty {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.parents__locked {
+  padding: var(--space-4) var(--space-5);
+}
+
+.parents__chapter {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.parents__chapter .section-label {
+  margin: var(--space-2) 0 0;
+}
+
+@media (max-width: 860px) {
+  .parents__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parents__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .parents__overall {
+    justify-items: start;
+    text-align: left;
+  }
+}

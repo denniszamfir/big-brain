@@ -92,8 +92,8 @@ export default function ContinueScreen({ state, dispatch }) {
         </div>
       </section>
       <div className="screen-footer">
-        <button type="button" className="text-link" disabled>
-          {t('ui.parents')} · {t('ui.comingSoon')}
+        <button type="button" className="text-link" onClick={() => dispatch({ type: 'openParents' })}>
+          {t('ui.parents')}
         </button>
       </div>
 

@@ -64,14 +64,16 @@ src/
   App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
   app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie
   screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, Surprise, SeriesSummary,
-                HouseDone) + Screen.css
+                HouseDone, Parents) + Screen.css
   components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
                 FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
-                icons (fiecare cu CSS-ul ei)
+                RadarChart, DomainBars, SkillRow, MistakeItem, LevelBadge, icons (fiecare cu CSS-ul ei);
+                calcule pure: radarGeometry.js, exerciseText.js, optionLabel.js
   catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
-  skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei
+  skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei;
+                scores.js: scorurile pentru panoul părinților (doar subiectele deblocate)
   i18n/         index.js (t, render) + ro.js (toate textele și gramatica: regula lui „de”)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
   build/        ldrawViewer.js (three.js), BuildStage.jsx (casa) și SurpriseStage.jsx (surpriza),
@@ -126,7 +128,11 @@ Decizii luate:
 - Fără mascotă și fără personaje ilustrate. Stil gamificat inspirat **doar de Duolingo**
   (via Mobbin): preluăm tipare, structură și animații (`docs/design/duolingo-patterns.md`),
   dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
-- Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine.
+- Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine
+  (`docs/design/flow.md`). Scor = % din prima, fără procent sub 5 exerciții; niveluri Nou / În lucru
+  (sub 60%) / Bine (60–84%) / Stăpânit (de la 85%). Radar cu 5 axe = capitolele. Apar doar subiectele
+  deblocate. Se păstrează ultimele 5 greșeli per skill. Istoricul pe zile: „În curând” (decizia
+  utilizatorului, 30.11.2026).
 - **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
   galben, fonturi Baloo 2 ExtraBold + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
   Orice font nou trebuie să aibă ă, ș, ț (vezi `src/styles/fonts.test.js`).

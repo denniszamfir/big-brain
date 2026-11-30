@@ -1,0 +1,108 @@
+/* Radarul: inele în nuanțe de indigo (ca în inspirație), forma datelor în indigo plin. */
+.radar {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+.radar__svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  overflow: visible;
+}
+
+.radar__ring {
+  stroke: color-mix(in srgb, var(--primary) 22%, transparent);
+  stroke-width: 1;
+}
+
+.radar__ring--0 {
+  fill: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+
+.radar__ring--1 {
+  fill: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.radar__ring--2 {
+  fill: color-mix(in srgb, var(--primary) 11%, var(--surface));
+}
+
+.radar__ring--3 {
+  fill: color-mix(in srgb, var(--primary) 14%, var(--surface));
+}
+
+.radar__axis {
+  stroke: color-mix(in srgb, var(--primary) 18%, transparent);
+  stroke-width: 1;
+}
+
+.radar__shape {
+  fill: color-mix(in srgb, var(--primary) 22%, transparent);
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.radar__label {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+.radar__value {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 17px;
+  fill: var(--ink);
+}
+
+.radar__value--none {
+  fill: var(--muted);
+}
+
+.radar__point {
+  cursor: default;
+  outline: none;
+}
+
+.radar__hit {
+  fill: transparent;
+}
+
+.radar__dot {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r var(--pop-ms) var(--ease-out);
+}
+
+.radar__point--active .radar__dot,
+.radar__point:focus-visible .radar__dot {
+  r: 8;
+}
+
+.radar__point:focus-visible .radar__hit {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.radar__tooltip rect {
+  fill: var(--ink);
+}
+
+.radar__tooltip text {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 16px;
+  fill: var(--on-primary);
+}
+
+.radar__empty {
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}

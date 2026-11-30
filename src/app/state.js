@@ -3,7 +3,17 @@ import { getSet, getTopic, isAvailableGrade } from '../catalog/catalog.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
 import { currentExercise, newSession, sessionReducer } from './session.js'
 
-export const SCREENS = ['grade', 'set', 'topic', 'continue', 'exercises', 'surprise', 'seriesSummary', 'houseDone']
+export const SCREENS = [
+  'grade',
+  'set',
+  'topic',
+  'continue',
+  'exercises',
+  'surprise',
+  'seriesSummary',
+  'houseDone',
+  'parents',
+]
 
 // Unde duce „Înapoi” de pe fiecare ecran.
 const BACK = {
@@ -46,6 +56,7 @@ export function initialState(progress) {
     progress: cleaned,
     screen: hasCompleteSelection(cleaned) ? 'continue' : 'grade',
     lastSeries: null, // seria abia terminată, pentru surpriză și rezumat
+    parentsFrom: null, // ecranul de unde s-a deschis panoul părinților („Înapoi” duce acolo)
     models: {}, // pentru fiecare set, după încărcarea modelului 3D: { steps (obișnuiți), pieces }
   }
 }
@@ -224,7 +235,12 @@ export function reducer(state, action) {
     case 'goTo':
       return SCREENS.includes(action.screen) ? { ...state, screen: action.screen } : state
 
+    // Panoul părinților se deschide de pe orice ecran și se întoarce tot acolo.
+    case 'openParents':
+      return state.screen === 'parents' ? state : { ...state, screen: 'parents', parentsFrom: state.screen }
+
     case 'back': {
+      if (state.screen === 'parents') return { ...state, screen: state.parentsFrom ?? 'grade', parentsFrom: null }
       let target = BACK[state.screen]
       if (target === 'continue' && !hasCompleteSelection(state.progress)) target = 'topic'
       return target ? { ...state, screen: target } : state
