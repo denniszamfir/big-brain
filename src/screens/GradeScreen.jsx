@@ -26,8 +26,8 @@ export default function GradeScreen({ state, dispatch }) {
         ))}
       </div>
       <div className="screen-footer">
-        <button type="button" className="text-link" disabled>
-          {t('ui.parents')} · {t('ui.comingSoon')}
+        <button type="button" className="text-link" onClick={() => dispatch({ type: 'openParents' })}>
+          {t('ui.parents')}
         </button>
       </div>
     </main>

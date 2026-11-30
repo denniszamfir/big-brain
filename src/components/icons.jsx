@@ -38,6 +38,68 @@ export function SoundOnIcon(props) {
   )
 }
 
+// Nivelurile din panoul părinților: nou, prea puține, în lucru, bine, stăpânit.
+export function SparkIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 4v4M12 16v4M4 12h4M16 12h4" />
+    </svg>
+  )
+}
+
+export function DotsIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6 12h.01M12 12h.01M18 12h.01" strokeWidth={3.4} />
+    </svg>
+  )
+}
+
+export function ClimbIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 17l6-6 4 4 6-7" />
+      <path d="M15 8h5v5" />
+    </svg>
+  )
+}
+
+export function CheckIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+export function StarIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path
+        d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"
+        fill="currentColor"
+        strokeWidth={1.6}
+      />
+    </svg>
+  )
+}
+
+export function CrossIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M7 7l10 10M17 7L7 17" />
+    </svg>
+  )
+}
+
+export function ChevronIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  )
+}
+
 export function SoundOffIcon(props) {
   return (
     <svg {...base} {...props}>

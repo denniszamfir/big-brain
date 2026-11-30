@@ -16,7 +16,7 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 
 - 4 carduri mari: Clasa 1, 2, 3, 4. Doar **clasa a II-a** e disponibilă; celelalte au lacăt și „În curând”.
 - Alegerea se ține minte.
-- Un link discret **„Pentru părinți”** (panoul vine mai târziu; până atunci „În curând”).
+- Un link discret **„Pentru părinți”** (și pe Continuă) deschide panoul părinților.
 
 ## ② Setul
 
@@ -95,6 +95,22 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 - **Gata** → Continuă. ⑦ se poate redeschide oricând din Continuă („Vezi casa”).
 - Mai târziu: o **diplomă** („Sof a construit Casa modernă!”, cu data) de descărcat sau printat.
 
+## Panoul pentru părinți
+
+Se deschide din linkul „Pentru părinți” (Clasa și Continuă), fără PIN; „Înapoi” duce la ecranul
+de unde ai venit. Apar **doar subiectele deblocate**. Calculele sunt în `src/skills/scores.js`.
+
+- **Scorul** unui skill = % exerciții rezolvate din prima. Sub 5 exerciții nu are procent
+  („prea puține exerciții”). Niveluri: **Nou** (0) · **În lucru** (sub 60%) · **Bine** (60–84%) ·
+  **Stăpânit** (de la 85%), fiecare cu iconiță și text. Capitolele, domeniile, materia și copilul
+  au scorul ponderat cu numărul de exerciții.
+- De sus în jos: data și **scorul general**; 4 carduri (exerciții rezolvate, din prima, timp de
+  lucru, case terminate); **matricea**: barele pe domenii și **radarul cu 5 axe** (câte una pe
+  capitol, linii drepte, procentul scris la fiecare axă, bulă la hover); **Merge bine / De exersat**
+  (câte 3 skill-uri); **Progres în timp** cu lacăt („În curând”: nu salvăm încă istoric pe zile);
+  **toate skill-urile** pe capitole, cu **ultimele 5 greșeli** (cerința, exercițiul, ce a răspuns
+  Sof, răspunsul corect, data).
+
 ## Ordinea de construire (PR-uri)
 
 | PR | Ecrane |
@@ -103,3 +119,5 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 | B ✅ | ④ Exerciții, cutia cu piese, sunete, ieșirea din serie (+ final de serie temporar) |
 | C ✅ | ⑤ Surpriza, ⑥ Rezumatul seriei (+ camera pe piesele construite, strălucirea pieselor din prima) |
 | D ✅ | ⑦ Casa terminată, Continuă pentru casa gata („Construiește-o din nou”) |
+| Panou 1 ✅ | Greșelile concrete salvate, scorurile (`skills/scores.js`) |
+| Panou 2 | Panoul pentru părinți (ecranul, radarul, barele, lista de skill-uri) |

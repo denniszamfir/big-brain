@@ -5,6 +5,7 @@ import ContinueScreen from './screens/ContinueScreen.jsx'
 import ExerciseScreen from './screens/ExerciseScreen.jsx'
 import GradeScreen from './screens/GradeScreen.jsx'
 import HouseDoneScreen from './screens/HouseDoneScreen.jsx'
+import ParentsScreen from './screens/ParentsScreen.jsx'
 import SeriesSummaryScreen from './screens/SeriesSummaryScreen.jsx'
 import SetScreen from './screens/SetScreen.jsx'
 import SurpriseScreen from './screens/SurpriseScreen.jsx'
@@ -34,6 +35,7 @@ const SCREEN_COMPONENTS = {
   surprise: SurpriseScreen,
   seriesSummary: SeriesSummaryScreen,
   houseDone: HouseDoneScreen,
+  parents: ParentsScreen,
 }
 
 export default function App() {

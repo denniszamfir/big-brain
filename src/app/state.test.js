@@ -347,6 +347,16 @@ describe('flow-ul de alegere', () => {
     expect(reducer(off, { type: 'toggleSound' }).progress.settings.sound).toBe(true)
   })
 
+  it('panoul părinților se deschide de pe Clasa și de pe Continuă, iar „Înapoi” duce înapoi acolo', () => {
+    const fromGrade = reducer(fresh(), { type: 'openParents' })
+    expect(fromGrade.screen).toBe('parents')
+    expect(reducer(fromGrade, { type: 'back' }).screen).toBe('grade')
+
+    const fromContinue = reducer(initialState(complete().progress), { type: 'openParents' })
+    expect(reducer(fromContinue, { type: 'back' })).toMatchObject({ screen: 'continue', parentsFrom: null })
+    expect(reducer(fromContinue, { type: 'openParents' })).toBe(fromContinue)
+  })
+
   it('ignoră acțiuni și ecrane necunoscute', () => {
     const state = fresh()
     expect(reducer(state, { type: 'nimic' })).toBe(state)

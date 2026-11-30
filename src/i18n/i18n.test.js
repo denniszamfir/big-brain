@@ -78,6 +78,17 @@ describe('t', () => {
     )
   })
 
+  it('panoul părinților: regula lui „de”, greșelile și data în română', () => {
+    expect(t('parents.solved', { n: 1 })).toBe('1 exercițiu')
+    expect(t('parents.solved', { n: 12 })).toBe('12 exerciții')
+    expect(t('parents.solved', { n: 20 })).toBe('20 de exerciții')
+    expect(t('parents.mistakes.show', { n: 1 })).toBe('Vezi 1 greșeală')
+    expect(t('parents.mistakes.show', { n: 5 })).toBe('Vezi 5 greșeli')
+    const at = new Date(2026, 10, 30, 10).getTime()
+    expect(t('parents.date', { at })).toBe('30 noiembrie 2026')
+    expect(t('parents.mistakes.date', { at })).toBe('30 nov')
+  })
+
   it('render primește { key, params }', () => {
     expect(render({ key: 'prompt.compute' })).toBe('Calculează')
     expect(hasMessage('prompt.compute')).toBe(true)
