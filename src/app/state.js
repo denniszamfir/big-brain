@@ -252,6 +252,11 @@ export function reducer(state, action) {
       return target ? { ...state, screen: target } : state
     }
 
+    // Panoul părinților: statisticile pe skill-uri și greșelile pornesc de la zero.
+    // Casa (piese, surprize, timp, case terminate) nu se atinge.
+    case 'resetAnalytics':
+      return { ...state, progress: { ...state.progress, skills: {}, mistakes: {} } }
+
     case 'setLanguage': {
       if (!LANGUAGES.includes(action.language)) return state
       const settings = state.progress.settings

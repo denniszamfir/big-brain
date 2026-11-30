@@ -273,6 +273,12 @@ export const ro = {
   'parents.mistakes.correct': 'Corect: {answer}',
   'parents.mistakes.date': (p) =>
     new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'short' }).format(p.at).replace('.', ''),
+  'parents.reset': 'Resetează statisticile',
+  'parents.resetTitle': 'Resetezi statisticile?',
+  'parents.resetText':
+    'Scorurile pe skill-uri și greșelile salvate se șterg, iar panoul pornește de la zero. Casa, piesele și surprizele rămân.',
+  'parents.resetConfirm': 'Da, resetează',
+  'parents.resetCancel': 'Nu acum',
 
   // Cerințe
   'prompt.compute': 'Calculează',

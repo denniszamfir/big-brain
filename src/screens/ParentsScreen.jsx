@@ -1,7 +1,9 @@
 // Panoul părinților („Progresul lui Sof”): scorul general, cardurile, matricea (bare pe domenii +
 // radar pe capitole), ce merge bine / ce e de exersat și toate skill-urile cu ultimele greșeli.
 // Apar doar subiectele deblocate (calculele din skills/scores.js). Fără PIN, pe același laptop.
+// Jos, „Resetează statisticile” (cu confirmare) șterge scorurile pe skill-uri și greșelile, nu casa.
 import { useState } from 'react'
+import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import DomainBars from '../components/DomainBars.jsx'
 import PickCard from '../components/PickCard.jsx'
 import RadarChart from '../components/RadarChart.jsx'
@@ -38,6 +40,7 @@ export default function ParentsScreen({ state, dispatch }) {
   const anyScored = skills.some((score) => score.percent !== null)
   // Data de azi se citește o singură dată, la deschiderea panoului.
   const [openedAt] = useState(() => Date.now())
+  const [confirmReset, setConfirmReset] = useState(false)
   const percentText = (n) => (n === null ? t('parents.none') : t('parents.percent', { n }))
 
   return (
@@ -131,6 +134,25 @@ export default function ParentsScreen({ state, dispatch }) {
           </div>
         ))}
       </section>
+
+      <div className="screen-footer">
+        <button type="button" className="text-link" onClick={() => setConfirmReset(true)}>
+          {t('parents.reset')}
+        </button>
+      </div>
+
+      <ConfirmDialog
+        open={confirmReset}
+        title={t('parents.resetTitle')}
+        text={t('parents.resetText')}
+        confirmLabel={t('parents.resetConfirm')}
+        cancelLabel={t('parents.resetCancel')}
+        onConfirm={() => {
+          setConfirmReset(false)
+          dispatch({ type: 'resetAnalytics' })
+        }}
+        onCancel={() => setConfirmReset(false)}
+      />
     </main>
   )
 }

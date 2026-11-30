@@ -116,6 +116,8 @@ de unde ai venit. Apar **doar subiectele deblocate**. Calculele sunt în `src/sk
   (câte 3 skill-uri); **Progres în timp** cu lacăt („În curând”: nu salvăm încă istoric pe zile);
   **toate skill-urile** pe capitole, cu **ultimele 5 greșeli** (cerința, exercițiul, ce a răspuns
   Sof, răspunsul corect, data).
+- Jos, **Resetează statisticile** (cu confirmare): șterge scorurile pe skill-uri și greșelile;
+  casa, piesele, surprizele, timpul și casele terminate rămân.
 
 ## Ordinea de construire (PR-uri)
 
