@@ -40,6 +40,7 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 ## Continuă (de la a doua vizită)
 
 - „Bună, Sof!”, imaginea casei în starea de acum, progresul și un buton mare **Continuă**.
+- **Înapoi** în bara de sus (→ ① Alege clasa).
 - Linkuri mici: **Schimbă subiectul** (→ ③) și **Schimbă setul** (→ ②).
 - Scopul: primul exercițiu la un singur clic distanță, în fiecare zi.
 - **Casa gata** (80/80): „Casa e gata!” (+ „Ai terminat-o de N ori” de la a doua oară),
@@ -115,6 +116,8 @@ de unde ai venit. Apar **doar subiectele deblocate**. Calculele sunt în `src/sk
   (câte 3 skill-uri); **Progres în timp** cu lacăt („În curând”: nu salvăm încă istoric pe zile);
   **toate skill-urile** pe capitole, cu **ultimele 5 greșeli** (cerința, exercițiul, ce a răspuns
   Sof, răspunsul corect, data).
+- Jos, **Resetează statisticile** (cu confirmare): șterge scorurile pe skill-uri și greșelile;
+  casa, piesele, surprizele, timpul și casele terminate rămân.
 
 ## Ordinea de construire (PR-uri)
 

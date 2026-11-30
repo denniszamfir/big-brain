@@ -19,6 +19,7 @@ export const SCREENS = [
 
 // Unde duce „Înapoi” de pe fiecare ecran.
 const BACK = {
+  continue: 'grade',
   set: 'grade',
   topic: 'set',
   exercises: 'continue',
@@ -250,6 +251,11 @@ export function reducer(state, action) {
       if (target === 'continue' && !hasCompleteSelection(state.progress)) target = 'topic'
       return target ? { ...state, screen: target } : state
     }
+
+    // Panoul părinților: statisticile pe skill-uri și greșelile pornesc de la zero.
+    // Casa (piese, surprize, timp, case terminate) nu se atinge.
+    case 'resetAnalytics':
+      return { ...state, progress: { ...state.progress, skills: {}, mistakes: {} } }
 
     case 'setLanguage': {
       if (!LANGUAGES.includes(action.language)) return state

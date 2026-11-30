@@ -29,6 +29,7 @@ export default function ContinueScreen({ state, dispatch }) {
     <main className="screen">
       <TopBar
         title={t('screen.continue.hello', { name: profile.name })}
+        onBack={() => dispatch({ type: 'back' })}
         soundOn={state.progress.settings.sound}
         onToggleSound={() => dispatch({ type: 'toggleSound' })}
       />

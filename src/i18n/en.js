@@ -268,6 +268,12 @@ export const en = {
   'parents.mistakes.correct': 'Correct: {answer}',
   'parents.mistakes.date': (p) =>
     new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(p.at).replace('.', ''),
+  'parents.reset': 'Reset statistics',
+  'parents.resetTitle': 'Reset the statistics?',
+  'parents.resetText':
+    'The skill scores and saved mistakes are cleared, and the panel starts from zero. The house, its pieces and the surprises stay.',
+  'parents.resetConfirm': 'Yes, reset',
+  'parents.resetCancel': 'Not now',
 
   // Cerințe
   'prompt.compute': 'Work it out',

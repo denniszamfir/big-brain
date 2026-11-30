@@ -367,6 +367,24 @@ describe('flow-ul de alegere', () => {
     expect(reducer(diploma, { type: 'back' }).screen).toBe('houseDone')
   })
 
+  it('de pe Continuă, „Înapoi” duce la alegerea clasei', () => {
+    const atContinue = initialState(complete().progress)
+    expect(atContinue.screen).toBe('continue')
+    expect(reducer(atContinue, { type: 'back' }).screen).toBe('grade')
+  })
+
+  it('resetarea statisticilor șterge scorurile și greșelile, dar nu casa', () => {
+    const played = answerWrong(solve(solve(complete())))
+    expect(Object.keys(played.progress.skills).length).toBeGreaterThan(0)
+    expect(Object.keys(played.progress.mistakes).length).toBeGreaterThan(0)
+    const reset = reducer(played, { type: 'resetAnalytics' })
+    expect(reset.progress.skills).toEqual({})
+    expect(reset.progress.mistakes).toEqual({})
+    expect(reset.progress.sets).toEqual(played.progress.sets)
+    expect(reset.progress.currentSeries).toEqual(played.progress.currentSeries)
+    expect(reset.screen).toBe(played.screen)
+  })
+
   it('limba se poate schimba doar în română sau engleză', () => {
     const english = reducer(fresh(), { type: 'setLanguage', language: 'en' })
     expect(english.progress.settings.language).toBe('en')
