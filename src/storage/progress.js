@@ -13,6 +13,9 @@ export function defaultProgress() {
     sets: {},
     currentSeries: null, // seria în desfășurare (src/app/session.js), ca să poată fi reluată
     skills: {}, // statistici per skill: { attempts, solved, firstTry, hinted }
+    // ultimele greșeli per skill (cele mai noi primele), pentru panoul părinților:
+    // { [skillId]: [{ prompt, body, answer, given, at }] }
+    mistakes: {},
   }
 }
 
@@ -49,6 +52,7 @@ export function loadProgress(storage = globalThis.localStorage) {
       sets: { ...saved.sets },
       currentSeries: saved.currentSeries ?? null,
       skills: { ...saved.skills },
+      mistakes: { ...saved.mistakes },
     }
   } catch {
     return fresh

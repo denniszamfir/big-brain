@@ -29,6 +29,62 @@ function solve(state, { next = true } = {}) {
 
 const house = (state) => setProgressOf(state.progress, '31153')
 
+// Răspunde greșit la exercițiul curent (la `at`), apoi „Mai încearcă”.
+function answerWrong(state, at = 5000) {
+  const ex = currentExercise(state.progress.currentSeries)
+  const answer =
+    ex.answer.kind === 'number'
+      ? [...String(ex.answer.value + 1)].map((digit) => ({ type: 'type', digit, at }))
+      : [{ type: 'choose', index: (ex.answer.correct + 1) % ex.answer.options.length, at }]
+  const actions = [...answer, { type: 'check', at }, { type: 'retry', at }]
+  return run(state, ...actions.map((action) => ({ type: 'session', action })))
+}
+
+describe('greșelile concrete (pentru panoul părinților)', () => {
+  it('un răspuns greșit salvează exercițiul și ce a tastat Sof', () => {
+    const before = complete()
+    const ex = currentExercise(before.progress.currentSeries)
+    const after = answerWrong(before, 1234)
+    expect(after.progress.mistakes[ex.skillId]).toEqual([
+      { prompt: ex.prompt, body: ex.body, answer: ex.answer, given: String(ex.answer.value + 1), at: 1234 },
+    ])
+  })
+
+  it('la variante se salvează indexul variantei alese', () => {
+    // Capitolul 1 are comparații și par/impar; căutăm primul exercițiu cu variante.
+    let state = run(complete(), { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.ch1', seed: 3 })
+    while (currentExercise(state.progress.currentSeries).answer.kind !== 'choice') state = solve(state)
+    const ex = currentExercise(state.progress.currentSeries)
+    const after = answerWrong(state)
+    expect(after.progress.mistakes[ex.skillId][0].given).toBe((ex.answer.correct + 1) % ex.answer.options.length)
+  })
+
+  it('păstrează doar ultimele 5 greșeli per skill, cele mai noi primele', () => {
+    let state = complete()
+    const { skillId } = currentExercise(state.progress.currentSeries)
+    for (let i = 1; i <= 6; i++) state = answerWrong(state, i)
+    expect(state.progress.mistakes[skillId].map((m) => m.at)).toEqual([6, 5, 4, 3, 2])
+  })
+
+  it('un răspuns corect sau un exercițiu sărit cu „=” nu adaugă greșeli', () => {
+    const solved = solve(complete())
+    const skipped = reducer(solved, { type: 'session', action: { type: 'skip' } })
+    expect(skipped.progress.mistakes).toEqual({})
+  })
+
+  it('merge și cu progresul salvat înainte de greșeli (fără câmpul `mistakes`)', () => {
+    const { mistakes: _, ...old } = complete().progress
+    const after = answerWrong(initialState(old))
+    expect(Object.values(after.progress.mistakes)).toHaveLength(1)
+  })
+
+  it('„Construiește-o din nou” păstrează greșelile', () => {
+    const wrong = answerWrong(complete())
+    const rebuilt = reducer(wrong, { type: 'rebuildSet' })
+    expect(rebuilt.progress.mistakes).toEqual(wrong.progress.mistakes)
+  })
+})
+
 describe('modul de test: sări', () => {
   it('20 de sărituri: casa crește, apare surpriza, dar statisticile pe skill-uri rămân curate', () => {
     let state = complete()
