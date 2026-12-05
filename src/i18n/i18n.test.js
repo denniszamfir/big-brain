@@ -54,6 +54,17 @@ describe('limba', () => {
     expect(detectLanguage(languages)).toBe(expected)
   })
 
+  it('întrebarea pentru numele surprizei, după personaj, în ambele limbi', () => {
+    expect(t('surprise.nameQuestion', { id: 'woman' })).toBe('Cum o cheamă?')
+    expect(t('surprise.nameQuestion', { id: 'parrot' })).toBe('Cum îl cheamă?')
+    expect(t('surprise.movingIn', { name: 'Ana' })).toBe('Ana se mută în casă!')
+    setLanguage('en')
+    expect(t('surprise.nameQuestion', { id: 'woman' })).toBe("What's her name?")
+    expect(t('surprise.nameQuestion', { id: 'parrot' })).toBe("What's its name?")
+    expect(t('surprise.nameQuestion', { id: 'man' })).toBe("What's his name?")
+    expect(t('surprise.movingIn', { name: 'Ana' })).toBe('Ana is moving in!')
+  })
+
   it('engleza: singular și plural, ordinele, problemele, data britanică', () => {
     expect(countNounEn(1, NOUNS_EN.apple)).toBe('1 apple')
     expect(countNounEn(47, NOUNS_EN.apple)).toBe('47 apples')

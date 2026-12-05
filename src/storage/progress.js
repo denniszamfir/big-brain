@@ -23,13 +23,15 @@ export function defaultProgress() {
 // exercisesDone = exerciții rezolvate pentru acest set; built = câte dintre ele sunt puse pe casă.
 // stats = totalul seriilor terminate (pentru ecranul casei terminate);
 // completed = de câte ori a fost terminat setul (rămâne și după „Construiește-o din nou”);
-// completedAt = momentul ultimei terminări (ms), pentru diplomă; null dacă nu se știe.
+// completedAt = momentul ultimei terminări (ms), pentru diplomă; null dacă nu se știe;
+// surpriseNames = numele date de Sof surprizelor ({ woman: 'Ana' }), din nou goale la o casă nouă.
 export function emptySetProgress() {
   return {
     exercisesDone: 0,
     built: 0,
     seriesDone: 0,
     surprises: [],
+    surpriseNames: {},
     stats: { solved: 0, firstTry: 0, activeMs: 0 },
     completed: 0,
     completedAt: null,

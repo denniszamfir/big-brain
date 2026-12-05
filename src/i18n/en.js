@@ -8,9 +8,9 @@ export function countNoun(n, noun) {
 
 // Surprizele setului: numele afișat și pronumele din „Put her / it / him in the house”.
 const SURPRISES = {
-  woman: { name: 'The woman', pronoun: 'her' },
-  parrot: { name: 'The parrot', pronoun: 'it' },
-  man: { name: 'The man', pronoun: 'him' },
+  woman: { name: 'The woman', pronoun: 'her', possessive: 'her' },
+  parrot: { name: 'The parrot', pronoun: 'it', possessive: 'its' },
+  man: { name: 'The man', pronoun: 'him', possessive: 'his' },
 }
 
 // Cheile sunt cele din NOUN_IDS (shared.js). „candy” = „sweet” în engleza britanică.
@@ -115,6 +115,9 @@ export const en = {
   'surprise.place': (p) => `Put ${SURPRISES[p.id].pronoun} in the house`,
   'surprise.continue': 'Continue',
   'surprise.stage': (p) => `${SURPRISES[p.id].name}, in 3D`,
+  'surprise.nameQuestion': (p) => `What's ${SURPRISES[p.id].possessive} name?`,
+  'surprise.namePlaceholder': 'Type a name',
+  'surprise.movingIn': '{name} is moving in!',
 
   // ⑥ Rezumatul seriei (titlul depinde de cât a rezolvat din prima; mereu încurajator)
   'summary.title.perfect': 'Perfect!',

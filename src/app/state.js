@@ -99,6 +99,30 @@ function recordSkill(skills, result) {
   }
 }
 
+// Numele unei surprize: fără spații la capete sau duble, cel mult NAME_MAX caractere.
+export const NAME_MAX = 20
+export const cleanName = (text) =>
+  String(text ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, NAME_MAX)
+    .trim()
+
+// Numele surprizei abia câștigate (din `lastSeries`). Se dă o singură dată: nu se mai schimbă.
+function nameSurprise(state, name) {
+  const series = state.lastSeries
+  const clean = cleanName(name)
+  if (!series?.surpriseId || !clean) return state
+  const current = setProgressOf(state.progress, series.setId)
+  if (current.surpriseNames[series.surpriseId]) return state
+  return {
+    ...state,
+    progress: updateSet(state.progress, series.setId, (p) => ({
+      surpriseNames: { ...p.surpriseNames, [series.surpriseId]: clean },
+    })),
+  }
+}
+
 // Câte greșeli concrete păstrăm per skill (pentru panoul părinților).
 export const MISTAKES_PER_SKILL = 5
 
@@ -251,6 +275,9 @@ export function reducer(state, action) {
       if (target === 'continue' && !hasCompleteSelection(state.progress)) target = 'topic'
       return target ? { ...state, screen: target } : state
     }
+
+    case 'nameSurprise':
+      return nameSurprise(state, action.name)
 
     // Panoul părinților: statisticile pe skill-uri și greșelile pornesc de la zero.
     // Casa (piese, surprize, timp, case terminate) nu se atinge.
