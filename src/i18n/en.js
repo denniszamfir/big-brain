@@ -35,6 +35,21 @@ const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
 
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
+
+// Banii: leu / lei și ban / bani, ca în română (așa se numesc și în engleză).
+const LEI = { one: 'leu', many: 'lei' }
+const BANI = { one: 'ban', many: 'bani' }
+const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
+
+// Ce cumpără copiii în problemele cu restul. Cheile sunt cele din PRICE_ITEM_IDS (shared.js).
+export const ITEMS = {
+  book: 'a book',
+  ball: 'a ball',
+  puzzle: 'a puzzle',
+  kite: 'a kite',
+  paints: 'a box of paints',
+  toyCar: 'a toy car',
+}
 const longDate = (at) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(at)
 
 // Intervalele din „Ce oră va fi peste…?”, după numărul de minute.
@@ -104,6 +119,10 @@ export const en = {
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
   'body.clock': 'Clock with hands',
   'body.clockText': 'the clock shows {time}',
+  'body.money': 'Money on the table',
+  // Pe bancnotă sau monedă: numărul mare, iar dedesubt „leu”, „lei”, „ban” sau „bani”.
+  'body.moneyUnit': (p) => money(p.value, p.type).split(' ').pop(),
+  'body.moneyAmount': (p) => money(p.value, p.type),
 
   // Casa și cutia cu piese
   'build.progress': 'Step {step} of {total}',
@@ -190,9 +209,9 @@ export const en = {
   'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
   'topic.example.g2.ch5': '623 − 145   ·   problems',
   'topic.example.g2.clock': 'What time is it?   ·   in half an hour',
+  'topic.example.g2.money': 'How many lei? How many bani? What change?',
   'topic.mul': 'Multiplication',
   'topic.div': 'Division',
-  'topic.money': 'Money',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Maths',
@@ -207,6 +226,7 @@ export const en = {
   'chapter.g2.ch4': 'Adding and subtracting from 100 to 1000',
   'chapter.g2.ch5': 'Subtracting with exchanging, missing numbers, problems',
   'chapter.g2.clock': 'Telling the time',
+  'chapter.g2.money': 'Money',
   'skill.math.g2.num100.form': 'Making numbers up to 100',
   'skill.math.g2.num100.digits': 'Tens and ones',
   'skill.math.g2.num100.compare': 'Comparing numbers up to 100',
@@ -236,6 +256,9 @@ export const en = {
   'skill.math.g2.problems.oneOp': 'One-step word problems',
   'skill.math.g2.clock.read': "Reading the clock (o'clock, half past, quarters)",
   'skill.math.g2.clock.later': 'What time will it be in…',
+  'skill.math.g2.money.lei': 'Counting banknotes (lei)',
+  'skill.math.g2.money.bani': 'Counting coins (bani)',
+  'skill.math.g2.money.change': 'Change when shopping',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numbers 0–100',
@@ -244,6 +267,7 @@ export const en = {
   'chapter.g2.ch4.short': '+ − to 1000',
   'chapter.g2.ch5.short': 'Exchanging, problems',
   'chapter.g2.clock.short': 'Time',
+  'chapter.g2.money.short': 'Money',
 
   // Panoul părinților
   'parents.title': 'For parents',
@@ -318,6 +342,8 @@ export const en = {
   'prompt.problem': 'Solve the problem',
   'prompt.clockRead': 'What time does the clock show?',
   'prompt.clockLater': (p) => `The clock shows ${p.time}. What time will it be in ${LATER[p.minutes]}?`,
+  'prompt.moneyLei': 'How many lei are there in total?',
+  'prompt.moneyBani': 'How many bani are there in total?',
 
   // Variante de răspuns cu text
   'choice.even': 'even',
@@ -389,6 +415,8 @@ export const en = {
   'hint.problem.more': '“{b} more” means you add: {a} + {b}.',
   'hint.problem.less': '“{b} fewer” means you subtract: {a} − {b}.',
   'hint.problem.difference': 'To find how many more, subtract: {a} − {b}.',
+  'problem.change': (p) =>
+    `${p.name} buys ${ITEMS[p.item]} that costs ${money(p.price, 'bill')} and pays with a ${money(p.paid, 'bill')} note. How much change does ${p.name} get?`,
 
   // Indicii: ceasul
   'hint.clock.hands': 'The short hand shows the hour, the long hand shows the minutes.',
@@ -405,4 +433,10 @@ export const en = {
       120: 'In two hours, the minutes stay the same and the hour goes up by 2.',
     })[p.minutes],
   'hint.clock.afterTwelve': "After 12 o'clock comes 1 o'clock again.",
+
+  // Indicii: banii
+  'hint.money.bigBill': 'Start with the biggest note, then add the others.',
+  'hint.money.bigCoin': 'Start with the biggest coin, then add the others.',
+  'hint.money.add': 'Add: {parts}.',
+  'hint.money.change': 'Change is what you paid minus what it costs: {paid} − {price}.',
 }

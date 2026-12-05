@@ -7,21 +7,24 @@ import { GENERATORS, generate } from './registry.js'
 import { createRng } from './rng.js'
 import { buildSeries } from './series.js'
 
-const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'clock', 'none'])
+const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'clock', 'money', 'none'])
 // Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 mere” (sau „1 tens”, „1 apples”).
-const clean = (text) => {
+const clean = (text, language) => {
   expect(text).not.toMatch(/undefined|NaN|\{|\}/)
-  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese)\b/)
-  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese|lei|bani)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces|lei|bani)\b/)
+  // „20 de lei”, nu „20 lei” (doar în română).
+  if (language === 'ro') expect(text).not.toMatch(/\b([2-9]\d|100) (lei|bani)\b/)
 }
 
 // Textele exercițiilor, în limba dată (cerința, problema, toți pașii indiciului).
 function checkTexts(ex, language) {
   setLanguage(language)
   try {
-    clean(render(ex.prompt))
-    if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params))
-    for (const step of ex.hint) clean(render(step))
+    clean(render(ex.prompt), language)
+    if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params), language)
+    if (ex.body.caption) clean(render(ex.body.caption), language)
+    for (const step of ex.hint) clean(render(step), language)
   } finally {
     setLanguage('ro')
   }

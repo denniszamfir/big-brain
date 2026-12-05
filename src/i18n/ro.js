@@ -43,6 +43,21 @@ const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 
+// Banii: „1 leu”, „5 lei”, „20 de lei”; „1 ban”, „50 de bani”.
+const LEI = { one: 'leu', many: 'lei' }
+const BANI = { one: 'ban', many: 'bani' }
+const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
+
+// Ce cumpără copiii în problemele cu restul. Cheile sunt cele din PRICE_ITEM_IDS (shared.js).
+export const ITEMS = {
+  book: 'o carte',
+  ball: 'o minge',
+  puzzle: 'un puzzle',
+  kite: 'un zmeu',
+  paints: 'o cutie de acuarele',
+  toyCar: 'o mașinuță',
+}
+
 // Intervalele din „Ce oră va fi peste…?”, după numărul de minute.
 const LATER = { 15: 'un sfert de oră', 30: 'o jumătate de oră', 60: 'o oră', 120: 'două ore' }
 
@@ -108,6 +123,10 @@ export const ro = {
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
   'body.clock': 'Ceas cu ace',
   'body.clockText': 'ceasul arată {time}',
+  'body.money': 'Banii de pe masă',
+  // Pe bancnotă sau monedă: numărul mare, iar dedesubt „leu”, „lei”, „ban” sau „bani”.
+  'body.moneyUnit': (p) => money(p.value, p.type).split(' ').pop(),
+  'body.moneyAmount': (p) => money(p.value, p.type),
 
   // Casa și cutia cu piese
   'build.progress': 'Pasul {step} din {total}',
@@ -196,9 +215,9 @@ export const ro = {
   'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
   'topic.example.g2.ch5': '623 − 145   ·   probleme',
   'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
+  'topic.example.g2.money': 'Câți lei? Câți bani? Cât rest?',
   'topic.mul': 'Înmulțirea',
   'topic.div': 'Împărțirea',
-  'topic.money': 'Banii',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Matematică',
@@ -213,6 +232,7 @@ export const ro = {
   'chapter.g2.ch4': 'Adunarea și scăderea de la 100 la 1000',
   'chapter.g2.ch5': 'Scăderea cu împrumut, numărul necunoscut, probleme',
   'chapter.g2.clock': 'Ceasul',
+  'chapter.g2.money': 'Banii',
   'skill.math.g2.num100.form': 'Formarea numerelor până la 100',
   'skill.math.g2.num100.digits': 'Zeci și unități',
   'skill.math.g2.num100.compare': 'Compararea numerelor până la 100',
@@ -242,6 +262,9 @@ export const ro = {
   'skill.math.g2.problems.oneOp': 'Probleme cu o operație',
   'skill.math.g2.clock.read': 'Citirea ceasului (ore fixe, jumătăți, sferturi)',
   'skill.math.g2.clock.later': 'Ce oră va fi peste…',
+  'skill.math.g2.money.lei': 'Numărarea bancnotelor (lei)',
+  'skill.math.g2.money.bani': 'Numărarea monedelor (bani)',
+  'skill.math.g2.money.change': 'Restul la cumpărături',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numere 0–100',
@@ -250,6 +273,7 @@ export const ro = {
   'chapter.g2.ch4.short': '+ − până la 1000',
   'chapter.g2.ch5.short': 'Împrumut și probleme',
   'chapter.g2.clock.short': 'Ceasul',
+  'chapter.g2.money.short': 'Banii',
 
   // Panoul părinților
   'parents.title': 'Pentru părinți',
@@ -325,6 +349,8 @@ export const ro = {
   'prompt.problem': 'Rezolvă problema',
   'prompt.clockRead': 'Ce oră arată ceasul?',
   'prompt.clockLater': (p) => `Ceasul arată ${p.time}. Ce oră va fi peste ${LATER[p.minutes]}?`,
+  'prompt.moneyLei': 'Câți lei sunt în total?',
+  'prompt.moneyBani': 'Câți bani sunt în total?',
 
   // Variante de răspuns cu text
   'choice.even': 'par',
@@ -389,6 +415,8 @@ export const ro = {
   'hint.problem.more': '„Cu {b} mai multe” înseamnă că aduni: {a} + {b}.',
   'hint.problem.less': '„Cu {b} mai puține” înseamnă că scazi: {a} − {b}.',
   'hint.problem.difference': 'Ca să afli cu cât e mai mult, scazi: {a} − {b}.',
+  'problem.change': (p) =>
+    `${p.name} cumpără ${ITEMS[p.item]} care costă ${money(p.price, 'bill')} și plătește cu o bancnotă de ${money(p.paid, 'bill')}. Cât rest primește?`,
 
   // Indicii: ceasul
   'hint.clock.hands': 'Acul mic arată ora, acul mare arată minutele.',
@@ -405,4 +433,10 @@ export const ro = {
       120: 'Peste două ore, minutele rămân la fel, iar ora crește cu 2.',
     })[p.minutes],
   'hint.clock.afterTwelve': 'După ora 12 vine din nou ora 1.',
+
+  // Indicii: banii
+  'hint.money.bigBill': 'Începe cu bancnota cea mai mare, apoi adaugă-le pe celelalte.',
+  'hint.money.bigCoin': 'Începe cu moneda cea mai mare, apoi adaugă-le pe celelalte.',
+  'hint.money.add': 'Adună: {parts}.',
+  'hint.money.change': 'Restul înseamnă cât ai dat minus cât costă: {paid} − {price}.',
 }

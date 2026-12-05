@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { countNoun as countNounEn, en, NOUNS as NOUNS_EN, PLACE_NOUNS as PLACE_NOUNS_EN } from './en.js'
+import { countNoun as countNounEn, en, ITEMS as ITEMS_EN, NOUNS as NOUNS_EN, PLACE_NOUNS as PLACE_NOUNS_EN } from './en.js'
 import { detectLanguage, getLanguage, hasMessage, render, setLanguage, t } from './index.js'
-import { countNoun, NOUNS, PLACE_NOUNS, ro } from './ro.js'
-import { NOUN_IDS } from './shared.js'
+import { countNoun, ITEMS, NOUNS, PLACE_NOUNS, ro } from './ro.js'
+import { NOUN_IDS, PRICE_ITEM_IDS } from './shared.js'
 
 // Parametrii {x} dintr-un text simplu.
 const paramsOf = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
@@ -19,10 +19,12 @@ describe('cele două limbi au aceleași texte', () => {
     }
   })
 
-  it('obiectele din probleme și ordinele există în ambele limbi', () => {
+  it('obiectele din probleme, ordinele și cumpărăturile există în ambele limbi', () => {
     expect(Object.keys(NOUNS)).toEqual(NOUN_IDS)
     expect(Object.keys(NOUNS_EN)).toEqual(NOUN_IDS)
     expect(Object.keys(PLACE_NOUNS_EN)).toEqual(Object.keys(PLACE_NOUNS))
+    expect(Object.keys(ITEMS)).toEqual(PRICE_ITEM_IDS)
+    expect(Object.keys(ITEMS_EN)).toEqual(PRICE_ITEM_IDS)
   })
 })
 

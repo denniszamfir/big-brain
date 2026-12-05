@@ -1,0 +1,97 @@
+.money {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.money__bill,
+.money__coin {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border: 4px solid;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.money__value {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 2rem;
+}
+
+.money__unit {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* Bancnotele: aceeași mărime, altă culoare pentru fiecare valoare. */
+.money__bill {
+  width: 128px;
+  height: 72px;
+  border-radius: var(--radius);
+}
+
+.money__bill--1 {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.money__bill--5 {
+  background: var(--stage);
+  border-color: var(--primary);
+}
+
+.money__bill--10 {
+  background: var(--retry-bg);
+  border-color: var(--retry);
+}
+
+.money__bill--50 {
+  background: var(--hint-bg);
+  border-color: var(--accent-dark);
+}
+
+.money__bill--100 {
+  background: var(--surface);
+  border-color: var(--secondary);
+}
+
+/* Monedele: rotunde, galbene; moneda de 50 de bani e argintie și mai mare. */
+.money__coin {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  border-color: var(--accent-dark);
+}
+
+.money__coin .money__value {
+  font-size: 1.5rem;
+}
+
+.money__coin .money__unit {
+  font-size: 0.8rem;
+}
+
+.money__coin--1 {
+  width: 56px;
+  height: 56px;
+}
+
+.money__coin--10 {
+  width: 70px;
+  height: 70px;
+}
+
+.money__coin--50 {
+  width: 78px;
+  height: 78px;
+  background: var(--line);
+  border-color: var(--muted);
+}

@@ -116,3 +116,10 @@
     transform: translateX(3px);
   }
 }
+
+/* Banii desenați, cu textul problemei (dacă are) dedesubt. */
+.body-money {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}

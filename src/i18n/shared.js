@@ -7,3 +7,6 @@ export const NAMES = ['Sof', 'Ana', 'Mihai', 'Ioana', 'Radu', 'Maria', 'Andrei',
 
 // Obiectele din probleme; fiecare limbă are formele lor în NOUNS (ro.js, en.js), cu aceleași chei.
 export const NOUN_IDS = ['apple', 'brick', 'pencil', 'book', 'flower', 'candy', 'sticker', 'piece']
+
+// Ce cumpără copiii în problemele cu restul; fiecare limbă le scrie cu articolul ei în ITEMS.
+export const PRICE_ITEM_IDS = ['book', 'ball', 'puzzle', 'kite', 'paints', 'toyCar']
