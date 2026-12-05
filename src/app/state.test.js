@@ -509,10 +509,11 @@ describe('capitolele comasate (05.12.2026)', () => {
       chapterId: 'g2.to1000',
       index: 5,
       combo: 3,
-      input: '',
+      digits: null,
       phase: 'answering',
       attempts: 0,
     })
+    expect(state.progress.currentSeries).not.toHaveProperty('input')
   })
 
   it('toate cele 5 capitole vechi au un capitol nou', () => {

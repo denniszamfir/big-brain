@@ -11,7 +11,6 @@
 import { checkAnswer } from '../exercises/check.js'
 import { buildSeries } from '../exercises/series.js'
 
-const MAX_DIGITS = 4
 export const IDLE_CAP_MS = 2 * 60 * 1000
 
 // Exercițiile seriei se reconstruiesc din seed (nu se salvează); le ținem minte.
@@ -24,17 +23,56 @@ export function seriesExercises({ seed, chapterId }) {
 
 export const currentExercise = (session) => seriesExercises(session)[session.index]
 
-const freshExercise = { input: '', choice: null, attempts: 0, hintsShown: 0, usedHint: false, phase: 'answering' }
+// Răspunsul cu numere se scrie în căsuțe, câte una pentru fiecare cifră a răspunsului (S, Z, U).
+// `digits`: cifra din fiecare căsuță (null = goală); `cursor`: căsuța activă; `direction`: +1 când
+// scrie spre dreapta (de la sute), −1 spre stânga (de la unități). null = valorile de pornire.
+const freshAnswer = { digits: null, cursor: null, direction: 1 }
+const freshExercise = { ...freshAnswer, choice: null, attempts: 0, hintsShown: 0, usedHint: false, phase: 'answering' }
 
 // Aceeași serie, același loc, dar exercițiul curent pornește de la zero (ex. după migrarea capitolului).
-export const restartExercise = (session) => ({ ...session, ...freshExercise })
+// Câmpul vechi `input` (răspunsul scris înainte de căsuțe) dispare.
+export const restartExercise = ({ input: _legacy, ...session }) => ({ ...session, ...freshExercise })
 
 export function newSession({ seed, chapterId, setId, at = null }) {
   return { seed: String(seed), chapterId, setId, index: 0, combo: 0, results: [], activeMs: 0, lastAt: at, ...freshExercise }
 }
 
+const startCursor = (count, direction) => (direction < 0 ? count - 1 : 0)
+const clamp = (index, count) => Math.min(Math.max(index, 0), count - 1)
+
+// Căsuțele exercițiului curent, cu valorile de pornire completate. O serie salvată de o versiune mai
+// veche (cu `input` în loc de căsuțe) pornește exercițiul curent cu căsuțele goale.
+export function answerBoxes(session) {
+  const count = String(currentExercise(session).answer.value).length
+  const digits = Array.isArray(session.digits) && session.digits.length === count ? session.digits : Array(count).fill(null)
+  const direction = session.direction === -1 ? -1 : 1
+  const valid = Number.isInteger(session.cursor) && session.cursor >= 0 && session.cursor < count
+  return { digits, cursor: valid ? session.cursor : startCursor(count, direction), direction }
+}
+
+// Răspunsul scris: cifrele din căsuțe, lipite.
+export const typedAnswer = (session) => answerBoxes(session).digits.join('')
+
 export const hasAnswer = (session) =>
-  currentExercise(session).answer.kind === 'number' ? session.input.length > 0 : session.choice !== null
+  currentExercise(session).answer.kind === 'number'
+    ? answerBoxes(session).digits.every((digit) => digit !== null)
+    : session.choice !== null
+
+// Căsuțele golite pentru o încercare nouă: direcția rămâne, căsuța activă revine la capătul ei.
+function emptyBoxes(session) {
+  const { digits, direction } = answerBoxes(session)
+  return { digits: digits.map(() => null), cursor: startCursor(digits.length, direction), direction }
+}
+
+// Apăsare pe o căsuță: cea din dreapta (unitățile) → scrie spre stânga; cea din stânga → spre dreapta;
+// una din mijloc → aceeași direcție ca până acum.
+function selectBox(boxes, index) {
+  const count = boxes.digits.length
+  let { direction } = boxes
+  if (index === 0) direction = 1
+  else if (index === count - 1) direction = -1
+  return { ...boxes, cursor: index, direction }
+}
 
 export function sessionReducer(session, action) {
   const after = exerciseReducer(session, action)
@@ -52,13 +90,32 @@ function exerciseReducer(session, action) {
     case 'type': {
       if (!isNumber || !/^\d$/.test(action.digit)) return session
       // După o greșeală, o cifră nouă pornește direct o încercare nouă.
-      if (session.phase === 'wrong') return { ...session, phase: 'answering', input: action.digit }
-      if (session.phase !== 'answering' || session.input.length >= MAX_DIGITS) return session
-      return { ...session, input: session.input + action.digit }
+      const start = session.phase === 'wrong' ? { ...session, ...emptyBoxes(session), phase: 'answering' } : session
+      if (start.phase !== 'answering') return session
+      const { digits, cursor, direction } = answerBoxes(start)
+      const written = digits.map((digit, i) => (i === cursor ? action.digit : digit))
+      // Căsuța activă trece la următoarea; la capăt rămâne pe loc (o cifră nouă o înlocuiește).
+      return { ...start, digits: written, cursor: clamp(cursor + direction, digits.length), direction }
     }
 
-    case 'erase':
-      return session.phase === 'answering' ? { ...session, input: session.input.slice(0, -1) } : session
+    case 'erase': {
+      if (!isNumber || session.phase !== 'answering') return session
+      const { digits, cursor, direction } = answerBoxes(session)
+      // Golește căsuța activă; dacă e deja goală, se întoarce o căsuță și o golește pe aceea.
+      const target = digits[cursor] !== null ? cursor : clamp(cursor - direction, digits.length)
+      return { ...session, digits: digits.map((digit, i) => (i === target ? null : digit)), cursor: target, direction }
+    }
+
+    case 'select':
+    case 'move': {
+      if (!isNumber || !['answering', 'wrong'].includes(session.phase)) return session
+      // Pe o încercare greșită, alegerea unei căsuțe pornește o încercare nouă, cu căsuțele goale.
+      const base = session.phase === 'wrong' ? { ...session, ...emptyBoxes(session), phase: 'answering' } : session
+      const boxes = answerBoxes(base)
+      const index = action.type === 'select' ? action.index : clamp(boxes.cursor + action.delta, boxes.digits.length)
+      if (!Number.isInteger(index) || index < 0 || index >= boxes.digits.length) return session
+      return { ...base, ...selectBox(boxes, index) }
+    }
 
     case 'choose': {
       const valid = !isNumber && action.index >= 0 && action.index < exercise.answer.options.length
@@ -74,7 +131,7 @@ function exerciseReducer(session, action) {
     case 'check': {
       if (session.phase !== 'answering' || !hasAnswer(session)) return session
       const attempts = session.attempts + 1
-      const correct = checkAnswer(exercise, isNumber ? session.input : session.choice)
+      const correct = checkAnswer(exercise, isNumber ? typedAnswer(session) : session.choice)
       if (correct) {
         const firstTry = attempts === 1 && !session.usedHint
         const result = { id: exercise.id, skillId: exercise.skillId, attempts, firstTry, usedHint: session.usedHint }
@@ -91,7 +148,8 @@ function exerciseReducer(session, action) {
     }
 
     case 'retry':
-      return session.phase === 'wrong' ? { ...session, phase: 'answering', input: '', choice: null } : session
+      if (session.phase !== 'wrong') return session
+      return { ...session, ...(isNumber ? emptyBoxes(session) : {}), phase: 'answering', choice: null }
 
     // Modul de test (tasta „=”): exercițiul se socotește rezolvat (marcat `skipped`, nu „din prima”)
     // și seria trece direct la următorul. Dacă e deja rezolvat, doar trece mai departe.

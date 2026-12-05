@@ -1,8 +1,10 @@
 // Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr, problemă, ceas sau bani.
-// `answerText` apare în locul gol al calculului (sau „?” dacă e gol). Când răspunsul e un număr
-// (`numeric`) și exercițiul nu are loc gol (ex. succesorul, rotunjirea, o problemă), apare un câmp
-// de răspuns sub exercițiu, ca Sof să vadă ce tastează.
+// Răspunsul cu numere se scrie în căsuțe (`answer`: { digits, cursor, active, onSelect }), puse în
+// locul gol al calculului. Când exercițiul nu are loc gol (ex. succesorul, rotunjirea, o problemă),
+// căsuțele apar sub exercițiu. La comparații, locul gol arată semnul ales (`choiceText`).
+import { Fragment } from 'react'
 import { render, t } from '../i18n/index.js'
+import AnswerBoxes from './AnswerBoxes.jsx'
 import ClockFace from './ClockFace.jsx'
 import MoneyPile from './MoneyPile.jsx'
 import { isOp, opText } from './ops.js'
@@ -34,25 +36,26 @@ function groupUnits(tokens) {
 // Doar calculele au un loc gol (`null`) pentru răspuns.
 const hasSlot = (body) => body.kind === 'expr' && body.tokens.includes(null)
 
-export default function ExerciseBody({ body, answerText, choiceText, shake, numeric = false }) {
-  const content = <BodyContent body={body} answerText={answerText} choiceText={choiceText} shake={shake} />
-  if (!numeric || hasSlot(body)) return content
+export default function ExerciseBody({ body, answer = null, choiceText, shake }) {
+  const boxes = answer && <AnswerBoxes {...answer} shake={shake} />
+  const content = <BodyContent body={body} boxes={boxes} choiceText={choiceText} shake={shake} />
+  if (!answer || hasSlot(body)) return content
   return (
     <div className="body-with-answer">
       {content}
       <p className="body-expr body-answer">
-        <Slot text={answerText} shake={shake} />
+        {boxes}
       </p>
     </div>
   )
 }
 
-function BodyContent({ body, answerText, choiceText, shake }) {
+function BodyContent({ body, boxes, choiceText, shake }) {
   switch (body.kind) {
     case 'expr': {
       const element = (token, i) =>
         token === null ? (
-          <Slot key={i} text={answerText} shake={shake} />
+          <Fragment key={i}>{boxes ?? <Slot shake={shake} />}</Fragment>
         ) : (
           <span key={i} className={tokenClass(token)}>
             {isOp(token) ? opText(token) : token}
