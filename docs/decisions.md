@@ -47,8 +47,17 @@ termină de construit setul.
   ajungi repede la surpriză/rezumat/casa terminată. Codul: acțiunea `skip` din `session.js`.
   Decizia utilizatorului (29.11.2026), știind că `=` stă lângă Backspace.
 
+- **Viață de zi cu zi** (decizia utilizatorului, 05.12.2026): patru subiecte noi, separate, fiecare cu
+  cărămida lui (cu iconiță, nu cu număr) și cu axa lui pe radar: **Ceasul** (ore fixe, jumătăți,
+  sferturi; „ce oră va fi peste…”), **Banii** (lei și bani de numărat, restul), **Măsurători**
+  (cm, m, l, kg; calcule cu unități; metri și centimetri), **Calendarul** (zilele, lunile, unitățile
+  de timp). Ceasul și banii nu mai au lacăt (înlocuiește decizia din 30.11). Intră în „Toate
+  subiectele” (cu 9 subiecte, câte 2–3 exerciții din fiecare); o serie dintr-un subiect nou n-are
+  recapitulare. Banii sunt desene simple, în culorile noastre, nu imagini ale banilor reali.
+  Cărămida „Toate subiectele” scrie „Tot” în loc de „1–5”. Fără înmulțire nicăieri: „3 săptămâni”
+  sau „3 m” se fac prin adunare (7 + 7 + 7, 100 + 100 + 100).
+
 ## Mai târziu
 
 Mai târziu (nu în prima versiune): mai multe seturi de ales, subiecte Comper 2025-2026
-(etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, viață de zi cu zi,
-versiune de telefon.
+(etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, versiune de telefon.

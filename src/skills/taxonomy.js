@@ -8,6 +8,7 @@ export const DOMAINS = [
   { id: 'math.g2.numbers', subject: 'math' },
   { id: 'math.g2.addSub', subject: 'math' },
   { id: 'math.g2.problems', subject: 'math' },
+  { id: 'math.g2.measures', subject: 'math' },
 ]
 
 export const CHAPTERS = [
@@ -63,13 +64,29 @@ export const CHAPTERS = [
       'math.g2.problems.oneOp',
     ],
   },
+  // Viață de zi cu zi: subiecte separate, fără recapitulare din capitolele de calcul.
+  { id: 'g2.clock', review: false, skills: ['math.g2.clock.read', 'math.g2.clock.later'] },
+  { id: 'g2.money', review: false, skills: ['math.g2.money.lei', 'math.g2.money.bani', 'math.g2.money.change'] },
+  {
+    id: 'g2.measure',
+    review: false,
+    skills: ['math.g2.measure.unit', 'math.g2.measure.compute', 'math.g2.measure.convert'],
+  },
+  {
+    id: 'g2.calendar',
+    review: false,
+    skills: ['math.g2.calendar.days', 'math.g2.calendar.months', 'math.g2.calendar.units'],
+  },
 ]
 
 // „Toate subiectele”: o serie care amestecă egal toate capitolele (nu e un capitol în sine).
 export const MIXED_ID = 'g2.all'
 export const isMixed = (chapterId) => chapterId === MIXED_ID
 
+const MEASURES = /\.(clock|money|measure|calendar)\./
+
 const domainOf = (skillId) => {
+  if (MEASURES.test(skillId)) return 'math.g2.measures'
   if (skillId.includes('.num100.') || skillId.includes('.num1000.')) return 'math.g2.numbers'
   if (skillId.includes('.problems.')) return 'math.g2.problems'
   return 'math.g2.addSub'
@@ -94,7 +111,8 @@ export function getChapter(id) {
 }
 
 // Capitolele dinaintea celui dat, în ordinea programei (pentru recapitulare).
+// Capitolele cu `review: false` nu intră în recapitularea altora.
 export function chaptersBefore(id) {
   const index = CHAPTERS.indexOf(getChapter(id))
-  return CHAPTERS.slice(0, index)
+  return CHAPTERS.slice(0, index).filter((chapter) => chapter.review !== false)
 }

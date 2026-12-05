@@ -1,11 +1,12 @@
 // Un exercițiu salvat, scris pe un singur rând (pentru greșelile din panoul părinților).
 // ExerciseBody desenează același exercițiu mare, pentru ecranul de exerciții.
-import { t } from '../i18n/index.js'
+import { render, t } from '../i18n/index.js'
 import { optionLabel } from './optionLabel.js'
 
 const OPS = { '+': '+', '-': '−', '=': '=' }
 
-// „47 + 38 = ?”, „45 ? 54”, „3 sute, 4 zeci, 7 unități”, „21”, textul problemei.
+// „47 + 38 = ?”, „45 ? 54”, „3 sute, 4 zeci, 7 unități”, „21”, textul problemei, „ceasul arată 3:15”,
+// „50 de lei + 1 leu”.
 export function exerciseText(body) {
   switch (body.kind) {
     case 'expr':
@@ -25,6 +26,10 @@ export function exerciseText(body) {
       return String(body.value)
     case 'text':
       return t(body.key, body.params)
+    case 'clock':
+      return t('body.clockText', { time: `${body.h}:${String(body.m).padStart(2, '0')}` })
+    case 'money':
+      return body.caption ? render(body.caption) : body.items.map((item) => t('body.moneyAmount', item)).join(' + ')
     default:
       return ''
   }

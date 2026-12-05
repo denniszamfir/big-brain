@@ -35,7 +35,58 @@ const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
 
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
+
+// Banii: leu / lei și ban / bani, ca în română (așa se numesc și în engleză).
+const LEI = { one: 'leu', many: 'lei' }
+const BANI = { one: 'ban', many: 'bani' }
+const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
+
+// Zilele săptămânii (luni = 0) și lunile anului (ianuarie = 0), pentru exercițiile cu calendarul.
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
+// „Ce unitate de măsură folosim ca să aflăm …?” Cheile sunt cele din MEASURE_ITEM_IDS (shared.js).
+export const MEASURE_ITEMS = {
+  pencil: 'how long a pencil is',
+  book: 'how wide a book is',
+  eraser: 'how long a rubber is',
+  street: 'how long a street is',
+  pool: 'how long a swimming pool is',
+  yard: 'how long the school playground is',
+  bucket: 'how much water a bucket holds',
+  bottle: 'how much juice is in a big bottle',
+  aquarium: 'how much water an aquarium holds',
+  melon: 'how heavy a watermelon is',
+  potatoes: 'how heavy a sack of potatoes is',
+  suitcase: 'how heavy a suitcase is',
+}
+
+// Ce cumpără copiii în problemele cu restul. Cheile sunt cele din PRICE_ITEM_IDS (shared.js).
+export const ITEMS = {
+  book: 'a book',
+  ball: 'a ball',
+  puzzle: 'a puzzle',
+  kite: 'a kite',
+  paints: 'a box of paints',
+  toyCar: 'a toy car',
+}
 const longDate = (at) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(at)
+
+// Intervalele din „Ce oră va fi peste…?”, după numărul de minute.
+const LATER = { 15: 'a quarter of an hour', 30: 'half an hour', 60: 'an hour', 120: 'two hours' }
 
 export const en = {
   // Interfață comună
@@ -52,7 +103,7 @@ export const en = {
   'screen.set.title': 'What shall we build?',
   'screen.topic.title': 'What shall we practise today?',
   'screen.topic.soon': 'Coming next',
-  'screen.topic.allNumbers': '1–5',
+  'screen.topic.allBrick': 'All',
   'screen.continue.hello': 'Hi, {name}!',
   'screen.continue.topic': 'Practising: {topic}',
   'screen.continue.cta': 'Continue',
@@ -99,6 +150,12 @@ export const en = {
   'exercise.exitConfirm': "I'll stop",
   'exercise.exitCancel': 'Keep practising',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+  'body.clock': 'Clock with hands',
+  'body.clockText': 'the clock shows {time}',
+  'body.money': 'Money on the table',
+  // Pe bancnotă sau monedă: numărul mare, iar dedesubt „leu”, „lei”, „ban” sau „bani”.
+  'body.moneyUnit': (p) => money(p.value, p.type).split(' ').pop(),
+  'body.moneyAmount': (p) => money(p.value, p.type),
 
   // Casa și cutia cu piese
   'build.progress': 'Step {step} of {total}',
@@ -171,35 +228,42 @@ export const en = {
   'grade.2': 'Grade 2',
   'grade.3': 'Grade 3',
   'grade.4': 'Grade 4',
-  'grade.2.subtitle': 'Numbers, adding and subtracting up to 1000',
+  'grade.2.subtitle': 'Numbers, sums up to 1000, time, money, measuring',
   'set.31153': 'Modern House',
   'set.castle': 'Castle',
   'set.rocket': 'Rocket',
   'set.bakery': 'Bakery',
   'set.progress': 'Exercise {done} of {total}',
   'set.done': 'Set finished!',
-  'topic.example.g2.all': 'A little of everything: numbers, adding, subtracting, problems',
+  'topic.example.g2.all': 'A little of everything: numbers, sums, time, money, measuring, calendar',
   'topic.example.g2.ch1': '47 or 52? Even or odd?',
   'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
   'topic.example.g2.ch3': '347 has 3 hundreds, 4 tens, 7 ones',
   'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
   'topic.example.g2.ch5': '623 − 145   ·   problems',
+  'topic.example.g2.clock': 'What time is it?   ·   in half an hour',
+  'topic.example.g2.money': 'How many lei? How many bani? What change?',
+  'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
+  'topic.example.g2.calendar': 'What comes after Tuesday?   ·   1 year = 12 months',
   'topic.mul': 'Multiplication',
   'topic.div': 'Division',
-  'topic.clock': 'Telling the time',
-  'topic.money': 'Money',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Maths',
   'domain.math.g2.numbers': 'Numbers',
   'domain.math.g2.addSub': 'Adding and subtracting',
   'domain.math.g2.problems': 'Problems',
+  'domain.math.g2.measures': 'Measures',
   'chapter.g2.all': 'All topics',
   'chapter.g2.ch1': 'Numbers from 0 to 100',
   'chapter.g2.ch2': 'Adding and subtracting from 0 to 100',
   'chapter.g2.ch3': 'Numbers from 100 to 1000',
   'chapter.g2.ch4': 'Adding and subtracting from 100 to 1000',
   'chapter.g2.ch5': 'Subtracting with exchanging, missing numbers, problems',
+  'chapter.g2.clock': 'Telling the time',
+  'chapter.g2.money': 'Money',
+  'chapter.g2.measure': 'Measuring',
+  'chapter.g2.calendar': 'The calendar',
   'skill.math.g2.num100.form': 'Making numbers up to 100',
   'skill.math.g2.num100.digits': 'Tens and ones',
   'skill.math.g2.num100.compare': 'Comparing numbers up to 100',
@@ -227,6 +291,17 @@ export const en = {
   'skill.math.g2.sub1000.borrowBoth': 'Subtracting with exchanging from the tens and hundreds',
   'skill.math.g2.missing': 'Finding the missing number',
   'skill.math.g2.problems.oneOp': 'One-step word problems',
+  'skill.math.g2.clock.read': "Reading the clock (o'clock, half past, quarters)",
+  'skill.math.g2.clock.later': 'What time will it be in…',
+  'skill.math.g2.money.lei': 'Counting banknotes (lei)',
+  'skill.math.g2.money.bani': 'Counting coins (bani)',
+  'skill.math.g2.money.change': 'Change when shopping',
+  'skill.math.g2.measure.unit': 'The right unit (cm, m, l, kg)',
+  'skill.math.g2.measure.compute': 'Calculating with units',
+  'skill.math.g2.measure.convert': 'Metres and centimetres',
+  'skill.math.g2.calendar.days': 'Days of the week',
+  'skill.math.g2.calendar.months': 'Months of the year',
+  'skill.math.g2.calendar.units': 'Days, months, hours, minutes',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numbers 0–100',
@@ -234,6 +309,10 @@ export const en = {
   'chapter.g2.ch3.short': 'Numbers to 1000',
   'chapter.g2.ch4.short': '+ − to 1000',
   'chapter.g2.ch5.short': 'Exchanging, problems',
+  'chapter.g2.clock.short': 'Time',
+  'chapter.g2.money.short': 'Money',
+  'chapter.g2.measure.short': 'Measuring',
+  'chapter.g2.calendar.short': 'Calendar',
 
   // Panoul părinților
   'parents.title': 'For parents',
@@ -306,10 +385,31 @@ export const en = {
   'prompt.orderAsc': 'Which list goes from smallest to largest?',
   'prompt.orderDesc': 'Which list goes from largest to smallest?',
   'prompt.problem': 'Solve the problem',
+  'prompt.clockRead': 'What time does the clock show?',
+  'prompt.clockLater': (p) => `The clock shows ${p.time}. What time will it be in ${LATER[p.minutes]}?`,
+  'prompt.moneyLei': 'How many lei are there in total?',
+  'prompt.moneyBani': 'How many bani are there in total?',
+  'prompt.measureUnit': (p) => `Which unit do we use to find out ${MEASURE_ITEMS[p.item]}?`,
+  'prompt.measureToCm': 'How many centimetres is that?',
+  'prompt.measureToM': 'How many metres is that?',
+  'prompt.day.after': (p) => `Which day comes after ${DAYS[p.d]}?`,
+  'prompt.day.before': (p) => `Which day comes before ${DAYS[p.d]}?`,
+  'prompt.day.later': (p) => `Today is ${DAYS[p.d]}. What day will it be in ${p.n} days?`,
+  'prompt.month.after': (p) => `Which month comes after ${MONTHS[p.m]}?`,
+  'prompt.month.before': (p) => `Which month comes before ${MONTHS[p.m]}?`,
+  'prompt.daysInWeek': 'How many days are there in a week?',
+  'prompt.monthsInYear': 'How many months are there in a year?',
+  'prompt.hoursInDay': 'How many hours are there in a day?',
+  'prompt.minutesInHour': 'How many minutes are there in an hour?',
+  'prompt.daysInWeeks': 'How many days are there in {n} weeks?',
+  'prompt.monthsInYears': 'How many months are there in {n} years?',
+  'prompt.weekAndDays': (p) => `How many days are there in a week and ${countNoun(p.n, { one: 'day', many: 'days' })}?`,
 
   // Variante de răspuns cu text
   'choice.even': 'even',
   'choice.odd': 'odd',
+  'calendar.day': (p) => DAYS[p.d],
+  'calendar.month': (p) => MONTHS[p.m],
 
   // Indicii: numere
   'hint.place.form3': (p) =>
@@ -377,4 +477,54 @@ export const en = {
   'hint.problem.more': '“{b} more” means you add: {a} + {b}.',
   'hint.problem.less': '“{b} fewer” means you subtract: {a} − {b}.',
   'hint.problem.difference': 'To find how many more, subtract: {a} − {b}.',
+  'problem.change': (p) =>
+    `${p.name} buys ${ITEMS[p.item]} that costs ${money(p.price, 'bill')} and pays with a ${money(p.paid, 'bill')} note. How much change does ${p.name} get?`,
+
+  // Indicii: ceasul
+  'hint.clock.hands': 'The short hand shows the hour, the long hand shows the minutes.',
+  'hint.clock.m0': "The long hand is on 12: it is exactly o'clock.",
+  'hint.clock.m15': 'The long hand is on 3: a quarter of an hour has passed (15 minutes).',
+  'hint.clock.m30': 'The long hand is on 6: half an hour has passed (30 minutes).',
+  'hint.clock.m45': 'The long hand is on 9: three quarters of an hour have passed (45 minutes).',
+  'hint.clock.between': 'The short hand is between {h} and {next}, so the hour is still {h}.',
+  'hint.clock.later': (p) =>
+    ({
+      15: `A quarter of an hour is 15 minutes: add them to ${p.time}.`,
+      30: `Half an hour is 30 minutes: add them to ${p.time}.`,
+      60: 'In an hour, the minutes stay the same and the hour goes up by 1.',
+      120: 'In two hours, the minutes stay the same and the hour goes up by 2.',
+    })[p.minutes],
+  'hint.clock.afterTwelve': "After 12 o'clock comes 1 o'clock again.",
+
+  // Indicii: banii
+  'hint.money.bigBill': 'Start with the biggest note, then add the others.',
+  'hint.money.bigCoin': 'Start with the biggest coin, then add the others.',
+  'hint.money.add': 'Add: {parts}.',
+  'hint.money.change': 'Change is what you paid minus what it costs: {paid} − {price}.',
+
+  // Indicii: măsurători
+  'hint.measure.kinds': 'Length is measured in cm or m, liquids in litres (l) and weight in kilograms (kg).',
+  'hint.measure.cm': 'Small things, about the size of your hand, are measured in centimetres (cm).',
+  'hint.measure.m': 'Long lengths are measured in metres (m).',
+  'hint.measure.l': 'How much liquid fits in a container is measured in litres (l).',
+  'hint.measure.kg': 'How heavy something is, is measured in kilograms (kg).',
+  'hint.measure.sameUnit': 'Calculate as usual; the answer has the same unit ({unit}).',
+  'hint.measure.add': 'Add: {a} + {b}.',
+  'hint.measure.sub': 'Subtract: {a} − {b}.',
+  'hint.measure.meter': '1 m = 100 cm.',
+  'hint.measure.meters': '{n} m = {sum} cm.',
+
+  // Indicii: calendarul
+  'hint.calendar.week': `The days of the week, in order: ${DAYS.join(', ')}.`,
+  'hint.calendar.countDays': (p) => `Count ${p.n} days on, starting from ${DAYS[p.d]}.`,
+  'hint.calendar.afterSunday': 'After Sunday, the week starts again with Monday.',
+  'hint.calendar.beforeMonday': 'Before Monday comes Sunday, the last day of the week before.',
+  'hint.calendar.months': `The months of the year, in order: ${MONTHS.join(', ')}.`,
+  'hint.calendar.afterDecember': 'After December, the year starts again with January.',
+  'hint.calendar.beforeJanuary': 'Before January comes December, from the year before.',
+  'hint.calendar.weekDays': '1 week = 7 days.',
+  'hint.calendar.yearMonths': '1 year = 12 months.',
+  'hint.calendar.dayHours': '1 day = 24 hours.',
+  'hint.calendar.hourMinutes': '1 hour = 60 minutes.',
+  'hint.calendar.sum': 'Add: {sum}.',
 }

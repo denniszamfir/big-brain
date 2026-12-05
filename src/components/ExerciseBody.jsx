@@ -1,8 +1,10 @@
-// Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr sau problemă.
+// Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr, problemă, ceas sau bani.
 // `answerText` apare în locul gol al calculului (sau „?” dacă e gol). Când răspunsul e un număr
 // (`numeric`) și exercițiul nu are loc gol (ex. succesorul, rotunjirea, o problemă), apare un câmp
 // de răspuns sub exercițiu, ca Sof să vadă ce tastează.
-import { t } from '../i18n/index.js'
+import { render, t } from '../i18n/index.js'
+import ClockFace from './ClockFace.jsx'
+import MoneyPile from './MoneyPile.jsx'
 import './ExerciseBody.css'
 
 const OPS = { '+': '+', '-': '−', '=': '=' }
@@ -14,6 +16,20 @@ function Slot({ text, shake }) {
       {text || '?'}
     </span>
   )
+}
+
+// Numerele, semnele (+ − =) și unitățile de măsură („cm”, „kg”) arată diferit.
+const isUnit = (token) => typeof token === 'string' && !OPS[token]
+const tokenClass = (token) => (typeof token === 'number' ? 'body-number' : isUnit(token) ? 'body-unit' : 'body-op')
+
+// O unitate stă lipită de ce e înaintea ei („34 cm”, „? kg”), ca rândul să nu se rupă între ele.
+function groupUnits(tokens) {
+  const groups = []
+  tokens.forEach((token, i) => {
+    if (isUnit(token) && groups.length > 0) groups.at(-1).push({ token, i })
+    else groups.push([{ token, i }])
+  })
+  return groups
 }
 
 // Doar calculele au un loc gol (`null`) pentru răspuns.
@@ -34,20 +50,29 @@ export default function ExerciseBody({ body, answerText, choiceText, shake, nume
 
 function BodyContent({ body, answerText, choiceText, shake }) {
   switch (body.kind) {
-    case 'expr':
+    case 'expr': {
+      const element = (token, i) =>
+        token === null ? (
+          <Slot key={i} text={answerText} shake={shake} />
+        ) : (
+          <span key={i} className={tokenClass(token)}>
+            {OPS[token] ?? token}
+          </span>
+        )
       return (
         <p className="body-expr">
-          {body.tokens.map((token, i) =>
-            token === null ? (
-              <Slot key={i} text={answerText} shake={shake} />
+          {groupUnits(body.tokens).map((group) =>
+            group.length === 1 ? (
+              element(group[0].token, group[0].i)
             ) : (
-              <span key={i} className={typeof token === 'number' ? 'body-number' : 'body-op'}>
-                {OPS[token] ?? token}
+              <span key={group[0].i} className="body-group">
+                {group.map(({ token, i }) => element(token, i))}
               </span>
             ),
           )}
         </p>
       )
+    }
     case 'compare':
       return (
         <p className="body-expr">
@@ -76,6 +101,15 @@ function BodyContent({ body, answerText, choiceText, shake }) {
       return <p className="body-expr body-number body-number--big">{body.value}</p>
     case 'text':
       return <p className="body-text">{t(body.key, body.params)}</p>
+    case 'clock':
+      return <ClockFace h={body.h} m={body.m} label={t('body.clock')} />
+    case 'money':
+      return (
+        <div className="body-money">
+          <MoneyPile items={body.items} />
+          {body.caption && <p className="body-text">{render(body.caption)}</p>}
+        </div>
+      )
     default:
       return null
   }

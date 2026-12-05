@@ -88,6 +88,10 @@ etichete `0.75rem` majuscule, cu spațiere `0.06em`. Cifrele aliniate folosesc `
 | Nodurile seriilor | 4 pătrate-cărămidă: terminat (verde ✓), curent (`--primary`), viitor (alb) |
 | Carduri statistici | 3 carduri: pași câștigați (`--accent`), % din prima (`--success-strong`), timp (`--primary`); eticheta colorată sus, cifra cu count-up (`StatCard`) |
 | Confetti | cărămizi mici (cu știft) în culorile din tokeni, doar CSS, cad o dată; ascuns la `prefers-reduced-motion` |
+| Ceasul (`ClockFace`) | cadran alb cu contur `--primary`, cifre 1–12; acul mic scurt, gros, `--ink`; acul mare mai lung, subțire, `--primary` (diferă prin lungime, grosime și culoare); acele se opresc înainte de cifre |
+| Banii (`MoneyPile`) | desene simple, nu bani reali: bancnote dreptunghiulare, altă culoare de tokeni pentru fiecare valoare; monede rotunde `--accent`, mai mari la valori mai mari, cea de 50 de bani argintie (`--line`); valoarea mare + „leu/lei/ban/bani” dedesubt |
+| Variante de răspuns | câte 4 pe rând (semne, ore, unități); șirurile de numere câte unul pe rând; cuvintele (zile, luni) câte două pe rând |
+| Iconițele subiectelor | ceas, monedă, riglă, calendar: linie `currentColor`, în locul numărului pe cărămida subiectelor de viață de zi cu zi |
 
 ## Layout (laptop)
 

@@ -43,6 +43,57 @@ const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 
+// Banii: „1 leu”, „5 lei”, „20 de lei”; „1 ban”, „50 de bani”.
+const LEI = { one: 'leu', many: 'lei' }
+const BANI = { one: 'ban', many: 'bani' }
+const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
+
+// Zilele săptămânii (luni = 0) și lunile anului (ianuarie = 0), pentru exercițiile cu calendarul.
+const DAYS = ['luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă', 'duminică']
+const MONTHS = [
+  'ianuarie',
+  'februarie',
+  'martie',
+  'aprilie',
+  'mai',
+  'iunie',
+  'iulie',
+  'august',
+  'septembrie',
+  'octombrie',
+  'noiembrie',
+  'decembrie',
+]
+
+// „Ce unitate de măsură folosim ca să aflăm …?” Cheile sunt cele din MEASURE_ITEM_IDS (shared.js).
+export const MEASURE_ITEMS = {
+  pencil: 'cât de lung e un creion',
+  book: 'cât de lată e o carte',
+  eraser: 'cât de lungă e o radieră',
+  street: 'cât de lungă e o stradă',
+  pool: 'cât de lungă e o piscină',
+  yard: 'cât de lungă e curtea școlii',
+  bucket: 'câtă apă încape într-o găleată',
+  bottle: 'cât suc e într-o sticlă mare',
+  aquarium: 'câtă apă încape într-un acvariu',
+  melon: 'cât cântărește un pepene',
+  potatoes: 'cât cântărește un sac de cartofi',
+  suitcase: 'cât cântărește o valiză',
+}
+
+// Ce cumpără copiii în problemele cu restul. Cheile sunt cele din PRICE_ITEM_IDS (shared.js).
+export const ITEMS = {
+  book: 'o carte',
+  ball: 'o minge',
+  puzzle: 'un puzzle',
+  kite: 'un zmeu',
+  paints: 'o cutie de acuarele',
+  toyCar: 'o mașinuță',
+}
+
+// Intervalele din „Ce oră va fi peste…?”, după numărul de minute.
+const LATER = { 15: 'un sfert de oră', 30: 'o jumătate de oră', 60: 'o oră', 120: 'două ore' }
+
 export const ro = {
   // Interfață comună
   'ui.back': 'Înapoi',
@@ -58,7 +109,7 @@ export const ro = {
   'screen.set.title': 'Ce construim?',
   'screen.topic.title': 'Ce exersăm azi?',
   'screen.topic.soon': 'Urmează',
-  'screen.topic.allNumbers': '1–5',
+  'screen.topic.allBrick': 'Tot',
   'screen.continue.hello': 'Bună, {name}!',
   'screen.continue.topic': 'Exersăm: {topic}',
   'screen.continue.cta': 'Continuă',
@@ -103,6 +154,12 @@ export const ro = {
   'exercise.exitConfirm': 'Mă opresc',
   'exercise.exitCancel': 'Mai exersez',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+  'body.clock': 'Ceas cu ace',
+  'body.clockText': 'ceasul arată {time}',
+  'body.money': 'Banii de pe masă',
+  // Pe bancnotă sau monedă: numărul mare, iar dedesubt „leu”, „lei”, „ban” sau „bani”.
+  'body.moneyUnit': (p) => money(p.value, p.type).split(' ').pop(),
+  'body.moneyAmount': (p) => money(p.value, p.type),
 
   // Casa și cutia cu piese
   'build.progress': 'Pasul {step} din {total}',
@@ -177,35 +234,42 @@ export const ro = {
   'grade.2': 'Clasa a II-a',
   'grade.3': 'Clasa a III-a',
   'grade.4': 'Clasa a IV-a',
-  'grade.2.subtitle': 'Numere, adunare și scădere până la 1000',
+  'grade.2.subtitle': 'Numere, calcule până la 1000, ceas, bani, măsurători',
   'set.31153': 'Casa modernă',
   'set.castle': 'Castelul',
   'set.rocket': 'Racheta',
   'set.bakery': 'Cofetăria',
   'set.progress': 'Exercițiul {done} din {total}',
   'set.done': 'Set terminat!',
-  'topic.example.g2.all': 'Câte puțin din fiecare: numere, adunări, scăderi, probleme',
+  'topic.example.g2.all': 'Câte puțin din fiecare: numere, calcule, ceas, bani, măsurători, calendar',
   'topic.example.g2.ch1': '47 sau 52? Par sau impar?',
   'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
   'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',
   'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
   'topic.example.g2.ch5': '623 − 145   ·   probleme',
+  'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
+  'topic.example.g2.money': 'Câți lei? Câți bani? Cât rest?',
+  'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
+  'topic.example.g2.calendar': 'Ce zi vine după marți?   ·   1 an = 12 luni',
   'topic.mul': 'Înmulțirea',
   'topic.div': 'Împărțirea',
-  'topic.clock': 'Ceasul',
-  'topic.money': 'Banii',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Matematică',
   'domain.math.g2.numbers': 'Numere',
   'domain.math.g2.addSub': 'Adunare și scădere',
   'domain.math.g2.problems': 'Probleme',
+  'domain.math.g2.measures': 'Măsurări',
   'chapter.g2.all': 'Toate subiectele',
   'chapter.g2.ch1': 'Numerele de la 0 la 100',
   'chapter.g2.ch2': 'Adunarea și scăderea de la 0 la 100',
   'chapter.g2.ch3': 'Numerele de la 100 la 1000',
   'chapter.g2.ch4': 'Adunarea și scăderea de la 100 la 1000',
   'chapter.g2.ch5': 'Scăderea cu împrumut, numărul necunoscut, probleme',
+  'chapter.g2.clock': 'Ceasul',
+  'chapter.g2.money': 'Banii',
+  'chapter.g2.measure': 'Măsurători',
+  'chapter.g2.calendar': 'Calendarul',
   'skill.math.g2.num100.form': 'Formarea numerelor până la 100',
   'skill.math.g2.num100.digits': 'Zeci și unități',
   'skill.math.g2.num100.compare': 'Compararea numerelor până la 100',
@@ -233,6 +297,17 @@ export const ro = {
   'skill.math.g2.sub1000.borrowBoth': 'Scădere cu împrumut la zeci și sute',
   'skill.math.g2.missing': 'Aflarea numărului necunoscut',
   'skill.math.g2.problems.oneOp': 'Probleme cu o operație',
+  'skill.math.g2.clock.read': 'Citirea ceasului (ore fixe, jumătăți, sferturi)',
+  'skill.math.g2.clock.later': 'Ce oră va fi peste…',
+  'skill.math.g2.money.lei': 'Numărarea bancnotelor (lei)',
+  'skill.math.g2.money.bani': 'Numărarea monedelor (bani)',
+  'skill.math.g2.money.change': 'Restul la cumpărături',
+  'skill.math.g2.measure.unit': 'Unitatea potrivită (cm, m, l, kg)',
+  'skill.math.g2.measure.compute': 'Calcule cu unități de măsură',
+  'skill.math.g2.measure.convert': 'Metri și centimetri',
+  'skill.math.g2.calendar.days': 'Zilele săptămânii',
+  'skill.math.g2.calendar.months': 'Lunile anului',
+  'skill.math.g2.calendar.units': 'Zile, luni, ore, minute',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numere 0–100',
@@ -240,6 +315,10 @@ export const ro = {
   'chapter.g2.ch3.short': 'Numere până la 1000',
   'chapter.g2.ch4.short': '+ − până la 1000',
   'chapter.g2.ch5.short': 'Împrumut și probleme',
+  'chapter.g2.clock.short': 'Ceasul',
+  'chapter.g2.money.short': 'Banii',
+  'chapter.g2.measure.short': 'Măsurători',
+  'chapter.g2.calendar.short': 'Calendarul',
 
   // Panoul părinților
   'parents.title': 'Pentru părinți',
@@ -313,10 +392,31 @@ export const ro = {
   'prompt.orderAsc': 'Care șir este ordonat crescător?',
   'prompt.orderDesc': 'Care șir este ordonat descrescător?',
   'prompt.problem': 'Rezolvă problema',
+  'prompt.clockRead': 'Ce oră arată ceasul?',
+  'prompt.clockLater': (p) => `Ceasul arată ${p.time}. Ce oră va fi peste ${LATER[p.minutes]}?`,
+  'prompt.moneyLei': 'Câți lei sunt în total?',
+  'prompt.moneyBani': 'Câți bani sunt în total?',
+  'prompt.measureUnit': (p) => `Ce unitate de măsură folosim ca să aflăm ${MEASURE_ITEMS[p.item]}?`,
+  'prompt.measureToCm': 'Câți centimetri sunt?',
+  'prompt.measureToM': 'Câți metri sunt?',
+  'prompt.day.after': (p) => `Ce zi vine după ${DAYS[p.d]}?`,
+  'prompt.day.before': (p) => `Ce zi este înainte de ${DAYS[p.d]}?`,
+  'prompt.day.later': (p) => `Azi este ${DAYS[p.d]}. Ce zi va fi peste ${p.n} zile?`,
+  'prompt.month.after': (p) => `Ce lună vine după ${MONTHS[p.m]}?`,
+  'prompt.month.before': (p) => `Ce lună este înainte de ${MONTHS[p.m]}?`,
+  'prompt.daysInWeek': 'Câte zile are o săptămână?',
+  'prompt.monthsInYear': 'Câte luni are un an?',
+  'prompt.hoursInDay': 'Câte ore are o zi?',
+  'prompt.minutesInHour': 'Câte minute are o oră?',
+  'prompt.daysInWeeks': 'Câte zile au {n} săptămâni?',
+  'prompt.monthsInYears': 'Câte luni au {n} ani?',
+  'prompt.weekAndDays': (p) => `Câte zile sunt într-o săptămână și ${countNoun(p.n, { one: 'zi', many: 'zile' })}?`,
 
   // Variante de răspuns cu text
   'choice.even': 'par',
   'choice.odd': 'impar',
+  'calendar.day': (p) => DAYS[p.d],
+  'calendar.month': (p) => MONTHS[p.m],
 
   // Indicii: numere
   'hint.place.form3': (p) =>
@@ -377,4 +477,54 @@ export const ro = {
   'hint.problem.more': '„Cu {b} mai multe” înseamnă că aduni: {a} + {b}.',
   'hint.problem.less': '„Cu {b} mai puține” înseamnă că scazi: {a} − {b}.',
   'hint.problem.difference': 'Ca să afli cu cât e mai mult, scazi: {a} − {b}.',
+  'problem.change': (p) =>
+    `${p.name} cumpără ${ITEMS[p.item]} care costă ${money(p.price, 'bill')} și plătește cu o bancnotă de ${money(p.paid, 'bill')}. Cât rest primește?`,
+
+  // Indicii: ceasul
+  'hint.clock.hands': 'Acul mic arată ora, acul mare arată minutele.',
+  'hint.clock.m0': 'Acul mare e la 12: e ora fixă.',
+  'hint.clock.m15': 'Acul mare e la 3: a trecut un sfert de oră (15 minute).',
+  'hint.clock.m30': 'Acul mare e la 6: a trecut o jumătate de oră (30 de minute).',
+  'hint.clock.m45': 'Acul mare e la 9: au trecut trei sferturi de oră (45 de minute).',
+  'hint.clock.between': 'Acul mic e între {h} și {next}, deci ora e încă {h}.',
+  'hint.clock.later': (p) =>
+    ({
+      15: `Un sfert de oră înseamnă 15 minute: adaugă-le la ${p.time}.`,
+      30: `O jumătate de oră înseamnă 30 de minute: adaugă-le la ${p.time}.`,
+      60: 'Peste o oră, minutele rămân la fel, iar ora crește cu 1.',
+      120: 'Peste două ore, minutele rămân la fel, iar ora crește cu 2.',
+    })[p.minutes],
+  'hint.clock.afterTwelve': 'După ora 12 vine din nou ora 1.',
+
+  // Indicii: banii
+  'hint.money.bigBill': 'Începe cu bancnota cea mai mare, apoi adaugă-le pe celelalte.',
+  'hint.money.bigCoin': 'Începe cu moneda cea mai mare, apoi adaugă-le pe celelalte.',
+  'hint.money.add': 'Adună: {parts}.',
+  'hint.money.change': 'Restul înseamnă cât ai dat minus cât costă: {paid} − {price}.',
+
+  // Indicii: măsurători
+  'hint.measure.kinds': 'Lungimea se măsoară în cm sau m, lichidele în litri (l), iar greutatea în kilograme (kg).',
+  'hint.measure.cm': 'Lucrurile mici, cam cât palma, le măsurăm în centimetri (cm).',
+  'hint.measure.m': 'Lungimile mari le măsurăm în metri (m).',
+  'hint.measure.l': 'Cât lichid încape într-un vas măsurăm în litri (l).',
+  'hint.measure.kg': 'Cât de greu e un lucru măsurăm în kilograme (kg).',
+  'hint.measure.sameUnit': 'Calculezi ca de obicei, iar rezultatul are aceeași unitate ({unit}).',
+  'hint.measure.add': 'Adună: {a} + {b}.',
+  'hint.measure.sub': 'Scade: {a} − {b}.',
+  'hint.measure.meter': '1 m = 100 cm.',
+  'hint.measure.meters': '{n} m = {sum} cm.',
+
+  // Indicii: calendarul
+  'hint.calendar.week': `Zilele săptămânii, în ordine: ${DAYS.join(', ')}.`,
+  'hint.calendar.countDays': (p) => `Numără ${p.n} zile mai departe, pornind de la ${DAYS[p.d]}.`,
+  'hint.calendar.afterSunday': 'După duminică, săptămâna începe din nou cu luni.',
+  'hint.calendar.beforeMonday': 'Înainte de luni e duminică, ultima zi din săptămâna de dinainte.',
+  'hint.calendar.months': `Lunile anului, în ordine: ${MONTHS.join(', ')}.`,
+  'hint.calendar.afterDecember': 'După decembrie, anul începe din nou cu ianuarie.',
+  'hint.calendar.beforeJanuary': 'Înainte de ianuarie e decembrie, din anul de dinainte.',
+  'hint.calendar.weekDays': '1 săptămână = 7 zile.',
+  'hint.calendar.yearMonths': '1 an = 12 luni.',
+  'hint.calendar.dayHours': '1 zi = 24 de ore.',
+  'hint.calendar.hourMinutes': '1 oră = 60 de minute.',
+  'hint.calendar.sum': 'Adună: {sum}.',
 }

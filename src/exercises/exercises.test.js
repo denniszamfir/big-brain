@@ -7,21 +7,24 @@ import { GENERATORS, generate } from './registry.js'
 import { createRng } from './rng.js'
 import { buildSeries } from './series.js'
 
-const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'none'])
+const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'clock', 'money', 'none'])
 // Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 mere” (sau „1 tens”, „1 apples”).
-const clean = (text) => {
+const clean = (text, language) => {
   expect(text).not.toMatch(/undefined|NaN|\{|\}/)
-  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese)\b/)
-  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese|lei|bani|zile|săptămâni|ani)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces|lei|bani|days|weeks|years)\b/)
+  // „20 de lei”, nu „20 lei” (doar în română).
+  if (language === 'ro') expect(text).not.toMatch(/\b([2-9]\d|100) (lei|bani)\b/)
 }
 
 // Textele exercițiilor, în limba dată (cerința, problema, toți pașii indiciului).
 function checkTexts(ex, language) {
   setLanguage(language)
   try {
-    clean(render(ex.prompt))
-    if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params))
-    for (const step of ex.hint) clean(render(step))
+    clean(render(ex.prompt), language)
+    if (ex.body.kind === 'text') clean(t(ex.body.key, ex.body.params), language)
+    if (ex.body.caption) clean(render(ex.body.caption), language)
+    for (const step of ex.hint) clean(render(step), language)
   } finally {
     setLanguage('ro')
   }
@@ -111,15 +114,18 @@ describe('buildSeries', () => {
     expect(used.size).toBe(5)
   })
 
-  it('„Toate subiectele”: exact 4 exerciții din fiecare capitol, cu skill-uri variate', () => {
+  it('„Toate subiectele”: număr egal din fiecare capitol (restul la primele), cu skill-uri variate', () => {
+    const perChapter = Math.floor(20 / CHAPTERS.length)
+    const extra = 20 % CHAPTERS.length
     for (let seed = 1; seed <= 200; seed++) {
       const series = buildSeries({ seed, chapterId: MIXED_ID })
-      for (const chapter of CHAPTERS) {
+      CHAPTERS.forEach((chapter, i) => {
+        const expected = perChapter + (i < extra ? 1 : 0)
         const fromChapter = series.filter((e) => e.chapterId === chapter.id)
-        expect(fromChapter, `${chapter.id}, seed ${seed}`).toHaveLength(4)
-        // 4 exerciții dintr-un capitol cu ≥ 4 skill-uri → 4 skill-uri diferite.
-        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(4, chapter.skills.length))
-      }
+        expect(fromChapter, `${chapter.id}, seed ${seed}`).toHaveLength(expected)
+        // n exerciții dintr-un capitol cu ≥ n skill-uri → n skill-uri diferite.
+        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(expected, chapter.skills.length))
+      })
     }
   })
 

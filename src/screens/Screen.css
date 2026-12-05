@@ -27,6 +27,12 @@
   font-size: 3.2rem;
 }
 
+/* Iconița unui subiect de viață de zi cu zi, cât cifra unui capitol. */
+.topic-icon {
+  width: 64px;
+  height: 64px;
+}
+
 /* Subiectele „în curând”: aceeași grilă, carduri mai scunde. */
 .card-grid--soon .pick-card {
   padding: var(--space-4) var(--space-5);

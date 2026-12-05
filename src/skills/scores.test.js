@@ -12,7 +12,7 @@ import {
   subjectScores,
   visibleChapters,
 } from './scores.js'
-import { CHAPTERS, SKILLS } from './taxonomy.js'
+import { CHAPTERS, DOMAINS, SKILLS } from './taxonomy.js'
 
 // Statisticile unui skill: `solved` exerciții, dintre care `firstTry` din prima.
 const stats = (solved, firstTry) => ({ attempts: solved, solved, firstTry, hinted: 0 })
@@ -72,12 +72,13 @@ describe('capitole, domenii, materii, copil', () => {
     expect(chapters[2]).toMatchObject({ solved: 0, percent: null, level: 'new' })
   })
 
-  it('barele: numere, adunare și scădere, probleme', () => {
+  it('barele: câte una pentru fiecare domeniu (numere, adunare și scădere, probleme, măsurări)', () => {
     const domains = domainScores(progress)
-    expect(domains.map((d) => d.id)).toEqual(['math.g2.numbers', 'math.g2.addSub', 'math.g2.problems'])
+    expect(domains.map((d) => d.id)).toEqual(DOMAINS.map((d) => d.id))
     expect(domains[0].percent).toBe(100)
     expect(domains[1].percent).toBe(70)
     expect(domains[2].percent).toBeNull()
+    expect(domains[3].percent).toBeNull()
   })
 
   it('materia și copilul: 19 din 25 = 76%', () => {
@@ -142,15 +143,16 @@ describe('subiectele blocate nu apar', () => {
     })
     const scores = await import('./scores.js')
     const progress = progressWith({ [PROBLEM]: stats(10, 10), [ADD]: stats(10, 5) })
-    expect(scores.visibleChapters().map((c) => c.id)).toEqual(['g2.ch1', 'g2.ch2', 'g2.ch3', 'g2.ch4'])
-    expect(scores.chapterScores(progress)).toHaveLength(4)
+    const others = CHAPTERS.map((c) => c.id).filter((id) => id !== 'g2.ch5')
+    expect(scores.visibleChapters().map((c) => c.id)).toEqual(others)
+    expect(scores.chapterScores(progress)).toHaveLength(others.length)
     expect(scores.domainScores(progress).map((d) => d.id)).not.toContain('math.g2.problems')
     expect(scores.skillScores(progress).map((s) => s.id)).not.toContain(PROBLEM)
     expect(scores.parentStats(progress).solved).toBe(10)
     expect(scores.childScore(progress)).toBe(50)
   })
 
-  it('azi toate cele 5 capitole sunt deblocate', () => {
-    expect(visibleChapters()).toHaveLength(5)
+  it('azi toate capitolele sunt deblocate', () => {
+    expect(visibleChapters()).toEqual(CHAPTERS)
   })
 })

@@ -32,15 +32,20 @@ export const SETS = [
   { id: 'bakery', available: false, silhouette: 'bakery' },
 ]
 
+// Iconițele subiectelor de viață de zi cu zi (desenate în components/icons.jsx).
+const TOPIC_ICONS = { 'g2.clock': 'clock', 'g2.money': 'coin', 'g2.measure': 'ruler', 'g2.calendar': 'calendar' }
+
 // Subiectele de clasa a II-a: întâi „Toate subiectele” (amestec egal), apoi capitolele din
-// taxonomie, apoi ce urmează, cu lacăt.
+// taxonomie (cele din programă cu număr, cele de viață de zi cu zi cu iconiță), apoi ce urmează, cu lacăt.
 export const TOPICS = [
   { id: MIXED_ID, mixed: true, available: true },
-  ...CHAPTERS.map((chapter, index) => ({ id: chapter.id, number: index + 1, available: true })),
+  ...CHAPTERS.map((chapter, index) =>
+    TOPIC_ICONS[chapter.id]
+      ? { id: chapter.id, icon: TOPIC_ICONS[chapter.id], available: true }
+      : { id: chapter.id, number: index + 1, available: true },
+  ),
   { id: 'mul', available: false },
   { id: 'div', available: false },
-  { id: 'clock', available: false },
-  { id: 'money', available: false },
 ]
 
 export const getSet = (id) => SETS.find((set) => set.id === id) ?? null
