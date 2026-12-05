@@ -1,5 +1,5 @@
 // ③ Alege subiectul: „Toate subiectele”, capitolele din programă (cu număr), subiectele de viață
-// de zi cu zi (cu iconiță), apoi subiectele „în curând”. Maximum 3 carduri pe rând.
+// de zi cu zi (cu iconiță), apoi subiectele „în curând”, dacă sunt. Maximum 3 carduri pe rând.
 import { TOPICS } from '../catalog/catalog.js'
 import { CalendarIcon, ClockIcon, CoinIcon, RulerIcon } from '../components/icons.jsx'
 import PickCard from '../components/PickCard.jsx'
@@ -42,12 +42,16 @@ export default function TopicScreen({ state, dispatch }) {
           />
         ))}
       </div>
-      <h2 className="section-label">{t('screen.topic.soon')}</h2>
-      <div className="card-grid card-grid--topics card-grid--soon">
-        {upcoming.map((topic) => (
-          <PickCard key={topic.id} locked title={t(`topic.${topic.id}`)} />
-        ))}
-      </div>
+      {upcoming.length > 0 && (
+        <>
+          <h2 className="section-label">{t('screen.topic.soon')}</h2>
+          <div className="card-grid card-grid--topics card-grid--soon">
+            {upcoming.map((topic) => (
+              <PickCard key={topic.id} locked title={t(`topic.${topic.id}`)} />
+            ))}
+          </div>
+        </>
+      )}
     </main>
   )
 }

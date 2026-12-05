@@ -11,7 +11,7 @@ const complete = () =>
     fresh(),
     { type: 'chooseGrade', grade: 2 },
     { type: 'chooseSet', setId: '31153' },
-    { type: 'chooseTopic', chapterId: 'g2.ch4', seed: 1 },
+    { type: 'chooseTopic', chapterId: 'g2.to1000', seed: 1 },
   )
 
 // Rezolvă corect exercițiul curent (și apasă „Continuă” dacă `next`).
@@ -96,7 +96,7 @@ describe('greșelile concrete (pentru panoul părinților)', () => {
 
   it('la variante se salvează indexul variantei alese', () => {
     // Capitolul 1 are comparații și par/impar; căutăm primul exercițiu cu variante.
-    let state = run(complete(), { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.ch1', seed: 3 })
+    let state = run(complete(), { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.to100', seed: 3 })
     while (currentExercise(state.progress.currentSeries).answer.kind !== 'choice') state = solve(state)
     const ex = currentExercise(state.progress.currentSeries)
     const after = answerWrong(state)
@@ -150,7 +150,7 @@ describe('modul de test: sări', () => {
 describe('seria și progresul', () => {
   it('alegerea subiectului pornește o serie nouă', () => {
     const state = complete()
-    expect(state.progress.currentSeries).toMatchObject({ chapterId: 'g2.ch4', setId: '31153', index: 0 })
+    expect(state.progress.currentSeries).toMatchObject({ chapterId: 'g2.to1000', setId: '31153', index: 0 })
   })
 
   it('un răspuns corect crește exercițiile rezolvate și statisticile skill-ului', () => {
@@ -173,8 +173,8 @@ describe('seria și progresul', () => {
     const reopened = run(initialState(midway.progress), { type: 'start', seed: 99 })
     expect(reopened.progress.currentSeries.index).toBe(2)
     expect(reopened.progress.currentSeries.seed).toBe('1')
-    const other = run(reopened, { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.ch2', seed: 5 })
-    expect(other.progress.currentSeries).toMatchObject({ chapterId: 'g2.ch2', index: 0 })
+    const other = run(reopened, { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.to100', seed: 5 })
+    expect(other.progress.currentSeries).toMatchObject({ chapterId: 'g2.to100', index: 0 })
   })
 
   it('după 20 de exerciții: surpriza, piesele rămase se pun automat', () => {
@@ -248,9 +248,9 @@ describe('seria și progresul', () => {
     state = reducer(state, { type: 'goTo', screen: 'continue' })
     expect(state.progress.currentSeries).toBeNull()
     expect(reducer(state, { type: 'start', seed: 99 })).toBe(state)
-    const topic = reducer(state, { type: 'chooseTopic', chapterId: 'g2.ch2', seed: 99 })
+    const topic = reducer(state, { type: 'chooseTopic', chapterId: 'g2.to100', seed: 99 })
     expect(topic.screen).toBe('continue')
-    expect(topic.progress.selection.chapterId).toBe('g2.ch2')
+    expect(topic.progress.selection.chapterId).toBe('g2.to100')
     expect(topic.progress.currentSeries).toBeNull()
   })
 
@@ -267,7 +267,7 @@ describe('seria și progresul', () => {
     expect(resumed.screen).toBe('exercises')
     expect(resumed.progress.currentSeries).toBe(state.progress.currentSeries)
     // Și dacă alege alt capitol, tot seria deschisă se termină.
-    const otherTopic = reducer(reopened, { type: 'chooseTopic', chapterId: 'g2.ch1', seed: 500 })
+    const otherTopic = reducer(reopened, { type: 'chooseTopic', chapterId: 'g2.to100', seed: 500 })
     expect(otherTopic.screen).toBe('exercises')
     expect(otherTopic.progress.currentSeries).toBe(state.progress.currentSeries)
     const finished = reducer(resumed, { type: 'session', action: { type: 'next' } })
@@ -334,7 +334,7 @@ describe('seria și progresul', () => {
       fresh(),
       { type: 'chooseGrade', grade: 2 },
       { type: 'chooseSet', setId: '31153' },
-      { type: 'chooseTopic', chapterId: 'g2.ch4', seed: 1000 },
+      { type: 'chooseTopic', chapterId: 'g2.to1000', seed: 1000 },
       { type: 'session', action: { type: 'hint', at: 4000 } },
     )
     expect(started.progress.currentSeries.activeMs).toBe(3000)
@@ -356,9 +356,9 @@ describe('flow-ul de alegere', () => {
     expect(a.screen).toBe('set')
     const b = reducer(a, { type: 'chooseSet', setId: '31153' })
     expect(b.screen).toBe('topic')
-    const c = reducer(b, { type: 'chooseTopic', chapterId: 'g2.ch4' })
+    const c = reducer(b, { type: 'chooseTopic', chapterId: 'g2.to1000' })
     expect(c.screen).toBe('exercises')
-    expect(c.progress.selection).toEqual({ grade: 2, setId: '31153', chapterId: 'g2.ch4' })
+    expect(c.progress.selection).toEqual({ grade: 2, setId: '31153', chapterId: 'g2.to1000' })
   })
 
   it('opțiunile „în curând” nu se pot alege', () => {
@@ -385,8 +385,8 @@ describe('flow-ul de alegere', () => {
   })
 
   it('„Schimbă subiectul” păstrează clasa și setul', () => {
-    const changed = run(complete(), { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.ch2' })
-    expect(changed.progress.selection).toEqual({ grade: 2, setId: '31153', chapterId: 'g2.ch2' })
+    const changed = run(complete(), { type: 'goTo', screen: 'topic' }, { type: 'chooseTopic', chapterId: 'g2.to100' })
+    expect(changed.progress.selection).toEqual({ grade: 2, setId: '31153', chapterId: 'g2.to100' })
   })
 
   it('sunetul se poate opri și porni', () => {
@@ -486,5 +486,51 @@ describe('istoricul pe zile', () => {
 
   it('acțiunile fără moment (date vechi) nu scriu nimic în istoric', () => {
     expect(solve(complete()).progress.days).toEqual({})
+  })
+})
+
+describe('capitolele comasate (05.12.2026)', () => {
+  // Progresul salvat înainte de comasare: capitolul 4 (adunare și scădere până la 1000), cu o serie
+  // începută la exercițiul 6, în mijlocul unui răspuns.
+  const oldProgress = () => {
+    const progress = complete().progress
+    return {
+      ...progress,
+      selection: { ...progress.selection, chapterId: 'g2.ch4' },
+      currentSeries: { ...progress.currentSeries, chapterId: 'g2.ch4', index: 5, combo: 3, input: '12', phase: 'wrong', attempts: 1 },
+    }
+  }
+
+  it('un id vechi trece pe capitolul nou; seria își păstrează locul, exercițiul curent pornește curat', () => {
+    const state = initialState(oldProgress())
+    expect(state.screen).toBe('continue')
+    expect(state.progress.selection.chapterId).toBe('g2.to1000')
+    expect(state.progress.currentSeries).toMatchObject({
+      chapterId: 'g2.to1000',
+      index: 5,
+      combo: 3,
+      input: '',
+      phase: 'answering',
+      attempts: 0,
+    })
+  })
+
+  it('toate cele 5 capitole vechi au un capitol nou', () => {
+    for (const [old, now] of [
+      ['g2.ch1', 'g2.to100'],
+      ['g2.ch2', 'g2.to100'],
+      ['g2.ch3', 'g2.to1000'],
+      ['g2.ch5', 'g2.borrow'],
+    ]) {
+      const progress = complete().progress
+      const state = initialState({ ...progress, selection: { ...progress.selection, chapterId: old }, currentSeries: null })
+      expect(state.progress.selection.chapterId).toBe(now)
+      expect(state.screen).toBe('continue')
+    }
+  })
+
+  it('progresul cu id-urile noi nu se schimbă', () => {
+    const progress = complete().progress
+    expect(initialState(progress).progress).toBe(progress)
   })
 })

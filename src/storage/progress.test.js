@@ -20,7 +20,7 @@ describe('progresul', () => {
 
   it('salvează și citește înapoi aceleași date', () => {
     const storage = memoryStorage()
-    const progress = { ...defaultProgress(), selection: { grade: 2, setId: '31153', chapterId: 'g2.ch4' } }
+    const progress = { ...defaultProgress(), selection: { grade: 2, setId: '31153', chapterId: 'g2.to1000' } }
     expect(saveProgress(progress, storage)).toBe(true)
     expect(loadProgress(storage)).toEqual(progress)
   })

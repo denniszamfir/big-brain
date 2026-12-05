@@ -31,10 +31,10 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 - Primul: **„Toate subiectele”** (cărămida galbenă „Tot”): fiecare serie are câte 2–3 exerciții din
   fiecare subiect, deci cele 80 de exerciții ale casei le acoperă pe toate cele 9.
 - Apoi cele **5 capitole** din programa clasei a II-a, cu număr, în ordinea de la școală:
-  Numerele 0–100 · Adunarea și scăderea 0–100 · Numerele 100–1000 ·
-  Adunarea și scăderea 100–1000 · Scăderea cu împrumut, numărul necunoscut, probleme.
+  Numerele și calculele 0–100 · Numerele și calculele 100–1000 ·
+  Scăderea cu împrumut, numărul necunoscut, probleme · Înmulțirea · Împărțirea.
 - Apoi **viața de zi cu zi**, cu iconiță în loc de număr: Ceasul · Banii · Măsurători · Calendarul.
-- Sub ele, cu lacăt, **„În curând”**: Înmulțirea, Împărțirea.
+- Sub ele, cu lacăt, **„În curând”**, doar dacă e vreun subiect care urmează (acum nu e niciunul).
 - Cu un capitol ales, seria amestecă ~60% capitolul și ~40% recapitulare din capitolele anterioare.
   Un subiect de viață de zi cu zi are doar exerciții din el (fără recapitulare).
 - **Casa crește la fel, indiferent de subiect**: progresul ține de set, nu de subiect.

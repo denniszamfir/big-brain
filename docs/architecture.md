@@ -32,12 +32,13 @@ src/
                 FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
                 RadarChart, DailyChart, DomainBars, SkillRow, MistakeItem, LevelBadge, ClockFace,
                 MoneyPile, icons (fiecare cu CSS-ul ei); calcule pure: radarGeometry.js,
-                dailyChartGeometry.js, clockGeometry.js, exerciseText.js, optionLabel.js
+                dailyChartGeometry.js, clockGeometry.js, exerciseText.js, optionLabel.js, ops.js
   catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
   skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei, apoi
-                subiectele de viață de zi cu zi (`review: false`, fără recapitulare);
+                subiectele de viață de zi cu zi (`review: false`, fără recapitulare); RENAMED_CHAPTERS
+                trece progresul salvat cu id-uri vechi de capitol pe cele noi (app/state.js);
                 scores.js: scorurile pentru panoul părinților (doar subiectele deblocate);
                 history.js: istoricul pe zile (`progress.days`) și ultimele 14 zile pentru grafic
   i18n/         index.js (t, render, setLanguage, detectLanguage) + ro.js și en.js (toate textele,
@@ -70,6 +71,8 @@ docs/           concept, flow, design, spike-uri
 Exercițiile sunt date simple (fără UI). `body.kind`: `expr`, `compare`, `places`, `number`,
 `text`, `clock` (`{ h, m }`, desenat de `ClockFace`), `money` (`{ items, caption? }`, desenat de
 `MoneyPile`), `none`; `answer.kind`: `number` (numpad) sau `choice` (variante).
-În `expr`, un text care nu e semn (`'cm'`, `'kg'`) e o unitate de măsură, lipită de ce e înaintea ei.
+În `expr`, semnele sunt `'+'`, `'-'`, `'*'`, `'/'`, `'='`; `components/ops.js` le scrie pe ecran
+(„×”, iar împărțirea „:” în română și „÷” în engleză, din textul `op.divide`). Un text care nu e semn
+(`'cm'`, `'kg'`) e o unitate de măsură, lipită de ce e înaintea ei.
 O variantă de răspuns poate fi un text tradus `{ key, params }` (zilele, lunile); atunci butoanele
 se pun câte două pe rând.

@@ -18,10 +18,10 @@ import { CHAPTERS, DOMAINS, SKILLS } from './taxonomy.js'
 const stats = (solved, firstTry) => ({ attempts: solved, solved, firstTry, hinted: 0 })
 const progressWith = (skills, sets = {}) => ({ skills, sets })
 
-const ADD = 'math.g2.add100.carry' // capitolul 2, adunare și scădere
-const SUB = 'math.g2.sub100.borrow' // capitolul 2, adunare și scădere
-const FORM = 'math.g2.num100.form' // capitolul 1, numere
-const PROBLEM = 'math.g2.problems.oneOp' // capitolul 5, probleme
+const ADD = 'math.g2.add100.carry' // capitolul 1 (0–100), domeniul adunare și scădere
+const SUB = 'math.g2.sub100.borrow' // capitolul 1 (0–100), domeniul adunare și scădere
+const FORM = 'math.g2.num100.form' // capitolul 1 (0–100), domeniul numere
+const PROBLEM = 'math.g2.problems.oneOp' // capitolul 3 (împrumut), domeniul probleme
 
 describe('scorul unui skill', () => {
   it('fără exerciții: „nou”, fără procent', () => {
@@ -67,9 +67,9 @@ describe('capitole, domenii, materii, copil', () => {
   it('radarul are câte o axă pentru fiecare capitol, în ordinea programei', () => {
     const chapters = chapterScores(progress)
     expect(chapters.map((c) => c.id)).toEqual(CHAPTERS.map((c) => c.id))
-    expect(chapters[0]).toMatchObject({ id: 'g2.ch1', percent: 100 })
-    expect(chapters[1]).toMatchObject({ id: 'g2.ch2', solved: 20, percent: 70 })
-    expect(chapters[2]).toMatchObject({ solved: 0, percent: null, level: 'new' })
+    // Capitolul 0–100: 25 de exerciții, 19 din prima.
+    expect(chapters[0]).toMatchObject({ id: 'g2.to100', solved: 25, percent: 76 })
+    expect(chapters[1]).toMatchObject({ id: 'g2.to1000', solved: 0, percent: null, level: 'new' })
   })
 
   it('barele: câte una pentru fiecare domeniu (numere, adunare și scădere, probleme, măsurări)', () => {
@@ -139,11 +139,11 @@ describe('subiectele blocate nu apar', () => {
     vi.resetModules()
     vi.doMock('../catalog/catalog.js', async (importOriginal) => {
       const real = await importOriginal()
-      return { ...real, getTopic: (id) => (id === 'g2.ch5' ? { id, available: false } : real.getTopic(id)) }
+      return { ...real, getTopic: (id) => (id === 'g2.borrow' ? { id, available: false } : real.getTopic(id)) }
     })
     const scores = await import('./scores.js')
     const progress = progressWith({ [PROBLEM]: stats(10, 10), [ADD]: stats(10, 5) })
-    const others = CHAPTERS.map((c) => c.id).filter((id) => id !== 'g2.ch5')
+    const others = CHAPTERS.map((c) => c.id).filter((id) => id !== 'g2.borrow')
     expect(scores.visibleChapters().map((c) => c.id)).toEqual(others)
     expect(scores.chapterScores(progress)).toHaveLength(others.length)
     expect(scores.domainScores(progress).map((d) => d.id)).not.toContain('math.g2.problems')

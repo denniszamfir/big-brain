@@ -22,7 +22,7 @@ termină de construit setul.
   dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
 - Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine
   (`docs/design/flow.md`). Scor = % din prima, fără procent sub 5 exerciții; niveluri Nou / În lucru
-  (sub 60%) / Bine (60–84%) / Stăpânit (de la 85%). Radar cu 5 axe = capitolele. Apar doar subiectele
+  (sub 60%) / Bine (60–84%) / Stăpânit (de la 85%). Radar cu o axă pentru fiecare capitol (9 de la 05.12.2026). Apar doar subiectele
   deblocate. Se păstrează ultimele 5 greșeli per skill. **Istoricul pe zile** (05.12.2026): ultimele
   14 zile din calendar, bare cu exerciții + linie cu % din prima (de la 5 exerciții pe zi), fără
   exercițiile sărite cu `=`; „Resetează statisticile” îl șterge și pe el.
@@ -56,6 +56,14 @@ termină de construit setul.
   recapitulare. Banii sunt desene simple, în culorile noastre, nu imagini ale banilor reali.
   Cărămida „Toate subiectele” scrie „Tot” în loc de „1–5”. Fără înmulțire nicăieri: „3 săptămâni”
   sau „3 m” se fac prin adunare (7 + 7 + 7, 100 + 100 + 100).
+
+- **Înmulțirea, împărțirea și capitolele comasate** (decizia utilizatorului, 05.12.2026): înmulțirea
+  și împărțirea se deschid acum (înlocuiește decizia din 30.11), ca două subiecte separate din programă
+  (cu număr și cu recapitulare), fiecare cu tabla până la 10 × 10, numărul necunoscut, probleme cu o
+  operație și „de n ori mai mult / mai puțin”. Împărțirea se scrie „:” în română și „÷” în engleză.
+  Capitolele 1+2 și 3+4 s-au comasat în „Numerele și calculele de la 0 la 100” și „… de la 100 la
+  1000”; scăderea cu împrumut rămâne separată. Progresul salvat cu capitolele vechi trece singur pe
+  cele noi (`RENAMED_CHAPTERS`), fără să se piardă subiectul ales sau seria începută.
 
 ## Mai târziu
 

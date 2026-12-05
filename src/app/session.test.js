@@ -6,7 +6,7 @@ const run = (session, ...actions) => actions.reduce(sessionReducer, session)
 // O serie al cărei prim exercițiu are răspuns numeric (capitolul 4: calcule).
 function numericSession() {
   for (let seed = 1; seed < 200; seed++) {
-    const s = newSession({ seed, chapterId: 'g2.ch4', setId: '31153' })
+    const s = newSession({ seed, chapterId: 'g2.to1000', setId: '31153' })
     if (currentExercise(s).answer.kind === 'number') return s
   }
   throw new Error('nu am găsit')
@@ -14,7 +14,7 @@ function numericSession() {
 
 function choiceSession() {
   for (let seed = 1; seed < 500; seed++) {
-    const s = newSession({ seed, chapterId: 'g2.ch1', setId: '31153' })
+    const s = newSession({ seed, chapterId: 'g2.to100', setId: '31153' })
     if (currentExercise(s).answer.kind === 'choice') return s
   }
   throw new Error('nu am găsit')
@@ -124,7 +124,7 @@ describe('timpul de lucru', () => {
   const digit = (s, at) => sessionReducer(s, { type: 'type', digit: '1', at })
 
   it('adună timpul dintre acțiuni, de la pornirea seriei', () => {
-    const s = newSession({ seed: 1, chapterId: 'g2.ch4', setId: '31153', at: 1000 })
+    const s = newSession({ seed: 1, chapterId: 'g2.to1000', setId: '31153', at: 1000 })
     const after = run(s, { type: 'type', digit: '1', at: 4000 }, { type: 'erase', at: 6000 })
     expect(after.activeMs).toBe(5000)
     expect(after.lastAt).toBe(6000)
