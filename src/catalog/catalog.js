@@ -44,7 +44,6 @@ export const TOPICS = [
       ? { id: chapter.id, icon: TOPIC_ICONS[chapter.id], available: true }
       : { id: chapter.id, number: index + 1, available: true },
   ),
-  { id: 'mul', available: false },
   { id: 'div', available: false },
 ]
 

@@ -247,11 +247,11 @@ export const ro = {
   'topic.example.g2.to100': '47 sau 52?   ·   47 + 28   ·   63 − 17',
   'topic.example.g2.to1000': '347 are 3 sute, 4 zeci, 7 unități   ·   345 + 497',
   'topic.example.g2.borrow': '623 − 145   ·   probleme',
+  'topic.example.g2.mul': '7 × 8   ·   ? × 4 = 20   ·   de 3 ori mai multe',
   'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
   'topic.example.g2.money': 'Câți lei? Câți bani? Cât rest?',
   'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
   'topic.example.g2.calendar': 'Ce zi vine după marți?   ·   1 an = 12 luni',
-  'topic.mul': 'Înmulțirea',
   'topic.div': 'Împărțirea',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
@@ -260,10 +260,12 @@ export const ro = {
   'domain.math.g2.addSub': 'Adunare și scădere',
   'domain.math.g2.problems': 'Probleme',
   'domain.math.g2.measures': 'Măsurări',
+  'domain.math.g2.mulDiv': 'Înmulțire și împărțire',
   'chapter.g2.all': 'Toate subiectele',
   'chapter.g2.to100': 'Numerele și calculele de la 0 la 100',
   'chapter.g2.to1000': 'Numerele și calculele de la 100 la 1000',
   'chapter.g2.borrow': 'Scăderea cu împrumut, numărul necunoscut, probleme',
+  'chapter.g2.mul': 'Înmulțirea',
   'chapter.g2.clock': 'Ceasul',
   'chapter.g2.money': 'Banii',
   'chapter.g2.measure': 'Măsurători',
@@ -295,6 +297,10 @@ export const ro = {
   'skill.math.g2.sub1000.borrowBoth': 'Scădere cu împrumut la zeci și sute',
   'skill.math.g2.missing': 'Aflarea numărului necunoscut',
   'skill.math.g2.problems.oneOp': 'Probleme cu o operație',
+  'skill.math.g2.mul.table': 'Tabla înmulțirii',
+  'skill.math.g2.mul.missing': 'Factorul necunoscut',
+  'skill.math.g2.mul.problems': 'Probleme cu înmulțirea',
+  'skill.math.g2.mul.timesMore': '„De n ori mai mult”',
   'skill.math.g2.clock.read': 'Citirea ceasului (ore fixe, jumătăți, sferturi)',
   'skill.math.g2.clock.later': 'Ce oră va fi peste…',
   'skill.math.g2.money.lei': 'Numărarea bancnotelor (lei)',
@@ -311,6 +317,7 @@ export const ro = {
   'chapter.g2.to100.short': 'Numere și calcule 0–100',
   'chapter.g2.to1000.short': 'Numere și calcule până la 1000',
   'chapter.g2.borrow.short': 'Împrumut și probleme',
+  'chapter.g2.mul.short': 'Înmulțirea',
   'chapter.g2.clock.short': 'Ceasul',
   'chapter.g2.money.short': 'Banii',
   'chapter.g2.measure.short': 'Măsurători',
@@ -473,6 +480,9 @@ export const ro = {
   'hint.problem.more': '„Cu {b} mai multe” înseamnă că aduni: {a} + {b}.',
   'hint.problem.less': '„Cu {b} mai puține” înseamnă că scazi: {a} − {b}.',
   'hint.problem.difference': 'Ca să afli cu cât e mai mult, scazi: {a} − {b}.',
+  'problem.mulGroups': (p) => `${p.name} are ${p.a} cutii cu câte ${p.b} ${many(p.noun)}. Câte ${many(p.noun)} are în total?`,
+  'problem.timesMore': (p) =>
+    `${p.name} are ${c(p.a, p.noun)}. ${p.name2} are de ${p.k} ori mai multe. Câte ${many(p.noun)} are ${p.name2}?`,
   'problem.change': (p) =>
     `${p.name} cumpără ${ITEMS[p.item]} care costă ${money(p.price, 'bill')} și plătește cu o bancnotă de ${money(p.paid, 'bill')}. Cât rest primește?`,
 
@@ -523,4 +533,14 @@ export const ro = {
   'hint.calendar.dayHours': '1 zi = 24 de ore.',
   'hint.calendar.hourMinutes': '1 oră = 60 de minute.',
   'hint.calendar.sum': 'Adună: {sum}.',
+
+  // Indicii: înmulțirea
+  'hint.mul.zero': 'Orice număr înmulțit cu 0 dă 0.',
+  'hint.mul.one': 'Orice număr înmulțit cu 1 rămâne la fel.',
+  'hint.mul.repeat': '{a} × {b} înseamnă {b} luat de {a} ori: {sum}.',
+  'hint.mul.split': '{a} × {b} = 5 × {b} + {rest} × {b} = {five} + {more}.',
+  'hint.mul.countBy': 'Numără din {k} în {k} până la {p}: de câte ori ai numărat?',
+  'hint.mul.check': 'Verifică: numărul găsit înmulțit cu {k} trebuie să dea {p}.',
+  'hint.mul.groups': 'Sunt {a} grupe egale de câte {b}, deci înmulțești: {a} × {b}.',
+  'hint.mul.timesMore': '„De {k} ori mai multe” înseamnă că înmulțești: {a} × {k}.',
 }

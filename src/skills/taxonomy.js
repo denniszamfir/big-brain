@@ -9,6 +9,7 @@ export const DOMAINS = [
   { id: 'math.g2.addSub', subject: 'math' },
   { id: 'math.g2.problems', subject: 'math' },
   { id: 'math.g2.measures', subject: 'math' },
+  { id: 'math.g2.mulDiv', subject: 'math' },
 ]
 
 export const CHAPTERS = [
@@ -57,6 +58,8 @@ export const CHAPTERS = [
       'math.g2.problems.oneOp',
     ],
   },
+  // Înmulțirea și împărțirea: după capitolele de mai sus (săptămânile din planificare nu le avem încă).
+  { id: 'g2.mul', skills: ['math.g2.mul.table', 'math.g2.mul.missing', 'math.g2.mul.problems', 'math.g2.mul.timesMore'] },
   // Viață de zi cu zi: subiecte separate, fără recapitulare din capitolele de calcul.
   { id: 'g2.clock', review: false, skills: ['math.g2.clock.read', 'math.g2.clock.later'] },
   { id: 'g2.money', review: false, skills: ['math.g2.money.lei', 'math.g2.money.bani', 'math.g2.money.change'] },
@@ -88,8 +91,11 @@ export const isMixed = (chapterId) => chapterId === MIXED_ID
 
 const MEASURES = /\.(clock|money|measure|calendar)\./
 
+const MUL_DIV = /\.(mul|div)\./
+
 const domainOf = (skillId) => {
   if (MEASURES.test(skillId)) return 'math.g2.measures'
+  if (MUL_DIV.test(skillId)) return 'math.g2.mulDiv'
   if (skillId.includes('.num100.') || skillId.includes('.num1000.')) return 'math.g2.numbers'
   if (skillId.includes('.problems.')) return 'math.g2.problems'
   return 'math.g2.addSub'
