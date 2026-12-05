@@ -14,12 +14,12 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 | Interfața în engleză, cu tot cu exercițiile | #22 | 30.11.2026 |
 | „Înapoi” pe Continuă, „Resetează statisticile” în panou | #23 | 01.12.2026 |
 | Nume pentru personajele-surpriză | #24 | 05.12.2026 |
+| Istoricul pe zile în panoul pentru părinți | #26 | 05.12.2026 |
 
 ## Urmează (de la cel mai mic la cel mai mare)
 
 | Feature | Scor | Pe scurt |
 |---|---|---|
-| Istoricul pe zile | 3 | Deblochează cardul „Progres în timp” din panou. Datele se adună doar de când există codul. |
 | Mai multe seturi | 5 | Model LDraw bun, surprizele ascunse după nume, reglarea camerei. |
 | Versiune de telefon | 6 | Alt layout, atingere, performanța 3D pe telefon. |
 | Viață de zi cu zi | 6 | Ceas, bani, măsurători, calendar. |

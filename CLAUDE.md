@@ -79,13 +79,14 @@ src/
                 HouseDone, Diploma, Parents) + Screen.css
   components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
                 FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
-                RadarChart, DomainBars, SkillRow, MistakeItem, LevelBadge, icons (fiecare cu CSS-ul ei);
-                calcule pure: radarGeometry.js, exerciseText.js, optionLabel.js
+                RadarChart, DailyChart, DomainBars, SkillRow, MistakeItem, LevelBadge, icons (fiecare cu
+                CSS-ul ei); calcule pure: radarGeometry.js, dailyChartGeometry.js, exerciseText.js, optionLabel.js
   catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
   skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei;
-                scores.js: scorurile pentru panoul părinților (doar subiectele deblocate)
+                scores.js: scorurile pentru panoul părinților (doar subiectele deblocate);
+                history.js: istoricul pe zile (`progress.days`) și ultimele 14 zile pentru grafic
   i18n/         index.js (t, render, setLanguage, detectLanguage) + ro.js și en.js (toate textele,
                 aceleași chei, cu gramatica fiecărei limbi) + shared.js (numele și obiectele din probleme)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
@@ -147,8 +148,9 @@ Decizii luate:
 - Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine
   (`docs/design/flow.md`). Scor = % din prima, fără procent sub 5 exerciții; niveluri Nou / În lucru
   (sub 60%) / Bine (60–84%) / Stăpânit (de la 85%). Radar cu 5 axe = capitolele. Apar doar subiectele
-  deblocate. Se păstrează ultimele 5 greșeli per skill. Istoricul pe zile: „În curând” (decizia
-  utilizatorului, 30.11.2026).
+  deblocate. Se păstrează ultimele 5 greșeli per skill. **Istoricul pe zile** (05.12.2026): ultimele
+  14 zile din calendar, bare cu exerciții + linie cu % din prima (de la 5 exerciții pe zi), fără
+  exercițiile sărite cu `=`; „Resetează statisticile” îl șterge și pe el.
 - **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
   galben, fonturi Baloo 2 ExtraBold + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
   Orice font nou trebuie să aibă ă, ș, ț (vezi `src/styles/fonts.test.js`).
