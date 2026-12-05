@@ -41,6 +41,23 @@ const LEI = { one: 'leu', many: 'lei' }
 const BANI = { one: 'ban', many: 'bani' }
 const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
 
+// Zilele săptămânii (luni = 0) și lunile anului (ianuarie = 0), pentru exercițiile cu calendarul.
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
 // „Ce unitate de măsură folosim ca să aflăm …?” Cheile sunt cele din MEASURE_ITEM_IDS (shared.js).
 export const MEASURE_ITEMS = {
   pencil: 'how long a pencil is',
@@ -211,14 +228,14 @@ export const en = {
   'grade.2': 'Grade 2',
   'grade.3': 'Grade 3',
   'grade.4': 'Grade 4',
-  'grade.2.subtitle': 'Numbers, adding and subtracting up to 1000',
+  'grade.2.subtitle': 'Numbers, sums up to 1000, time, money, measuring',
   'set.31153': 'Modern House',
   'set.castle': 'Castle',
   'set.rocket': 'Rocket',
   'set.bakery': 'Bakery',
   'set.progress': 'Exercise {done} of {total}',
   'set.done': 'Set finished!',
-  'topic.example.g2.all': 'A little of everything: numbers, adding, subtracting, problems',
+  'topic.example.g2.all': 'A little of everything: numbers, sums, time, money, measuring, calendar',
   'topic.example.g2.ch1': '47 or 52? Even or odd?',
   'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
   'topic.example.g2.ch3': '347 has 3 hundreds, 4 tens, 7 ones',
@@ -227,6 +244,7 @@ export const en = {
   'topic.example.g2.clock': 'What time is it?   ·   in half an hour',
   'topic.example.g2.money': 'How many lei? How many bani? What change?',
   'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
+  'topic.example.g2.calendar': 'What comes after Tuesday?   ·   1 year = 12 months',
   'topic.mul': 'Multiplication',
   'topic.div': 'Division',
 
@@ -245,6 +263,7 @@ export const en = {
   'chapter.g2.clock': 'Telling the time',
   'chapter.g2.money': 'Money',
   'chapter.g2.measure': 'Measuring',
+  'chapter.g2.calendar': 'The calendar',
   'skill.math.g2.num100.form': 'Making numbers up to 100',
   'skill.math.g2.num100.digits': 'Tens and ones',
   'skill.math.g2.num100.compare': 'Comparing numbers up to 100',
@@ -280,6 +299,9 @@ export const en = {
   'skill.math.g2.measure.unit': 'The right unit (cm, m, l, kg)',
   'skill.math.g2.measure.compute': 'Calculating with units',
   'skill.math.g2.measure.convert': 'Metres and centimetres',
+  'skill.math.g2.calendar.days': 'Days of the week',
+  'skill.math.g2.calendar.months': 'Months of the year',
+  'skill.math.g2.calendar.units': 'Days, months, hours, minutes',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numbers 0–100',
@@ -290,6 +312,7 @@ export const en = {
   'chapter.g2.clock.short': 'Time',
   'chapter.g2.money.short': 'Money',
   'chapter.g2.measure.short': 'Measuring',
+  'chapter.g2.calendar.short': 'Calendar',
 
   // Panoul părinților
   'parents.title': 'For parents',
@@ -369,10 +392,24 @@ export const en = {
   'prompt.measureUnit': (p) => `Which unit do we use to find out ${MEASURE_ITEMS[p.item]}?`,
   'prompt.measureToCm': 'How many centimetres is that?',
   'prompt.measureToM': 'How many metres is that?',
+  'prompt.day.after': (p) => `Which day comes after ${DAYS[p.d]}?`,
+  'prompt.day.before': (p) => `Which day comes before ${DAYS[p.d]}?`,
+  'prompt.day.later': (p) => `Today is ${DAYS[p.d]}. What day will it be in ${p.n} days?`,
+  'prompt.month.after': (p) => `Which month comes after ${MONTHS[p.m]}?`,
+  'prompt.month.before': (p) => `Which month comes before ${MONTHS[p.m]}?`,
+  'prompt.daysInWeek': 'How many days are there in a week?',
+  'prompt.monthsInYear': 'How many months are there in a year?',
+  'prompt.hoursInDay': 'How many hours are there in a day?',
+  'prompt.minutesInHour': 'How many minutes are there in an hour?',
+  'prompt.daysInWeeks': 'How many days are there in {n} weeks?',
+  'prompt.monthsInYears': 'How many months are there in {n} years?',
+  'prompt.weekAndDays': (p) => `How many days are there in a week and ${countNoun(p.n, { one: 'day', many: 'days' })}?`,
 
   // Variante de răspuns cu text
   'choice.even': 'even',
   'choice.odd': 'odd',
+  'calendar.day': (p) => DAYS[p.d],
+  'calendar.month': (p) => MONTHS[p.m],
 
   // Indicii: numere
   'hint.place.form3': (p) =>
@@ -476,4 +513,18 @@ export const en = {
   'hint.measure.sub': 'Subtract: {a} − {b}.',
   'hint.measure.meter': '1 m = 100 cm.',
   'hint.measure.meters': '{n} m = {sum} cm.',
+
+  // Indicii: calendarul
+  'hint.calendar.week': `The days of the week, in order: ${DAYS.join(', ')}.`,
+  'hint.calendar.countDays': (p) => `Count ${p.n} days on, starting from ${DAYS[p.d]}.`,
+  'hint.calendar.afterSunday': 'After Sunday, the week starts again with Monday.',
+  'hint.calendar.beforeMonday': 'Before Monday comes Sunday, the last day of the week before.',
+  'hint.calendar.months': `The months of the year, in order: ${MONTHS.join(', ')}.`,
+  'hint.calendar.afterDecember': 'After December, the year starts again with January.',
+  'hint.calendar.beforeJanuary': 'Before January comes December, from the year before.',
+  'hint.calendar.weekDays': '1 week = 7 days.',
+  'hint.calendar.yearMonths': '1 year = 12 months.',
+  'hint.calendar.dayHours': '1 day = 24 hours.',
+  'hint.calendar.hourMinutes': '1 hour = 60 minutes.',
+  'hint.calendar.sum': 'Add: {sum}.',
 }

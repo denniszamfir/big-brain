@@ -48,6 +48,23 @@ const LEI = { one: 'leu', many: 'lei' }
 const BANI = { one: 'ban', many: 'bani' }
 const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
 
+// Zilele săptămânii (luni = 0) și lunile anului (ianuarie = 0), pentru exercițiile cu calendarul.
+const DAYS = ['luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă', 'duminică']
+const MONTHS = [
+  'ianuarie',
+  'februarie',
+  'martie',
+  'aprilie',
+  'mai',
+  'iunie',
+  'iulie',
+  'august',
+  'septembrie',
+  'octombrie',
+  'noiembrie',
+  'decembrie',
+]
+
 // „Ce unitate de măsură folosim ca să aflăm …?” Cheile sunt cele din MEASURE_ITEM_IDS (shared.js).
 export const MEASURE_ITEMS = {
   pencil: 'cât de lung e un creion',
@@ -217,14 +234,14 @@ export const ro = {
   'grade.2': 'Clasa a II-a',
   'grade.3': 'Clasa a III-a',
   'grade.4': 'Clasa a IV-a',
-  'grade.2.subtitle': 'Numere, adunare și scădere până la 1000',
+  'grade.2.subtitle': 'Numere, calcule până la 1000, ceas, bani, măsurători',
   'set.31153': 'Casa modernă',
   'set.castle': 'Castelul',
   'set.rocket': 'Racheta',
   'set.bakery': 'Cofetăria',
   'set.progress': 'Exercițiul {done} din {total}',
   'set.done': 'Set terminat!',
-  'topic.example.g2.all': 'Câte puțin din fiecare: numere, adunări, scăderi, probleme',
+  'topic.example.g2.all': 'Câte puțin din fiecare: numere, calcule, ceas, bani, măsurători, calendar',
   'topic.example.g2.ch1': '47 sau 52? Par sau impar?',
   'topic.example.g2.ch2': '47 + 28   ·   63 − 17',
   'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',
@@ -233,6 +250,7 @@ export const ro = {
   'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
   'topic.example.g2.money': 'Câți lei? Câți bani? Cât rest?',
   'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
+  'topic.example.g2.calendar': 'Ce zi vine după marți?   ·   1 an = 12 luni',
   'topic.mul': 'Înmulțirea',
   'topic.div': 'Împărțirea',
 
@@ -251,6 +269,7 @@ export const ro = {
   'chapter.g2.clock': 'Ceasul',
   'chapter.g2.money': 'Banii',
   'chapter.g2.measure': 'Măsurători',
+  'chapter.g2.calendar': 'Calendarul',
   'skill.math.g2.num100.form': 'Formarea numerelor până la 100',
   'skill.math.g2.num100.digits': 'Zeci și unități',
   'skill.math.g2.num100.compare': 'Compararea numerelor până la 100',
@@ -286,6 +305,9 @@ export const ro = {
   'skill.math.g2.measure.unit': 'Unitatea potrivită (cm, m, l, kg)',
   'skill.math.g2.measure.compute': 'Calcule cu unități de măsură',
   'skill.math.g2.measure.convert': 'Metri și centimetri',
+  'skill.math.g2.calendar.days': 'Zilele săptămânii',
+  'skill.math.g2.calendar.months': 'Lunile anului',
+  'skill.math.g2.calendar.units': 'Zile, luni, ore, minute',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numere 0–100',
@@ -296,6 +318,7 @@ export const ro = {
   'chapter.g2.clock.short': 'Ceasul',
   'chapter.g2.money.short': 'Banii',
   'chapter.g2.measure.short': 'Măsurători',
+  'chapter.g2.calendar.short': 'Calendarul',
 
   // Panoul părinților
   'parents.title': 'Pentru părinți',
@@ -376,10 +399,24 @@ export const ro = {
   'prompt.measureUnit': (p) => `Ce unitate de măsură folosim ca să aflăm ${MEASURE_ITEMS[p.item]}?`,
   'prompt.measureToCm': 'Câți centimetri sunt?',
   'prompt.measureToM': 'Câți metri sunt?',
+  'prompt.day.after': (p) => `Ce zi vine după ${DAYS[p.d]}?`,
+  'prompt.day.before': (p) => `Ce zi este înainte de ${DAYS[p.d]}?`,
+  'prompt.day.later': (p) => `Azi este ${DAYS[p.d]}. Ce zi va fi peste ${p.n} zile?`,
+  'prompt.month.after': (p) => `Ce lună vine după ${MONTHS[p.m]}?`,
+  'prompt.month.before': (p) => `Ce lună este înainte de ${MONTHS[p.m]}?`,
+  'prompt.daysInWeek': 'Câte zile are o săptămână?',
+  'prompt.monthsInYear': 'Câte luni are un an?',
+  'prompt.hoursInDay': 'Câte ore are o zi?',
+  'prompt.minutesInHour': 'Câte minute are o oră?',
+  'prompt.daysInWeeks': 'Câte zile au {n} săptămâni?',
+  'prompt.monthsInYears': 'Câte luni au {n} ani?',
+  'prompt.weekAndDays': (p) => `Câte zile sunt într-o săptămână și ${countNoun(p.n, { one: 'zi', many: 'zile' })}?`,
 
   // Variante de răspuns cu text
   'choice.even': 'par',
   'choice.odd': 'impar',
+  'calendar.day': (p) => DAYS[p.d],
+  'calendar.month': (p) => MONTHS[p.m],
 
   // Indicii: numere
   'hint.place.form3': (p) =>
@@ -476,4 +513,18 @@ export const ro = {
   'hint.measure.sub': 'Scade: {a} − {b}.',
   'hint.measure.meter': '1 m = 100 cm.',
   'hint.measure.meters': '{n} m = {sum} cm.',
+
+  // Indicii: calendarul
+  'hint.calendar.week': `Zilele săptămânii, în ordine: ${DAYS.join(', ')}.`,
+  'hint.calendar.countDays': (p) => `Numără ${p.n} zile mai departe, pornind de la ${DAYS[p.d]}.`,
+  'hint.calendar.afterSunday': 'După duminică, săptămâna începe din nou cu luni.',
+  'hint.calendar.beforeMonday': 'Înainte de luni e duminică, ultima zi din săptămâna de dinainte.',
+  'hint.calendar.months': `Lunile anului, în ordine: ${MONTHS.join(', ')}.`,
+  'hint.calendar.afterDecember': 'După decembrie, anul începe din nou cu ianuarie.',
+  'hint.calendar.beforeJanuary': 'Înainte de ianuarie e decembrie, din anul de dinainte.',
+  'hint.calendar.weekDays': '1 săptămână = 7 zile.',
+  'hint.calendar.yearMonths': '1 an = 12 luni.',
+  'hint.calendar.dayHours': '1 zi = 24 de ore.',
+  'hint.calendar.hourMinutes': '1 oră = 60 de minute.',
+  'hint.calendar.sum': 'Adună: {sum}.',
 }

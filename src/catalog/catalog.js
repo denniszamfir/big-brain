@@ -33,7 +33,7 @@ export const SETS = [
 ]
 
 // Iconițele subiectelor de viață de zi cu zi (desenate în components/icons.jsx).
-const TOPIC_ICONS = { 'g2.clock': 'clock', 'g2.money': 'coin', 'g2.measure': 'ruler' }
+const TOPIC_ICONS = { 'g2.clock': 'clock', 'g2.money': 'coin', 'g2.measure': 'ruler', 'g2.calendar': 'calendar' }
 
 // Subiectele de clasa a II-a: întâi „Toate subiectele” (amestec egal), apoi capitolele din
 // taxonomie (cele din programă cu număr, cele de viață de zi cu zi cu iconiță), apoi ce urmează, cu lacăt.

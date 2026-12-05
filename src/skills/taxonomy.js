@@ -72,6 +72,11 @@ export const CHAPTERS = [
     review: false,
     skills: ['math.g2.measure.unit', 'math.g2.measure.compute', 'math.g2.measure.convert'],
   },
+  {
+    id: 'g2.calendar',
+    review: false,
+    skills: ['math.g2.calendar.days', 'math.g2.calendar.months', 'math.g2.calendar.units'],
+  },
 ]
 
 // „Toate subiectele”: o serie care amestecă egal toate capitolele (nu e un capitol în sine).

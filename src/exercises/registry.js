@@ -1,5 +1,6 @@
 // Fiecare skill din taxonomie → funcția care îi generează exerciții.
 import * as addSub from './math/grade2/addSub.js'
+import { calendarDays, calendarMonths, calendarUnits } from './math/grade2/calendar.js'
 import { clockLater, clockRead } from './math/grade2/clock.js'
 import { measureCompute, measureConvert, measureUnit } from './math/grade2/measures.js'
 import { moneyBani, moneyChange, moneyLei } from './math/grade2/money.js'
@@ -49,6 +50,10 @@ export const GENERATORS = {
   'math.g2.measure.unit': measureUnit,
   'math.g2.measure.compute': measureCompute,
   'math.g2.measure.convert': measureConvert,
+
+  'math.g2.calendar.days': calendarDays,
+  'math.g2.calendar.months': calendarMonths,
+  'math.g2.calendar.units': calendarUnits,
 }
 
 export function generate(skillId, rng) {

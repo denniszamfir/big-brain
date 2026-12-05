@@ -11,8 +11,8 @@ const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'cloc
 // Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 mere” (sau „1 tens”, „1 apples”).
 const clean = (text, language) => {
   expect(text).not.toMatch(/undefined|NaN|\{|\}/)
-  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese|lei|bani)\b/)
-  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces|lei|bani)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (zeci|sute|unități|mere|cărămizi|creioane|cărți|flori|bomboane|abțibilduri|piese|lei|bani|zile|săptămâni|ani)\b/)
+  expect(text).not.toMatch(/(^|[^\d])1 (tens|hundreds|ones|apples|bricks|pencils|books|flowers|sweets|stickers|pieces|lei|bani|days|weeks|years)\b/)
   // „20 de lei”, nu „20 lei” (doar în română).
   if (language === 'ro') expect(text).not.toMatch(/\b([2-9]\d|100) (lei|bani)\b/)
 }

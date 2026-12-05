@@ -1,11 +1,13 @@
-// Variantele de răspuns (semne, par/impar, șiruri). Tastele 1–4 aleg varianta.
+// Variantele de răspuns (semne, par/impar, șiruri, ore, zile, luni). Tastele 1–4 aleg varianta.
 import './ChoiceButtons.css'
 import { optionLabel } from './optionLabel.js'
 
 export default function ChoiceButtons({ options, selected, correct = null, onChoose, disabled = false }) {
+  // Șirurile de numere: câte unul pe rând. Cuvintele traduse (ex. „septembrie”): câte două pe rând.
   const wide = options.some((o) => Array.isArray(o))
+  const words = options.some((o) => o && typeof o === 'object' && !Array.isArray(o))
   return (
-    <div className={`choices ${wide ? 'choices--wide' : ''}`} role="group">
+    <div className={`choices ${wide ? 'choices--wide' : ''} ${words ? 'choices--words' : ''}`} role="group">
       {options.map((option, i) => {
         const state = correct === i ? 'choices__btn--correct' : selected === i ? 'choices__btn--selected' : ''
         return (
