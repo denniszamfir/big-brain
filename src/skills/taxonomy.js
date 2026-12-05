@@ -67,6 +67,11 @@ export const CHAPTERS = [
   // Viață de zi cu zi: subiecte separate, fără recapitulare din capitolele de calcul.
   { id: 'g2.clock', review: false, skills: ['math.g2.clock.read', 'math.g2.clock.later'] },
   { id: 'g2.money', review: false, skills: ['math.g2.money.lei', 'math.g2.money.bani', 'math.g2.money.change'] },
+  {
+    id: 'g2.measure',
+    review: false,
+    skills: ['math.g2.measure.unit', 'math.g2.measure.compute', 'math.g2.measure.convert'],
+  },
 ]
 
 // „Toate subiectele”: o serie care amestecă egal toate capitolele (nu e un capitol în sine).

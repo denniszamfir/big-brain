@@ -19,7 +19,18 @@ function Slot({ text, shake }) {
 }
 
 // Numerele, semnele (+ − =) și unitățile de măsură („cm”, „kg”) arată diferit.
-const tokenClass = (token) => (typeof token === 'number' ? 'body-number' : OPS[token] ? 'body-op' : 'body-unit')
+const isUnit = (token) => typeof token === 'string' && !OPS[token]
+const tokenClass = (token) => (typeof token === 'number' ? 'body-number' : isUnit(token) ? 'body-unit' : 'body-op')
+
+// O unitate stă lipită de ce e înaintea ei („34 cm”, „? kg”), ca rândul să nu se rupă între ele.
+function groupUnits(tokens) {
+  const groups = []
+  tokens.forEach((token, i) => {
+    if (isUnit(token) && groups.length > 0) groups.at(-1).push({ token, i })
+    else groups.push([{ token, i }])
+  })
+  return groups
+}
 
 // Doar calculele au un loc gol (`null`) pentru răspuns.
 const hasSlot = (body) => body.kind === 'expr' && body.tokens.includes(null)
@@ -39,20 +50,29 @@ export default function ExerciseBody({ body, answerText, choiceText, shake, nume
 
 function BodyContent({ body, answerText, choiceText, shake }) {
   switch (body.kind) {
-    case 'expr':
+    case 'expr': {
+      const element = (token, i) =>
+        token === null ? (
+          <Slot key={i} text={answerText} shake={shake} />
+        ) : (
+          <span key={i} className={tokenClass(token)}>
+            {OPS[token] ?? token}
+          </span>
+        )
       return (
         <p className="body-expr">
-          {body.tokens.map((token, i) =>
-            token === null ? (
-              <Slot key={i} text={answerText} shake={shake} />
+          {groupUnits(body.tokens).map((group) =>
+            group.length === 1 ? (
+              element(group[0].token, group[0].i)
             ) : (
-              <span key={i} className={tokenClass(token)}>
-                {OPS[token] ?? token}
+              <span key={group[0].i} className="body-group">
+                {group.map(({ token, i }) => element(token, i))}
               </span>
             ),
           )}
         </p>
       )
+    }
     case 'compare':
       return (
         <p className="body-expr">

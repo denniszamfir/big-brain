@@ -16,8 +16,14 @@
 }
 
 /* Unitatea de măsură („cm”, „kg”) stă lipită de numărul ei, mai mică. */
+.body-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15em;
+  white-space: nowrap;
+}
+
 .body-unit {
-  margin-left: -0.2em;
   font-size: 0.6em;
   color: var(--ink);
 }

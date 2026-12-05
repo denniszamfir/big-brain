@@ -41,6 +41,22 @@ const LEI = { one: 'leu', many: 'lei' }
 const BANI = { one: 'ban', many: 'bani' }
 const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
 
+// „Ce unitate de măsură folosim ca să aflăm …?” Cheile sunt cele din MEASURE_ITEM_IDS (shared.js).
+export const MEASURE_ITEMS = {
+  pencil: 'how long a pencil is',
+  book: 'how wide a book is',
+  eraser: 'how long a rubber is',
+  street: 'how long a street is',
+  pool: 'how long a swimming pool is',
+  yard: 'how long the school playground is',
+  bucket: 'how much water a bucket holds',
+  bottle: 'how much juice is in a big bottle',
+  aquarium: 'how much water an aquarium holds',
+  melon: 'how heavy a watermelon is',
+  potatoes: 'how heavy a sack of potatoes is',
+  suitcase: 'how heavy a suitcase is',
+}
+
 // Ce cumpără copiii în problemele cu restul. Cheile sunt cele din PRICE_ITEM_IDS (shared.js).
 export const ITEMS = {
   book: 'a book',
@@ -210,6 +226,7 @@ export const en = {
   'topic.example.g2.ch5': '623 − 145   ·   problems',
   'topic.example.g2.clock': 'What time is it?   ·   in half an hour',
   'topic.example.g2.money': 'How many lei? How many bani? What change?',
+  'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
   'topic.mul': 'Multiplication',
   'topic.div': 'Division',
 
@@ -227,6 +244,7 @@ export const en = {
   'chapter.g2.ch5': 'Subtracting with exchanging, missing numbers, problems',
   'chapter.g2.clock': 'Telling the time',
   'chapter.g2.money': 'Money',
+  'chapter.g2.measure': 'Measuring',
   'skill.math.g2.num100.form': 'Making numbers up to 100',
   'skill.math.g2.num100.digits': 'Tens and ones',
   'skill.math.g2.num100.compare': 'Comparing numbers up to 100',
@@ -259,6 +277,9 @@ export const en = {
   'skill.math.g2.money.lei': 'Counting banknotes (lei)',
   'skill.math.g2.money.bani': 'Counting coins (bani)',
   'skill.math.g2.money.change': 'Change when shopping',
+  'skill.math.g2.measure.unit': 'The right unit (cm, m, l, kg)',
+  'skill.math.g2.measure.compute': 'Calculating with units',
+  'skill.math.g2.measure.convert': 'Metres and centimetres',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numbers 0–100',
@@ -268,6 +289,7 @@ export const en = {
   'chapter.g2.ch5.short': 'Exchanging, problems',
   'chapter.g2.clock.short': 'Time',
   'chapter.g2.money.short': 'Money',
+  'chapter.g2.measure.short': 'Measuring',
 
   // Panoul părinților
   'parents.title': 'For parents',
@@ -344,6 +366,9 @@ export const en = {
   'prompt.clockLater': (p) => `The clock shows ${p.time}. What time will it be in ${LATER[p.minutes]}?`,
   'prompt.moneyLei': 'How many lei are there in total?',
   'prompt.moneyBani': 'How many bani are there in total?',
+  'prompt.measureUnit': (p) => `Which unit do we use to find out ${MEASURE_ITEMS[p.item]}?`,
+  'prompt.measureToCm': 'How many centimetres is that?',
+  'prompt.measureToM': 'How many metres is that?',
 
   // Variante de răspuns cu text
   'choice.even': 'even',
@@ -439,4 +464,16 @@ export const en = {
   'hint.money.bigCoin': 'Start with the biggest coin, then add the others.',
   'hint.money.add': 'Add: {parts}.',
   'hint.money.change': 'Change is what you paid minus what it costs: {paid} − {price}.',
+
+  // Indicii: măsurători
+  'hint.measure.kinds': 'Length is measured in cm or m, liquids in litres (l) and weight in kilograms (kg).',
+  'hint.measure.cm': 'Small things, about the size of your hand, are measured in centimetres (cm).',
+  'hint.measure.m': 'Long lengths are measured in metres (m).',
+  'hint.measure.l': 'How much liquid fits in a container is measured in litres (l).',
+  'hint.measure.kg': 'How heavy something is, is measured in kilograms (kg).',
+  'hint.measure.sameUnit': 'Calculate as usual; the answer has the same unit ({unit}).',
+  'hint.measure.add': 'Add: {a} + {b}.',
+  'hint.measure.sub': 'Subtract: {a} − {b}.',
+  'hint.measure.meter': '1 m = 100 cm.',
+  'hint.measure.meters': '{n} m = {sum} cm.',
 }

@@ -48,6 +48,22 @@ const LEI = { one: 'leu', many: 'lei' }
 const BANI = { one: 'ban', many: 'bani' }
 const money = (value, type) => countNoun(value, type === 'bill' ? LEI : BANI)
 
+// „Ce unitate de măsură folosim ca să aflăm …?” Cheile sunt cele din MEASURE_ITEM_IDS (shared.js).
+export const MEASURE_ITEMS = {
+  pencil: 'cât de lung e un creion',
+  book: 'cât de lată e o carte',
+  eraser: 'cât de lungă e o radieră',
+  street: 'cât de lungă e o stradă',
+  pool: 'cât de lungă e o piscină',
+  yard: 'cât de lungă e curtea școlii',
+  bucket: 'câtă apă încape într-o găleată',
+  bottle: 'cât suc e într-o sticlă mare',
+  aquarium: 'câtă apă încape într-un acvariu',
+  melon: 'cât cântărește un pepene',
+  potatoes: 'cât cântărește un sac de cartofi',
+  suitcase: 'cât cântărește o valiză',
+}
+
 // Ce cumpără copiii în problemele cu restul. Cheile sunt cele din PRICE_ITEM_IDS (shared.js).
 export const ITEMS = {
   book: 'o carte',
@@ -216,6 +232,7 @@ export const ro = {
   'topic.example.g2.ch5': '623 − 145   ·   probleme',
   'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
   'topic.example.g2.money': 'Câți lei? Câți bani? Cât rest?',
+  'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
   'topic.mul': 'Înmulțirea',
   'topic.div': 'Împărțirea',
 
@@ -233,6 +250,7 @@ export const ro = {
   'chapter.g2.ch5': 'Scăderea cu împrumut, numărul necunoscut, probleme',
   'chapter.g2.clock': 'Ceasul',
   'chapter.g2.money': 'Banii',
+  'chapter.g2.measure': 'Măsurători',
   'skill.math.g2.num100.form': 'Formarea numerelor până la 100',
   'skill.math.g2.num100.digits': 'Zeci și unități',
   'skill.math.g2.num100.compare': 'Compararea numerelor până la 100',
@@ -265,6 +283,9 @@ export const ro = {
   'skill.math.g2.money.lei': 'Numărarea bancnotelor (lei)',
   'skill.math.g2.money.bani': 'Numărarea monedelor (bani)',
   'skill.math.g2.money.change': 'Restul la cumpărături',
+  'skill.math.g2.measure.unit': 'Unitatea potrivită (cm, m, l, kg)',
+  'skill.math.g2.measure.compute': 'Calcule cu unități de măsură',
+  'skill.math.g2.measure.convert': 'Metri și centimetri',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numere 0–100',
@@ -274,6 +295,7 @@ export const ro = {
   'chapter.g2.ch5.short': 'Împrumut și probleme',
   'chapter.g2.clock.short': 'Ceasul',
   'chapter.g2.money.short': 'Banii',
+  'chapter.g2.measure.short': 'Măsurători',
 
   // Panoul părinților
   'parents.title': 'Pentru părinți',
@@ -351,6 +373,9 @@ export const ro = {
   'prompt.clockLater': (p) => `Ceasul arată ${p.time}. Ce oră va fi peste ${LATER[p.minutes]}?`,
   'prompt.moneyLei': 'Câți lei sunt în total?',
   'prompt.moneyBani': 'Câți bani sunt în total?',
+  'prompt.measureUnit': (p) => `Ce unitate de măsură folosim ca să aflăm ${MEASURE_ITEMS[p.item]}?`,
+  'prompt.measureToCm': 'Câți centimetri sunt?',
+  'prompt.measureToM': 'Câți metri sunt?',
 
   // Variante de răspuns cu text
   'choice.even': 'par',
@@ -439,4 +464,16 @@ export const ro = {
   'hint.money.bigCoin': 'Începe cu moneda cea mai mare, apoi adaugă-le pe celelalte.',
   'hint.money.add': 'Adună: {parts}.',
   'hint.money.change': 'Restul înseamnă cât ai dat minus cât costă: {paid} − {price}.',
+
+  // Indicii: măsurători
+  'hint.measure.kinds': 'Lungimea se măsoară în cm sau m, lichidele în litri (l), iar greutatea în kilograme (kg).',
+  'hint.measure.cm': 'Lucrurile mici, cam cât palma, le măsurăm în centimetri (cm).',
+  'hint.measure.m': 'Lungimile mari le măsurăm în metri (m).',
+  'hint.measure.l': 'Cât lichid încape într-un vas măsurăm în litri (l).',
+  'hint.measure.kg': 'Cât de greu e un lucru măsurăm în kilograme (kg).',
+  'hint.measure.sameUnit': 'Calculezi ca de obicei, iar rezultatul are aceeași unitate ({unit}).',
+  'hint.measure.add': 'Adună: {a} + {b}.',
+  'hint.measure.sub': 'Scade: {a} − {b}.',
+  'hint.measure.meter': '1 m = 100 cm.',
+  'hint.measure.meters': '{n} m = {sum} cm.',
 }
