@@ -1,0 +1,54 @@
+# Deciziile de produs
+
+Toate deciziile luate cu utilizatorul, cu data lor când o știm. `CLAUDE.md` are doar rezumatul;
+lista completă e aici. O decizie nouă se scrie aici (și, dacă schimbă ecranele, în `docs/design/flow.md`).
+
+## Prima versiune
+
+**Prima versiune e gata când:** Sof alege un set, rezolvă exerciții de matematică din
+programa clasei a II-a (adunări, scăderi, înmulțiri etc., amestecate), câștigă piese și
+termină de construit setul.
+
+## Decizii luate
+
+- Unitatea de recompensă = un **pas de construcție** din instrucțiuni (~2–3 pași/exercițiu).
+- Serie = 20 de exerciții; un set = ~60–80 de exerciții (3–4 serii). Seturi de 600–1000 de piese.
+- Fără limită zilnică: Sof poate termina un set într-o zi dacă vrea.
+- Răspuns: tastatură fizică **sau** numpad pe ecran pentru calcule; 4 variante pentru ceas/figuri.
+- Greșeală: animație blândă („încearcă din nou”) + indiciu pe ecran + încă o încercare.
+  Fără „vieți”. Răspuns corect din prima = piesă strălucitoare.
+- Fără mascotă și fără personaje ilustrate. Stil gamificat inspirat **doar de Duolingo**
+  (via Mobbin): preluăm tipare, structură și animații (`docs/design/duolingo-patterns.md`),
+  dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
+- Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine
+  (`docs/design/flow.md`). Scor = % din prima, fără procent sub 5 exerciții; niveluri Nou / În lucru
+  (sub 60%) / Bine (60–84%) / Stăpânit (de la 85%). Radar cu 5 axe = capitolele. Apar doar subiectele
+  deblocate. Se păstrează ultimele 5 greșeli per skill. **Istoricul pe zile** (05.12.2026): ultimele
+  14 zile din calendar, bare cu exerciții + linie cu % din prima (de la 5 exerciții pe zi), fără
+  exercițiile sărite cu `=`; „Resetează statisticile” îl șterge și pe el.
+- **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
+  galben, fonturi Baloo 2 ExtraBold + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
+  Orice font nou trebuie să aibă ă, ș, ț (vezi `src/styles/fonts.test.js`).
+- **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
+- **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
+  bărbatul → casa completă.
+  Sof dă un nume fiecărei surprize înainte s-o pună în casă (obligatoriu, cel mult 20 de caractere,
+  nu se schimbă, apare doar pe ecranul surprizei; nume noi la „Construiește-o din nou”; 05.12.2026).
+- **Limba** (decizia utilizatorului, 30.11.2026): română și engleză britanică, cu tot cu exercițiile.
+  Link discret „English” / „Română” jos, pe Clasa și Continuă. Un vizitator nou pornește în limba
+  browserului (română doar dacă browserul o are); progresul salvat înainte de engleză rămâne în română.
+- **Diploma** (după casa terminată, din ⑦): card modern cu medalie, poza casei lui Sof din modelul 3D,
+  ștampila „Big Brain”, buton „Printează” (A4 orizontal / PDF din dialogul de print), fără bibliotecă
+  (decizia utilizatorului, 30.11.2026).
+- **Sunete** scurte și blânde (corect, mai încearcă, click de cărămidă, combo, final, surpriză),
+  cu buton de oprire mereu vizibil, fără muzică de fundal.
+- **Tasta secretă =** (doar pentru părinte, mereu pornită, fără nimic pe ecran): pe ecranul de
+  exerciții sare exercițiul curent (contează pentru casă, nu și în statisticile pe skill-uri), ca să
+  ajungi repede la surpriză/rezumat/casa terminată. Codul: acțiunea `skip` din `session.js`.
+  Decizia utilizatorului (29.11.2026), știind că `=` stă lângă Backspace.
+
+## Mai târziu
+
+Mai târziu (nu în prima versiune): mai multe seturi de ales, subiecte Comper 2025-2026
+(etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, viață de zi cu zi,
+versiune de telefon.
