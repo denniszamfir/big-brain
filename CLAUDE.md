@@ -165,6 +165,7 @@ versiune de telefon.
 - `docs/design/duolingo-patterns.md`: tiparele de UI preluate din Duolingo, adaptate pentru web.
 - `docs/design/design-system.md`: culori, fonturi, componente, sunete. Sursa de adevăr pentru UI.
 - `docs/design/flow.md`: ecranele în ordine și ce urmează după fiecare (PR A–D).
+- `docs/roadmap.md`: feature-urile gata, cele care urmează (cu scor de mărime) și cele puse deoparte.
 
 ## Constrângeri
 
