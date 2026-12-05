@@ -4,7 +4,7 @@ import { LANGUAGES } from '../i18n/index.js'
 import { recordDay } from '../skills/history.js'
 import { RENAMED_CHAPTERS } from '../skills/taxonomy.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
-import { currentExercise, newSession, restartExercise, sessionReducer } from './session.js'
+import { currentExercise, newSession, restartExercise, sessionReducer, typedAnswer } from './session.js'
 
 export const SCREENS = [
   'grade',
@@ -167,7 +167,7 @@ function applySession(state, sessionAction) {
   // Un răspuns verificat și greșit: îl ținem minte, ca părintele să vadă ce a greșit Sof.
   if (after.phase === 'wrong' && after.attempts > before.attempts) {
     const exercise = currentExercise(before)
-    const given = exercise.answer.kind === 'number' ? before.input : before.choice
+    const given = exercise.answer.kind === 'number' ? typedAnswer(before) : before.choice
     progress = { ...progress, mistakes: recordMistake(progress.mistakes, exercise, given, at ?? null) }
   }
   // Un exercițiu nou rezolvat (răspuns corect sau sărit în modul de test) adaugă un rezultat.

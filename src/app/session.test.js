@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { currentExercise, IDLE_CAP_MS, newSession, seriesExercises, sessionReducer } from './session.js'
+import {
+  answerBoxes,
+  currentExercise,
+  IDLE_CAP_MS,
+  newSession,
+  seriesExercises,
+  sessionReducer,
+  typedAnswer,
+} from './session.js'
 
 const run = (session, ...actions) => actions.reduce(sessionReducer, session)
 
-// O serie al cărei prim exercițiu are răspuns numeric (capitolul 4: calcule).
-function numericSession() {
-  for (let seed = 1; seed < 200; seed++) {
+// O serie al cărei prim exercițiu are răspuns numeric (capitolul 100–1000: calcule);
+// cu `digits`, răspunsul are exact atâtea cifre (căsuțe).
+function numericSession(digits = null) {
+  for (let seed = 1; seed < 500; seed++) {
     const s = newSession({ seed, chapterId: 'g2.to1000', setId: '31153' })
-    if (currentExercise(s).answer.kind === 'number') return s
+    const { answer } = currentExercise(s)
+    if (answer.kind === 'number' && (digits === null || String(answer.value).length === digits)) return s
   }
   throw new Error('nu am găsit')
 }
@@ -31,13 +41,70 @@ describe('o serie', () => {
     expect(seriesExercises({ ...s })).toBe(seriesExercises(s))
   })
 
-  it('scrie și șterge cifre; maxim 4', () => {
-    let s = run(numericSession(), { type: 'type', digit: '4' }, { type: 'type', digit: '7' })
-    expect(s.input).toBe('47')
-    s = sessionReducer(s, { type: 'erase' })
-    expect(s.input).toBe('4')
-    s = typeAnswer(s, '12345')
-    expect(s.input).toHaveLength(4)
+  it('câte o căsuță pentru fiecare cifră a răspunsului, toate goale la început, prima activă', () => {
+    const s = numericSession(3)
+    expect(answerBoxes(s)).toEqual({ digits: [null, null, null], cursor: 0, direction: 1 })
+  })
+
+  it('fără să aleagă o căsuță, scrie de la stânga (ca până acum)', () => {
+    const s = typeAnswer(numericSession(3), '842')
+    expect(answerBoxes(s).digits).toEqual(['8', '4', '2'])
+    expect(typedAnswer(s)).toBe('842')
+  })
+
+  it('apasă pe unități: scrie spre stânga (U, Z, S)', () => {
+    let s = sessionReducer(numericSession(3), { type: 'select', index: 2 })
+    expect(answerBoxes(s)).toMatchObject({ cursor: 2, direction: -1 })
+    s = sessionReducer(s, { type: 'type', digit: '2' })
+    expect(answerBoxes(s)).toMatchObject({ digits: [null, null, '2'], cursor: 1 })
+    s = typeAnswer(s, '48')
+    expect(typedAnswer(s)).toBe('842')
+  })
+
+  it('apasă pe prima căsuță: înapoi spre dreapta; pe una din mijloc: aceeași direcție', () => {
+    const fromUnits = sessionReducer(numericSession(3), { type: 'select', index: 2 })
+    expect(answerBoxes(sessionReducer(fromUnits, { type: 'select', index: 1 })).direction).toBe(-1)
+    expect(answerBoxes(sessionReducer(fromUnits, { type: 'select', index: 0 })).direction).toBe(1)
+  })
+
+  it('la capăt, căsuța activă rămâne pe loc și o cifră nouă o înlocuiește', () => {
+    const s = typeAnswer(numericSession(3), '8429')
+    expect(answerBoxes(s)).toMatchObject({ digits: ['8', '4', '9'], cursor: 2 })
+  })
+
+  it('ștergerea golește căsuța activă sau, dacă e goală, pe cea dinainte (în direcția de scris)', () => {
+    let s = typeAnswer(numericSession(3), '84')
+    s = sessionReducer(s, { type: 'erase' }) // căsuța activă (a 3-a) e goală → golește a 2-a
+    expect(answerBoxes(s)).toMatchObject({ digits: ['8', null, null], cursor: 1 })
+    let u = typeAnswer(sessionReducer(numericSession(3), { type: 'select', index: 2 }), '24')
+    u = sessionReducer(u, { type: 'erase' }) // de la unități: înapoi înseamnă spre dreapta
+    expect(answerBoxes(u)).toMatchObject({ digits: [null, null, '2'], cursor: 1 })
+  })
+
+  it('săgețile mută căsuța activă, fără să iasă din căsuțe', () => {
+    let s = sessionReducer(numericSession(3), { type: 'move', delta: 1 })
+    expect(answerBoxes(s).cursor).toBe(1)
+    s = run(s, { type: 'move', delta: 1 }, { type: 'move', delta: 1 })
+    expect(answerBoxes(s)).toMatchObject({ cursor: 2, direction: -1 })
+    s = run(s, { type: 'move', delta: -1 }, { type: 'move', delta: -1 }, { type: 'move', delta: -1 })
+    expect(answerBoxes(s)).toMatchObject({ cursor: 0, direction: 1 })
+  })
+
+  it('o căsuță care nu există nu schimbă nimic', () => {
+    const s = numericSession(3)
+    expect(sessionReducer(s, { type: 'select', index: 5 })).toBe(s)
+  })
+
+  it('„Verifică” merge doar cu toate căsuțele pline', () => {
+    const s = typeAnswer(numericSession(3), '84')
+    expect(sessionReducer(s, { type: 'check' })).toBe(s)
+  })
+
+  it('o serie salvată de versiunea veche (cu `input`) pornește exercițiul cu căsuțele goale', () => {
+    const { digits: _d, cursor: _c, direction: _dir, ...old } = numericSession(3)
+    const legacy = { ...old, input: '84' }
+    expect(answerBoxes(legacy)).toEqual({ digits: [null, null, null], cursor: 0, direction: 1 })
+    expect(typedAnswer(typeAnswer(legacy, '842'))).toBe('842')
   })
 
   it('„Verifică” nu face nimic fără răspuns', () => {
@@ -77,11 +144,38 @@ describe('o serie', () => {
     expect(sessionReducer(s, { type: 'next' }).index).toBe(1)
   })
 
-  it('după o greșeală, o cifră nouă pornește direct o încercare nouă', () => {
-    const start = numericSession()
+  it('după o greșeală, o cifră nouă pornește direct o încercare nouă, cu căsuțele goale', () => {
+    const start = numericSession(3)
     const s = run(typeAnswer(start, wrongValue(start)), { type: 'check' }, { type: 'type', digit: '3' })
     expect(s.phase).toBe('answering')
-    expect(s.input).toBe('3')
+    expect(answerBoxes(s).digits).toEqual(['3', null, null])
+  })
+
+  it('„Mai încearcă” golește căsuțele și păstrează direcția aleasă', () => {
+    const start = sessionReducer(numericSession(3), { type: 'select', index: 2 })
+    // Un răspuns sigur greșit, cu aceeași lungime: fiecare cifră + 1.
+    const wrongDigits = [...String(rightValue(start))].map((d) => String((Number(d) + 1) % 10)).join('')
+    const wrong = run(typeAnswer(start, [...wrongDigits].reverse().join('')), { type: 'check' })
+    expect(wrong.phase).toBe('wrong')
+    const s = sessionReducer(wrong, { type: 'retry' })
+    expect(answerBoxes(s)).toEqual({ digits: [null, null, null], cursor: 2, direction: -1 })
+  })
+
+  it('pe o încercare greșită, apăsarea pe o căsuță pornește o încercare nouă', () => {
+    const start = numericSession(3)
+    const wrong = run(typeAnswer(start, wrongValue(start)), { type: 'check' })
+    const s = sessionReducer(wrong, { type: 'select', index: 2 })
+    expect(s.phase).toBe('answering')
+    expect(answerBoxes(s)).toEqual({ digits: [null, null, null], cursor: 2, direction: -1 })
+  })
+
+  it('exercițiul următor pornește iar de la stânga', () => {
+    const start = sessionReducer(numericSession(), { type: 'select', index: 0 })
+    const fromUnits = sessionReducer(start, { type: 'move', delta: 9 })
+    const solved = run(typeAnswer(fromUnits, String(rightValue(start)).split('').reverse().join('')), { type: 'check' })
+    expect(solved.phase).toBe('correct')
+    const next = sessionReducer(solved, { type: 'next' })
+    expect(next).toMatchObject({ digits: null, cursor: null, direction: 1 })
   })
 
   it('indiciul cerut înainte de răspuns: nu mai e „din prima”', () => {

@@ -1,6 +1,6 @@
 // ④ Exerciții: în stânga exercițiul, în dreapta casa (docs/design/flow.md).
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { currentExercise, hasAnswer, seriesExercises } from '../app/session.js'
+import { currentExercise, hasAnswer, seriesExercises, typedAnswer } from '../app/session.js'
 import { stepsForSolved } from '../build/steps.js'
 import { getSet } from '../catalog/catalog.js'
 import BrickButton from '../components/BrickButton.jsx'
@@ -157,7 +157,7 @@ export default function ExerciseScreen({ state, dispatch }) {
         <div className="exercise__body" key={`${session.index}-${session.attempts}`}>
           <ExerciseBody
             body={exercise.body}
-            answerText={isNumber ? session.input : ''}
+            answerText={isNumber ? typedAnswer(session) : ''}
             choiceText={choiceText}
             shake={session.phase === 'wrong'}
             numeric={isNumber}
