@@ -58,7 +58,7 @@ export const ro = {
   'screen.set.title': 'Ce construim?',
   'screen.topic.title': 'Ce exersăm azi?',
   'screen.topic.soon': 'Urmează',
-  'screen.topic.allNumbers': '1–5',
+  'screen.topic.allBrick': 'Tot',
   'screen.continue.hello': 'Bună, {name}!',
   'screen.continue.topic': 'Exersăm: {topic}',
   'screen.continue.cta': 'Continuă',

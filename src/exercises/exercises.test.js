@@ -111,15 +111,18 @@ describe('buildSeries', () => {
     expect(used.size).toBe(5)
   })
 
-  it('„Toate subiectele”: exact 4 exerciții din fiecare capitol, cu skill-uri variate', () => {
+  it('„Toate subiectele”: număr egal din fiecare capitol (restul la primele), cu skill-uri variate', () => {
+    const perChapter = Math.floor(20 / CHAPTERS.length)
+    const extra = 20 % CHAPTERS.length
     for (let seed = 1; seed <= 200; seed++) {
       const series = buildSeries({ seed, chapterId: MIXED_ID })
-      for (const chapter of CHAPTERS) {
+      CHAPTERS.forEach((chapter, i) => {
+        const expected = perChapter + (i < extra ? 1 : 0)
         const fromChapter = series.filter((e) => e.chapterId === chapter.id)
-        expect(fromChapter, `${chapter.id}, seed ${seed}`).toHaveLength(4)
-        // 4 exerciții dintr-un capitol cu ≥ 4 skill-uri → 4 skill-uri diferite.
-        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(4, chapter.skills.length))
-      }
+        expect(fromChapter, `${chapter.id}, seed ${seed}`).toHaveLength(expected)
+        // n exerciții dintr-un capitol cu ≥ n skill-uri → n skill-uri diferite.
+        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(expected, chapter.skills.length))
+      })
     }
   })
 

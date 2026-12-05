@@ -94,7 +94,8 @@ export function getChapter(id) {
 }
 
 // Capitolele dinaintea celui dat, în ordinea programei (pentru recapitulare).
+// Capitolele cu `review: false` nu intră în recapitularea altora.
 export function chaptersBefore(id) {
   const index = CHAPTERS.indexOf(getChapter(id))
-  return CHAPTERS.slice(0, index)
+  return CHAPTERS.slice(0, index).filter((chapter) => chapter.review !== false)
 }

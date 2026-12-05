@@ -8,6 +8,7 @@ describe('exercițiul pe un rând', () => {
   it('calcul cu loc gol', () => {
     expect(exerciseText({ kind: 'expr', tokens: [47, '+', 38, '=', null] })).toBe('47 + 38 = ?')
     expect(exerciseText({ kind: 'expr', tokens: [63, '-', null, '=', 46] })).toBe('63 − ? = 46')
+    expect(exerciseText({ kind: 'expr', tokens: [34, 'cm', '+', 25, 'cm', '=', null, 'cm'] })).toBe('34 cm + 25 cm = ? cm')
   })
 
   it('comparație, ordine, număr', () => {
@@ -24,6 +25,9 @@ describe('exercițiul pe un rând', () => {
     expect(answerText({ kind: 'number', value: 85 }, '75')).toBe('75')
     expect(correctText({ kind: 'number', value: 85 })).toBe('85')
     expect(answerText({ kind: 'choice', options: [[12, 30, 45], [45, 30, 12]], correct: 0 }, 1)).toBe('45,  30,  12')
+    // O variantă poate fi un text tradus (ex. o zi a săptămânii) sau o oră.
+    expect(correctText({ kind: 'choice', options: ['3:15', { key: 'choice.odd', params: {} }], correct: 1 })).toBe('impar')
+    expect(correctText({ kind: 'choice', options: ['3:15', '3:45'], correct: 0 })).toBe('3:15')
   })
 
   it('o greșeală salvată, gata de afișat; una stricată întoarce null', () => {

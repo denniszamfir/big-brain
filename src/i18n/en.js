@@ -52,7 +52,7 @@ export const en = {
   'screen.set.title': 'What shall we build?',
   'screen.topic.title': 'What shall we practise today?',
   'screen.topic.soon': 'Coming next',
-  'screen.topic.allNumbers': '1–5',
+  'screen.topic.allBrick': 'All',
   'screen.continue.hello': 'Hi, {name}!',
   'screen.continue.topic': 'Practising: {topic}',
   'screen.continue.cta': 'Continue',

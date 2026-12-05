@@ -16,6 +16,9 @@ function Slot({ text, shake }) {
   )
 }
 
+// Numerele, semnele (+ − =) și unitățile de măsură („cm”, „kg”) arată diferit.
+const tokenClass = (token) => (typeof token === 'number' ? 'body-number' : OPS[token] ? 'body-op' : 'body-unit')
+
 // Doar calculele au un loc gol (`null`) pentru răspuns.
 const hasSlot = (body) => body.kind === 'expr' && body.tokens.includes(null)
 
@@ -41,7 +44,7 @@ function BodyContent({ body, answerText, choiceText, shake }) {
             token === null ? (
               <Slot key={i} text={answerText} shake={shake} />
             ) : (
-              <span key={i} className={typeof token === 'number' ? 'body-number' : 'body-op'}>
+              <span key={i} className={tokenClass(token)}>
                 {OPS[token] ?? token}
               </span>
             ),
