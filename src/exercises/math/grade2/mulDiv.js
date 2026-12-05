@@ -73,3 +73,71 @@ export function mulTimesMore(rng) {
     hint: [msg('hint.mul.timesMore', { a, k })],
   })
 }
+
+// Împărțirile se construiesc din înmulțiri (cât × împărțitor = deîmpărțit), deci ies mereu exact,
+// iar împărțitorul nu e niciodată 0.
+function divTableHint(p, b, q) {
+  if (q === 0) return [msg('hint.div.zero')]
+  if (b === 1) return [msg('hint.div.one')]
+  return [msg('hint.div.think', { p, b }), msg('hint.div.fact', { b, q, p })]
+}
+
+export function divTable(rng) {
+  const b = Math.max(1, factor(rng))
+  const q = factor(rng)
+  const p = q * b
+  return makeExercise('math.g2.div.table', `${p}/${b}`, {
+    prompt: msg('prompt.compute'),
+    body: { kind: 'expr', tokens: [p, '/', b, '=', null] },
+    answer: numberAnswer(q),
+    hint: divTableHint(p, b, q),
+  })
+}
+
+// ? : 4 = 5 (deîmpărțitul, prin înmulțire) sau 36 : ? = 6 (împărțitorul, prin împărțire). Fără 0.
+export function divMissing(rng) {
+  const b = rng.int(1, 10)
+  const q = rng.int(1, 10)
+  const p = q * b
+  if (rng.chance(0.5)) {
+    return makeExercise('math.g2.div.missing', `?/${b}=${q}`, {
+      prompt: msg('prompt.missing'),
+      body: { kind: 'expr', tokens: [null, '/', b, '=', q] },
+      answer: numberAnswer(p),
+      hint: [msg('hint.div.dividend', { q, b })],
+    })
+  }
+  return makeExercise('math.g2.div.missing', `${p}/?=${q}`, {
+    prompt: msg('prompt.missing'),
+    body: { kind: 'expr', tokens: [p, '/', null, '=', q] },
+    answer: numberAnswer(b),
+    hint: [msg('hint.div.divisor', { p, q })],
+  })
+}
+
+// „20 de bomboane se împart în mod egal la 4 copii.” (2–10 copii, fiecare primește 2–10)
+export function divProblem(rng) {
+  const k = rng.int(2, 10)
+  const q = rng.int(2, 10)
+  const noun = rng.pick(NOUN_IDS)
+  return makeExercise('math.g2.div.problems', `${q * k}/${k}-${noun}`, {
+    prompt: msg('prompt.problem'),
+    body: { kind: 'text', key: 'problem.divShare', params: { p: q * k, k, noun } },
+    answer: numberAnswer(q),
+    hint: [msg('hint.div.share', { p: q * k, k })],
+  })
+}
+
+// „Ana are 24 de flori. Mihai are de 3 ori mai puține.” (de 2–5 ori, cel mult 100)
+export function divTimesLess(rng) {
+  const k = rng.int(2, 5)
+  const q = rng.int(2, Math.min(20, Math.floor(100 / k)))
+  const noun = rng.pick(NOUN_IDS)
+  const [name, name2] = twoNames(rng)
+  return makeExercise('math.g2.div.timesLess', `${q * k}/${k}-${noun}`, {
+    prompt: msg('prompt.problem'),
+    body: { kind: 'text', key: 'problem.timesLess', params: { name, name2, a: q * k, k, noun } },
+    answer: numberAnswer(q),
+    hint: [msg('hint.div.timesLess', { a: q * k, k })],
+  })
+}

@@ -60,6 +60,7 @@ export const CHAPTERS = [
   },
   // Înmulțirea și împărțirea: după capitolele de mai sus (săptămânile din planificare nu le avem încă).
   { id: 'g2.mul', skills: ['math.g2.mul.table', 'math.g2.mul.missing', 'math.g2.mul.problems', 'math.g2.mul.timesMore'] },
+  { id: 'g2.div', skills: ['math.g2.div.table', 'math.g2.div.missing', 'math.g2.div.problems', 'math.g2.div.timesLess'] },
   // Viață de zi cu zi: subiecte separate, fără recapitulare din capitolele de calcul.
   { id: 'g2.clock', review: false, skills: ['math.g2.clock.read', 'math.g2.clock.later'] },
   { id: 'g2.money', review: false, skills: ['math.g2.money.lei', 'math.g2.money.bani', 'math.g2.money.change'] },

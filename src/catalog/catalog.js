@@ -36,7 +36,8 @@ export const SETS = [
 const TOPIC_ICONS = { 'g2.clock': 'clock', 'g2.money': 'coin', 'g2.measure': 'ruler', 'g2.calendar': 'calendar' }
 
 // Subiectele de clasa a II-a: întâi „Toate subiectele” (amestec egal), apoi capitolele din
-// taxonomie (cele din programă cu număr, cele de viață de zi cu zi cu iconiță), apoi ce urmează, cu lacăt.
+// taxonomie (cele din programă cu număr, cele de viață de zi cu zi cu iconiță). Un subiect care urmează
+// se adaugă la final cu `available: false` și apare cu lacăt (acum nu e niciunul).
 export const TOPICS = [
   { id: MIXED_ID, mixed: true, available: true },
   ...CHAPTERS.map((chapter, index) =>
@@ -44,7 +45,6 @@ export const TOPICS = [
       ? { id: chapter.id, icon: TOPIC_ICONS[chapter.id], available: true }
       : { id: chapter.id, number: index + 1, available: true },
   ),
-  { id: 'div', available: false },
 ]
 
 export const getSet = (id) => SETS.find((set) => set.id === id) ?? null

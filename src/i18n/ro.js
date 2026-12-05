@@ -248,11 +248,11 @@ export const ro = {
   'topic.example.g2.to1000': '347 are 3 sute, 4 zeci, 7 unități   ·   345 + 497',
   'topic.example.g2.borrow': '623 − 145   ·   probleme',
   'topic.example.g2.mul': '7 × 8   ·   ? × 4 = 20   ·   de 3 ori mai multe',
+  'topic.example.g2.div': '56 : 8   ·   ? : 4 = 5   ·   de 3 ori mai puține',
   'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
   'topic.example.g2.money': 'Câți lei? Câți bani? Cât rest?',
   'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
   'topic.example.g2.calendar': 'Ce zi vine după marți?   ·   1 an = 12 luni',
-  'topic.div': 'Împărțirea',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Matematică',
@@ -266,6 +266,7 @@ export const ro = {
   'chapter.g2.to1000': 'Numerele și calculele de la 100 la 1000',
   'chapter.g2.borrow': 'Scăderea cu împrumut, numărul necunoscut, probleme',
   'chapter.g2.mul': 'Înmulțirea',
+  'chapter.g2.div': 'Împărțirea',
   'chapter.g2.clock': 'Ceasul',
   'chapter.g2.money': 'Banii',
   'chapter.g2.measure': 'Măsurători',
@@ -301,6 +302,10 @@ export const ro = {
   'skill.math.g2.mul.missing': 'Factorul necunoscut',
   'skill.math.g2.mul.problems': 'Probleme cu înmulțirea',
   'skill.math.g2.mul.timesMore': '„De n ori mai mult”',
+  'skill.math.g2.div.table': 'Tabla împărțirii',
+  'skill.math.g2.div.missing': 'Deîmpărțitul și împărțitorul necunoscut',
+  'skill.math.g2.div.problems': 'Probleme cu împărțirea',
+  'skill.math.g2.div.timesLess': '„De n ori mai puțin”',
   'skill.math.g2.clock.read': 'Citirea ceasului (ore fixe, jumătăți, sferturi)',
   'skill.math.g2.clock.later': 'Ce oră va fi peste…',
   'skill.math.g2.money.lei': 'Numărarea bancnotelor (lei)',
@@ -318,6 +323,7 @@ export const ro = {
   'chapter.g2.to1000.short': 'Numere și calcule până la 1000',
   'chapter.g2.borrow.short': 'Împrumut și probleme',
   'chapter.g2.mul.short': 'Înmulțirea',
+  'chapter.g2.div.short': 'Împărțirea',
   'chapter.g2.clock.short': 'Ceasul',
   'chapter.g2.money.short': 'Banii',
   'chapter.g2.measure.short': 'Măsurători',
@@ -483,6 +489,10 @@ export const ro = {
   'problem.mulGroups': (p) => `${p.name} are ${p.a} cutii cu câte ${p.b} ${many(p.noun)}. Câte ${many(p.noun)} are în total?`,
   'problem.timesMore': (p) =>
     `${p.name} are ${c(p.a, p.noun)}. ${p.name2} are de ${p.k} ori mai multe. Câte ${many(p.noun)} are ${p.name2}?`,
+  'problem.divShare': (p) =>
+    `${c(p.p, p.noun)} se împart în mod egal la ${p.k} copii. Câte ${many(p.noun)} primește fiecare copil?`.replace(/^./, (x) => x.toUpperCase()),
+  'problem.timesLess': (p) =>
+    `${p.name} are ${c(p.a, p.noun)}. ${p.name2} are de ${p.k} ori mai puține. Câte ${many(p.noun)} are ${p.name2}?`,
   'problem.change': (p) =>
     `${p.name} cumpără ${ITEMS[p.item]} care costă ${money(p.price, 'bill')} și plătește cu o bancnotă de ${money(p.paid, 'bill')}. Cât rest primește?`,
 
@@ -543,4 +553,14 @@ export const ro = {
   'hint.mul.check': 'Verifică: numărul găsit înmulțit cu {k} trebuie să dea {p}.',
   'hint.mul.groups': 'Sunt {a} grupe egale de câte {b}, deci înmulțești: {a} × {b}.',
   'hint.mul.timesMore': '„De {k} ori mai multe” înseamnă că înmulțești: {a} × {k}.',
+
+  // Indicii: împărțirea
+  'hint.div.zero': '0 împărțit la orice număr dă 0.',
+  'hint.div.one': 'Orice număr împărțit la 1 rămâne la fel.',
+  'hint.div.think': 'Gândește-te: ce număr înmulțit cu {b} dă {p}?',
+  'hint.div.fact': '{b} × {q} = {p}.',
+  'hint.div.dividend': 'Deîmpărțitul se află prin înmulțire: {q} × {b}.',
+  'hint.div.divisor': 'Împărțitorul se află prin împărțire: {p} : {q}.',
+  'hint.div.share': 'Împarți în {k} părți egale: {p} : {k}.',
+  'hint.div.timesLess': '„De {k} ori mai puține” înseamnă că împarți: {a} : {k}.',
 }

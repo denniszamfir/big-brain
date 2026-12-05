@@ -242,11 +242,11 @@ export const en = {
   'topic.example.g2.to1000': '347 has 3 hundreds, 4 tens, 7 ones   ·   345 + 497',
   'topic.example.g2.borrow': '623 − 145   ·   problems',
   'topic.example.g2.mul': '7 × 8   ·   ? × 4 = 20   ·   3 times as many',
+  'topic.example.g2.div': '56 ÷ 8   ·   ? ÷ 4 = 5   ·   3 times fewer',
   'topic.example.g2.clock': 'What time is it?   ·   in half an hour',
   'topic.example.g2.money': 'How many lei? How many bani? What change?',
   'topic.example.g2.measure': 'cm, m, l, kg   ·   3 m = 300 cm',
   'topic.example.g2.calendar': 'What comes after Tuesday?   ·   1 year = 12 months',
-  'topic.div': 'Division',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
   'subject.math': 'Maths',
@@ -260,6 +260,7 @@ export const en = {
   'chapter.g2.to1000': 'Numbers and sums from 100 to 1000',
   'chapter.g2.borrow': 'Subtracting with exchanging, missing numbers, problems',
   'chapter.g2.mul': 'Multiplication',
+  'chapter.g2.div': 'Division',
   'chapter.g2.clock': 'Telling the time',
   'chapter.g2.money': 'Money',
   'chapter.g2.measure': 'Measuring',
@@ -295,6 +296,10 @@ export const en = {
   'skill.math.g2.mul.missing': 'Missing factor',
   'skill.math.g2.mul.problems': 'Multiplication problems',
   'skill.math.g2.mul.timesMore': '“Times as many”',
+  'skill.math.g2.div.table': 'Division facts',
+  'skill.math.g2.div.missing': 'Missing number in a division',
+  'skill.math.g2.div.problems': 'Division problems',
+  'skill.math.g2.div.timesLess': '“Times fewer”',
   'skill.math.g2.clock.read': "Reading the clock (o'clock, half past, quarters)",
   'skill.math.g2.clock.later': 'What time will it be in…',
   'skill.math.g2.money.lei': 'Counting banknotes (lei)',
@@ -312,6 +317,7 @@ export const en = {
   'chapter.g2.to1000.short': 'Numbers and sums to 1000',
   'chapter.g2.borrow.short': 'Exchanging, problems',
   'chapter.g2.mul.short': 'Multiplying',
+  'chapter.g2.div.short': 'Dividing',
   'chapter.g2.clock.short': 'Time',
   'chapter.g2.money.short': 'Money',
   'chapter.g2.measure.short': 'Measuring',
@@ -484,6 +490,10 @@ export const en = {
     `${p.name} has ${p.a} boxes with ${p.b} ${many(p.noun)} in each. How many ${many(p.noun)} does ${p.name} have altogether?`,
   'problem.timesMore': (p) =>
     `${p.name} has ${c(p.a, p.noun)}. ${p.name2} has ${p.k} times as many. How many ${many(p.noun)} does ${p.name2} have?`,
+  'problem.divShare': (p) =>
+    `${c(p.p, p.noun)} are shared equally between ${p.k} children. How many ${many(p.noun)} does each child get?`.replace(/^./, (x) => x.toUpperCase()),
+  'problem.timesLess': (p) =>
+    `${p.name} has ${c(p.a, p.noun)}. ${p.name2} has ${p.k} times fewer. How many ${many(p.noun)} does ${p.name2} have?`,
   'problem.change': (p) =>
     `${p.name} buys ${ITEMS[p.item]} that costs ${money(p.price, 'bill')} and pays with a ${money(p.paid, 'bill')} note. How much change does ${p.name} get?`,
 
@@ -544,4 +554,14 @@ export const en = {
   'hint.mul.check': 'Check: the number you found times {k} should make {p}.',
   'hint.mul.groups': 'There are {a} equal groups of {b}, so multiply: {a} × {b}.',
   'hint.mul.timesMore': '“{k} times as many” means you multiply: {a} × {k}.',
+
+  // Indicii: împărțirea
+  'hint.div.zero': '0 divided by any number is 0.',
+  'hint.div.one': 'Any number divided by 1 stays the same.',
+  'hint.div.think': 'Think: what number times {b} makes {p}?',
+  'hint.div.fact': '{b} × {q} = {p}.',
+  'hint.div.dividend': 'To find the number being divided, multiply: {q} × {b}.',
+  'hint.div.divisor': 'To find the number you divide by, divide: {p} ÷ {q}.',
+  'hint.div.share': 'Share into {k} equal parts: {p} ÷ {k}.',
+  'hint.div.timesLess': '“{k} times fewer” means you divide: {a} ÷ {k}.',
 }

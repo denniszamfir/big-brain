@@ -4,7 +4,16 @@ import { calendarDays, calendarMonths, calendarUnits } from './math/grade2/calen
 import { clockLater, clockRead } from './math/grade2/clock.js'
 import { measureCompute, measureConvert, measureUnit } from './math/grade2/measures.js'
 import { moneyBani, moneyChange, moneyLei } from './math/grade2/money.js'
-import { mulMissing, mulProblem, mulTable, mulTimesMore } from './math/grade2/mulDiv.js'
+import {
+  divMissing,
+  divProblem,
+  divTable,
+  divTimesLess,
+  mulMissing,
+  mulProblem,
+  mulTable,
+  mulTimesMore,
+} from './math/grade2/mulDiv.js'
 import * as numbers from './math/grade2/numbers.js'
 import { problemOneOp } from './math/grade2/problems.js'
 
@@ -45,6 +54,11 @@ export const GENERATORS = {
   'math.g2.mul.missing': mulMissing,
   'math.g2.mul.problems': mulProblem,
   'math.g2.mul.timesMore': mulTimesMore,
+
+  'math.g2.div.table': divTable,
+  'math.g2.div.missing': divMissing,
+  'math.g2.div.problems': divProblem,
+  'math.g2.div.timesLess': divTimesLess,
 
   'math.g2.clock.read': clockRead,
   'math.g2.clock.later': clockLater,
