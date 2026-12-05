@@ -21,8 +21,12 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 
 | Feature | Scor | Pe scurt |
 |---|---|---|
+| Înmulțirea | 3 | Tabla înmulțirii până la 10 × 10, ca adunare repetată (3 × 4 = 4 + 4 + 4), factorul necunoscut, probleme. Ca la adunare: generatoare, texte, teste. Rămâne cu lacăt până o face Sof la școală. |
+| Împărțirea | 3 | După înmulțire: tabla împărțirii, legătura cu înmulțirea (12 : 3 = 4, pentru că 3 × 4 = 12), probleme. Tot cu lacăt până la școală. |
 | Cifrele de la unități | 4 | Din sesiunea cu Sof: la calcule voia să scrie întâi unitățile, nu sutele (ca la calculul pe coloane). |
+| Dark mode | 4 | Culorile stau aproape toate în `tokens.css`, deci e mai ales o paletă nouă, de noapte, cu contrastul verificat; plus scena 3D (își citește culorile din tokeni), banii și ceasul. Diploma rămâne deschisă la print. De decis: urmează setarea calculatorului sau are buton. |
 | Sesiuni mai scurte | ? | Din sesiunea cu Sof: 80 de exerciții au durat o oră și jumătate; vrem cam jumătate. Întâi o sesiune de idei despre cum arată o sesiune de exerciții, apoi scorul. |
+| Design pentru prima pagină | 5 | Ecranul de la intrare (acum „Alege clasa” sau „Continuă”): cum arată și ce vede un vizitator nou, fiindcă site-ul e public. Întâi întrebări de design și o schiță, apoi codul. |
 | Mai multe seturi | 5 | Model LDraw bun, surprizele ascunse după nume, reglarea camerei. |
 | Versiune de telefon | 6 | Alt layout, atingere, performanța 3D pe telefon. |
 | Subiecte Comper | 7 | Exerciții fixe din PDF-uri, cu figuri. |
@@ -32,9 +36,8 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 
 ## Puse deoparte
 
-- **Înmulțirea și împărțirea** (clasa a II-a): rămân cu lacăt pe ecranul de subiecte până le face
-  Sof la școală (decizia utilizatorului, 30.11.2026). Fiecare cam 3–4. Ceasul și banii s-au deschis
-  pe 05.12.2026, cu Viață de zi cu zi.
+- Nimic acum. Înmulțirea și împărțirea au trecut la „Urmează”, dar în aplicație rămân cu lacăt până
+  le face Sof la școală (decizia utilizatorului, 30.11.2026).
 
 ## Idei de proces (pentru noi, nu pentru Sof)
 
