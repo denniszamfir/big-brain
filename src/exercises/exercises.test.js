@@ -95,23 +95,23 @@ describe('buildSeries', () => {
   })
 
   it('capitolul 1 are doar exerciții din capitolul 1', () => {
-    const series = buildSeries({ seed: 1, chapterId: 'g2.ch1' })
-    expect(series.every((e) => e.chapterId === 'g2.ch1')).toBe(true)
+    const series = buildSeries({ seed: 1, chapterId: 'g2.to100' })
+    expect(series.every((e) => e.chapterId === 'g2.to100')).toBe(true)
   })
 
-  it('capitolul 4: 12 din capitolul curent, 8 recapitulare din capitolele 1–3', () => {
-    const series = buildSeries({ seed: 7, chapterId: 'g2.ch4' })
-    const current = series.filter((e) => e.chapterId === 'g2.ch4')
-    const review = series.filter((e) => e.chapterId !== 'g2.ch4')
+  it('capitolul 3 (împrumut): 12 din capitolul curent, 8 recapitulare din capitolele 1–2', () => {
+    const series = buildSeries({ seed: 7, chapterId: 'g2.borrow' })
+    const current = series.filter((e) => e.chapterId === 'g2.borrow')
+    const review = series.filter((e) => e.chapterId !== 'g2.borrow')
     expect(current).toHaveLength(12)
     expect(review).toHaveLength(8)
-    expect(review.every((e) => ['g2.ch1', 'g2.ch2', 'g2.ch3'].includes(e.chapterId))).toBe(true)
+    expect(review.every((e) => ['g2.to100', 'g2.to1000'].includes(e.chapterId))).toBe(true)
   })
 
-  it('capitolul curent își folosește toate skill-urile', () => {
-    const series = buildSeries({ seed: 3, chapterId: 'g2.ch4' })
-    const used = new Set(series.filter((e) => e.chapterId === 'g2.ch4').map((e) => e.skillId))
-    expect(used.size).toBe(5)
+  it('capitolul curent își folosește toate skill-urile (capitolul comasat 100–1000 are 12)', () => {
+    const series = buildSeries({ seed: 3, chapterId: 'g2.to1000' })
+    const used = new Set(series.filter((e) => e.chapterId === 'g2.to1000').map((e) => e.skillId))
+    expect(used.size).toBe(12)
   })
 
   it('„Toate subiectele”: număr egal din fiecare capitol (restul la primele), cu skill-uri variate', () => {
@@ -130,7 +130,7 @@ describe('buildSeries', () => {
   })
 
   it('același seed → aceeași serie; alt seed → altă serie', () => {
-    const ids = (seed) => buildSeries({ seed, chapterId: 'g2.ch5' }).map((e) => e.id)
+    const ids = (seed) => buildSeries({ seed, chapterId: 'g2.borrow' }).map((e) => e.id)
     expect(ids('a')).toEqual(ids('a'))
     expect(ids('a')).not.toEqual(ids('b'))
   })

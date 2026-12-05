@@ -52,7 +52,7 @@ Detaliile (3D, sunete, deploy, CI) sunt în `docs/architecture.md`.
 - `npm run build` – build de producție în `dist/`
 - `npm run lint` – verificare cod (oxlint)
 - `npm test` – testele automate (Vitest); `npm run test:watch` le rulează la fiecare salvare
-- `npm run sample -- --chapter g2.ch4 [--seed 7] [--lang en]` – afișează o serie de exerciții în terminal,
+- `npm run sample -- --chapter g2.to1000 [--seed 7] [--lang en]` – afișează o serie de exerciții în terminal,
   ca să citim formulările (testele prind matematica, nu și gramatica ciudată)
 - **Tasta secretă =** (doar pentru părinte): pe ecranul de exerciții sare exercițiul curent, ca să
   ajungi repede la surpriză/rezumat/casa terminată (detalii în `docs/decisions.md`).

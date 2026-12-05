@@ -26,6 +26,9 @@ export const currentExercise = (session) => seriesExercises(session)[session.ind
 
 const freshExercise = { input: '', choice: null, attempts: 0, hintsShown: 0, usedHint: false, phase: 'answering' }
 
+// Aceeași serie, același loc, dar exercițiul curent pornește de la zero (ex. după migrarea capitolului).
+export const restartExercise = (session) => ({ ...session, ...freshExercise })
+
 export function newSession({ seed, chapterId, setId, at = null }) {
   return { seed: String(seed), chapterId, setId, index: 0, combo: 0, results: [], activeMs: 0, lastAt: at, ...freshExercise }
 }

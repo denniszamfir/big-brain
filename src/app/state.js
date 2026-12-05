@@ -2,8 +2,9 @@
 import { getSet, getTopic, isAvailableGrade } from '../catalog/catalog.js'
 import { LANGUAGES } from '../i18n/index.js'
 import { recordDay } from '../skills/history.js'
+import { RENAMED_CHAPTERS } from '../skills/taxonomy.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
-import { currentExercise, newSession, sessionReducer } from './session.js'
+import { currentExercise, newSession, restartExercise, sessionReducer } from './session.js'
 
 export const SCREENS = [
   'grade',
@@ -55,7 +56,23 @@ function validSeries(series) {
   return Boolean(series && getSet(series.setId)?.available && getTopic(series.chapterId)?.available)
 }
 
-export function initialState(progress) {
+// Progresul salvat cu id-urile vechi de capitol (RENAMED_CHAPTERS) trece pe cele de acum, ca Sof
+// să nu fie trimisă înapoi la „Alege clasa”. O serie începută își păstrează locul (exercițiul N din 20,
+// rezultatele, timpul); exercițiul curent pornește curat, pentru că exercițiile se refac din capitolul nou.
+export function migrateChapters(progress) {
+  const { selection, currentSeries: series } = progress
+  const newSelection = RENAMED_CHAPTERS[selection.chapterId]
+  const newSeries = series && RENAMED_CHAPTERS[series.chapterId]
+  if (!newSelection && !newSeries) return progress
+  return {
+    ...progress,
+    selection: newSelection ? { ...selection, chapterId: newSelection } : selection,
+    currentSeries: newSeries ? restartExercise({ ...series, chapterId: newSeries }) : series,
+  }
+}
+
+export function initialState(saved) {
+  const progress = migrateChapters(saved)
   const cleaned = validSeries(progress.currentSeries) ? progress : { ...progress, currentSeries: null }
   return {
     progress: cleaned,

@@ -23,12 +23,12 @@ describe('taxonomia', () => {
   })
 
   it('chaptersBefore întoarce capitolele anterioare, în ordine', () => {
-    expect(chaptersBefore('g2.ch1')).toEqual([])
-    expect(chaptersBefore('g2.ch3').map((c) => c.id)).toEqual(['g2.ch1', 'g2.ch2'])
+    expect(chaptersBefore('g2.to100')).toEqual([])
+    expect(chaptersBefore('g2.borrow').map((c) => c.id)).toEqual(['g2.to100', 'g2.to1000'])
   })
 
   it('getSkill aruncă eroare pentru un skill necunoscut', () => {
-    expect(getSkill('math.g2.add100.carry').chapter).toBe('g2.ch2')
+    expect(getSkill('math.g2.add100.carry').chapter).toBe('g2.to100')
     expect(() => getSkill('math.g9.nimic')).toThrow()
   })
 })

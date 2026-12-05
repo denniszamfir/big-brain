@@ -13,8 +13,8 @@ export const DOMAINS = [
 
 export const CHAPTERS = [
   {
-    id: 'g2.ch1',
-    weeks: 'I–II',
+    id: 'g2.to100',
+    weeks: 'I–III',
     skills: [
       'math.g2.num100.form',
       'math.g2.num100.digits',
@@ -22,16 +22,15 @@ export const CHAPTERS = [
       'math.g2.num100.parity',
       'math.g2.num100.round',
       'math.g2.num100.neighbors',
+      'math.g2.add100.noCarry',
+      'math.g2.add100.carry',
+      'math.g2.sub100.noBorrow',
+      'math.g2.sub100.borrow',
     ],
   },
   {
-    id: 'g2.ch2',
-    weeks: 'II–III',
-    skills: ['math.g2.add100.noCarry', 'math.g2.add100.carry', 'math.g2.sub100.noBorrow', 'math.g2.sub100.borrow'],
-  },
-  {
-    id: 'g2.ch3',
-    weeks: 'III–V',
+    id: 'g2.to1000',
+    weeks: 'III–VII',
     skills: [
       'math.g2.num1000.form',
       'math.g2.num1000.digits',
@@ -40,12 +39,6 @@ export const CHAPTERS = [
       'math.g2.num1000.parity',
       'math.g2.num1000.roundTens',
       'math.g2.num1000.roundHundreds',
-    ],
-  },
-  {
-    id: 'g2.ch4',
-    weeks: 'V–VII',
-    skills: [
       'math.g2.add1000.noCarry',
       'math.g2.add1000.carryUnits',
       'math.g2.add1000.carryTens',
@@ -54,7 +47,7 @@ export const CHAPTERS = [
     ],
   },
   {
-    id: 'g2.ch5',
+    id: 'g2.borrow',
     weeks: 'VII–X',
     skills: [
       'math.g2.sub1000.borrowTens',
@@ -78,6 +71,16 @@ export const CHAPTERS = [
     skills: ['math.g2.calendar.days', 'math.g2.calendar.months', 'math.g2.calendar.units'],
   },
 ]
+
+// Capitolele vechi (până la 05.12.2026) → cele de acum, pentru progresul salvat cu id-urile vechi:
+// numerele și calculele până la 100 / 1000 au fost comasate, iar ch5 a primit un nume.
+export const RENAMED_CHAPTERS = {
+  'g2.ch1': 'g2.to100',
+  'g2.ch2': 'g2.to100',
+  'g2.ch3': 'g2.to1000',
+  'g2.ch4': 'g2.to1000',
+  'g2.ch5': 'g2.borrow',
+}
 
 // „Toate subiectele”: o serie care amestecă egal toate capitolele (nu e un capitol în sine).
 export const MIXED_ID = 'g2.all'

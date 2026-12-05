@@ -1,5 +1,5 @@
 // Afișează în terminal o serie de exerciții, ca s-o putem citi.
-// Folosire: npm run sample -- --chapter g2.ch4 [--seed 7] [--lang en]   (sau --chapter g2.all: toate subiectele)
+// Folosire: npm run sample -- --chapter g2.to1000 [--seed 7] [--lang en]   (sau --chapter g2.all: toate subiectele)
 import { exerciseText } from '../src/components/exerciseText.js'
 import { optionLabel } from '../src/components/optionLabel.js'
 import { buildSeries } from '../src/exercises/series.js'
@@ -12,7 +12,7 @@ const option = (name, fallback) => {
   return index >= 0 ? args[index + 1] : fallback
 }
 
-const chapterId = option('chapter', 'g2.ch1')
+const chapterId = option('chapter', 'g2.to100')
 const seed = option('seed', String(Date.now()))
 const language = option('lang', 'ro')
 
