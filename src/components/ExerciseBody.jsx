@@ -1,8 +1,9 @@
-// Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr sau problemă.
+// Afișează exercițiul: calcul, comparație, sute/zeci/unități, număr, problemă sau ceas.
 // `answerText` apare în locul gol al calculului (sau „?” dacă e gol). Când răspunsul e un număr
 // (`numeric`) și exercițiul nu are loc gol (ex. succesorul, rotunjirea, o problemă), apare un câmp
 // de răspuns sub exercițiu, ca Sof să vadă ce tastează.
 import { t } from '../i18n/index.js'
+import ClockFace from './ClockFace.jsx'
 import './ExerciseBody.css'
 
 const OPS = { '+': '+', '-': '−', '=': '=' }
@@ -79,6 +80,8 @@ function BodyContent({ body, answerText, choiceText, shake }) {
       return <p className="body-expr body-number body-number--big">{body.value}</p>
     case 'text':
       return <p className="body-text">{t(body.key, body.params)}</p>
+    case 'clock':
+      return <ClockFace h={body.h} m={body.m} label={t('body.clock')} />
     default:
       return null
   }

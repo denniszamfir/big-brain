@@ -43,6 +43,9 @@ const place = (n, which) => countNoun(n, PLACE_NOUNS[which])
 const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 
+// Intervalele din „Ce oră va fi peste…?”, după numărul de minute.
+const LATER = { 15: 'un sfert de oră', 30: 'o jumătate de oră', 60: 'o oră', 120: 'două ore' }
+
 export const ro = {
   // Interfață comună
   'ui.back': 'Înapoi',
@@ -103,6 +106,8 @@ export const ro = {
   'exercise.exitConfirm': 'Mă opresc',
   'exercise.exitCancel': 'Mai exersez',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+  'body.clock': 'Ceas cu ace',
+  'body.clockText': 'ceasul arată {time}',
 
   // Casa și cutia cu piese
   'build.progress': 'Pasul {step} din {total}',
@@ -190,9 +195,9 @@ export const ro = {
   'topic.example.g2.ch3': '347 are 3 sute, 4 zeci, 7 unități',
   'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
   'topic.example.g2.ch5': '623 − 145   ·   probleme',
+  'topic.example.g2.clock': 'Cât e ceasul?   ·   peste o jumătate de oră',
   'topic.mul': 'Înmulțirea',
   'topic.div': 'Împărțirea',
-  'topic.clock': 'Ceasul',
   'topic.money': 'Banii',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
@@ -200,12 +205,14 @@ export const ro = {
   'domain.math.g2.numbers': 'Numere',
   'domain.math.g2.addSub': 'Adunare și scădere',
   'domain.math.g2.problems': 'Probleme',
+  'domain.math.g2.measures': 'Măsurări',
   'chapter.g2.all': 'Toate subiectele',
   'chapter.g2.ch1': 'Numerele de la 0 la 100',
   'chapter.g2.ch2': 'Adunarea și scăderea de la 0 la 100',
   'chapter.g2.ch3': 'Numerele de la 100 la 1000',
   'chapter.g2.ch4': 'Adunarea și scăderea de la 100 la 1000',
   'chapter.g2.ch5': 'Scăderea cu împrumut, numărul necunoscut, probleme',
+  'chapter.g2.clock': 'Ceasul',
   'skill.math.g2.num100.form': 'Formarea numerelor până la 100',
   'skill.math.g2.num100.digits': 'Zeci și unități',
   'skill.math.g2.num100.compare': 'Compararea numerelor până la 100',
@@ -233,6 +240,8 @@ export const ro = {
   'skill.math.g2.sub1000.borrowBoth': 'Scădere cu împrumut la zeci și sute',
   'skill.math.g2.missing': 'Aflarea numărului necunoscut',
   'skill.math.g2.problems.oneOp': 'Probleme cu o operație',
+  'skill.math.g2.clock.read': 'Citirea ceasului (ore fixe, jumătăți, sferturi)',
+  'skill.math.g2.clock.later': 'Ce oră va fi peste…',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numere 0–100',
@@ -240,6 +249,7 @@ export const ro = {
   'chapter.g2.ch3.short': 'Numere până la 1000',
   'chapter.g2.ch4.short': '+ − până la 1000',
   'chapter.g2.ch5.short': 'Împrumut și probleme',
+  'chapter.g2.clock.short': 'Ceasul',
 
   // Panoul părinților
   'parents.title': 'Pentru părinți',
@@ -313,6 +323,8 @@ export const ro = {
   'prompt.orderAsc': 'Care șir este ordonat crescător?',
   'prompt.orderDesc': 'Care șir este ordonat descrescător?',
   'prompt.problem': 'Rezolvă problema',
+  'prompt.clockRead': 'Ce oră arată ceasul?',
+  'prompt.clockLater': (p) => `Ceasul arată ${p.time}. Ce oră va fi peste ${LATER[p.minutes]}?`,
 
   // Variante de răspuns cu text
   'choice.even': 'par',
@@ -377,4 +389,20 @@ export const ro = {
   'hint.problem.more': '„Cu {b} mai multe” înseamnă că aduni: {a} + {b}.',
   'hint.problem.less': '„Cu {b} mai puține” înseamnă că scazi: {a} − {b}.',
   'hint.problem.difference': 'Ca să afli cu cât e mai mult, scazi: {a} − {b}.',
+
+  // Indicii: ceasul
+  'hint.clock.hands': 'Acul mic arată ora, acul mare arată minutele.',
+  'hint.clock.m0': 'Acul mare e la 12: e ora fixă.',
+  'hint.clock.m15': 'Acul mare e la 3: a trecut un sfert de oră (15 minute).',
+  'hint.clock.m30': 'Acul mare e la 6: a trecut o jumătate de oră (30 de minute).',
+  'hint.clock.m45': 'Acul mare e la 9: au trecut trei sferturi de oră (45 de minute).',
+  'hint.clock.between': 'Acul mic e între {h} și {next}, deci ora e încă {h}.',
+  'hint.clock.later': (p) =>
+    ({
+      15: `Un sfert de oră înseamnă 15 minute: adaugă-le la ${p.time}.`,
+      30: `O jumătate de oră înseamnă 30 de minute: adaugă-le la ${p.time}.`,
+      60: 'Peste o oră, minutele rămân la fel, iar ora crește cu 1.',
+      120: 'Peste două ore, minutele rămân la fel, iar ora crește cu 2.',
+    })[p.minutes],
+  'hint.clock.afterTwelve': 'După ora 12 vine din nou ora 1.',
 }

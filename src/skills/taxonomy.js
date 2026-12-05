@@ -8,6 +8,7 @@ export const DOMAINS = [
   { id: 'math.g2.numbers', subject: 'math' },
   { id: 'math.g2.addSub', subject: 'math' },
   { id: 'math.g2.problems', subject: 'math' },
+  { id: 'math.g2.measures', subject: 'math' },
 ]
 
 export const CHAPTERS = [
@@ -63,13 +64,18 @@ export const CHAPTERS = [
       'math.g2.problems.oneOp',
     ],
   },
+  // Viață de zi cu zi: subiecte separate, fără recapitulare din capitolele de calcul.
+  { id: 'g2.clock', review: false, skills: ['math.g2.clock.read', 'math.g2.clock.later'] },
 ]
 
 // „Toate subiectele”: o serie care amestecă egal toate capitolele (nu e un capitol în sine).
 export const MIXED_ID = 'g2.all'
 export const isMixed = (chapterId) => chapterId === MIXED_ID
 
+const MEASURES = /\.(clock|money|measure|calendar)\./
+
 const domainOf = (skillId) => {
+  if (MEASURES.test(skillId)) return 'math.g2.measures'
   if (skillId.includes('.num100.') || skillId.includes('.num1000.')) return 'math.g2.numbers'
   if (skillId.includes('.problems.')) return 'math.g2.problems'
   return 'math.g2.addSub'

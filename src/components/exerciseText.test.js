@@ -11,10 +11,11 @@ describe('exercițiul pe un rând', () => {
     expect(exerciseText({ kind: 'expr', tokens: [34, 'cm', '+', 25, 'cm', '=', null, 'cm'] })).toBe('34 cm + 25 cm = ? cm')
   })
 
-  it('comparație, ordine, număr', () => {
+  it('comparație, ordine, număr, ceas', () => {
     expect(exerciseText({ kind: 'compare', left: 45, right: 54 })).toBe('45 ? 54')
     expect(exerciseText({ kind: 'places', hundreds: 3, tens: 1, units: 7 })).toBe('3 sute, 1 zece, 7 unități')
     expect(exerciseText({ kind: 'number', value: 21 })).toBe('21')
+    expect(exerciseText({ kind: 'clock', h: 3, m: 5 })).toBe('ceasul arată 3:05')
     expect(exerciseText({ kind: 'none' })).toBe('')
   })
 

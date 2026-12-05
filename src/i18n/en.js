@@ -37,6 +37,9 @@ const c = (n, noun) => countNoun(n, NOUNS[noun])
 const many = (noun) => NOUNS[noun].many
 const longDate = (at) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(at)
 
+// Intervalele din „Ce oră va fi peste…?”, după numărul de minute.
+const LATER = { 15: 'a quarter of an hour', 30: 'half an hour', 60: 'an hour', 120: 'two hours' }
+
 export const en = {
   // Interfață comună
   'ui.back': 'Back',
@@ -99,6 +102,8 @@ export const en = {
   'exercise.exitConfirm': "I'll stop",
   'exercise.exitCancel': 'Keep practising',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+  'body.clock': 'Clock with hands',
+  'body.clockText': 'the clock shows {time}',
 
   // Casa și cutia cu piese
   'build.progress': 'Step {step} of {total}',
@@ -184,9 +189,9 @@ export const en = {
   'topic.example.g2.ch3': '347 has 3 hundreds, 4 tens, 7 ones',
   'topic.example.g2.ch4': '345 + 497   ·   575 − 123',
   'topic.example.g2.ch5': '623 − 145   ·   problems',
+  'topic.example.g2.clock': 'What time is it?   ·   in half an hour',
   'topic.mul': 'Multiplication',
   'topic.div': 'Division',
-  'topic.clock': 'Telling the time',
   'topic.money': 'Money',
 
   // Materii, domenii, capitole, skill-uri (pentru panoul părinților)
@@ -194,12 +199,14 @@ export const en = {
   'domain.math.g2.numbers': 'Numbers',
   'domain.math.g2.addSub': 'Adding and subtracting',
   'domain.math.g2.problems': 'Problems',
+  'domain.math.g2.measures': 'Measures',
   'chapter.g2.all': 'All topics',
   'chapter.g2.ch1': 'Numbers from 0 to 100',
   'chapter.g2.ch2': 'Adding and subtracting from 0 to 100',
   'chapter.g2.ch3': 'Numbers from 100 to 1000',
   'chapter.g2.ch4': 'Adding and subtracting from 100 to 1000',
   'chapter.g2.ch5': 'Subtracting with exchanging, missing numbers, problems',
+  'chapter.g2.clock': 'Telling the time',
   'skill.math.g2.num100.form': 'Making numbers up to 100',
   'skill.math.g2.num100.digits': 'Tens and ones',
   'skill.math.g2.num100.compare': 'Comparing numbers up to 100',
@@ -227,6 +234,8 @@ export const en = {
   'skill.math.g2.sub1000.borrowBoth': 'Subtracting with exchanging from the tens and hundreds',
   'skill.math.g2.missing': 'Finding the missing number',
   'skill.math.g2.problems.oneOp': 'One-step word problems',
+  'skill.math.g2.clock.read': "Reading the clock (o'clock, half past, quarters)",
+  'skill.math.g2.clock.later': 'What time will it be in…',
 
   // Etichete scurte pentru axele radarului din panoul părinților
   'chapter.g2.ch1.short': 'Numbers 0–100',
@@ -234,6 +243,7 @@ export const en = {
   'chapter.g2.ch3.short': 'Numbers to 1000',
   'chapter.g2.ch4.short': '+ − to 1000',
   'chapter.g2.ch5.short': 'Exchanging, problems',
+  'chapter.g2.clock.short': 'Time',
 
   // Panoul părinților
   'parents.title': 'For parents',
@@ -306,6 +316,8 @@ export const en = {
   'prompt.orderAsc': 'Which list goes from smallest to largest?',
   'prompt.orderDesc': 'Which list goes from largest to smallest?',
   'prompt.problem': 'Solve the problem',
+  'prompt.clockRead': 'What time does the clock show?',
+  'prompt.clockLater': (p) => `The clock shows ${p.time}. What time will it be in ${LATER[p.minutes]}?`,
 
   // Variante de răspuns cu text
   'choice.even': 'even',
@@ -377,4 +389,20 @@ export const en = {
   'hint.problem.more': '“{b} more” means you add: {a} + {b}.',
   'hint.problem.less': '“{b} fewer” means you subtract: {a} − {b}.',
   'hint.problem.difference': 'To find how many more, subtract: {a} − {b}.',
+
+  // Indicii: ceasul
+  'hint.clock.hands': 'The short hand shows the hour, the long hand shows the minutes.',
+  'hint.clock.m0': "The long hand is on 12: it is exactly o'clock.",
+  'hint.clock.m15': 'The long hand is on 3: a quarter of an hour has passed (15 minutes).',
+  'hint.clock.m30': 'The long hand is on 6: half an hour has passed (30 minutes).',
+  'hint.clock.m45': 'The long hand is on 9: three quarters of an hour have passed (45 minutes).',
+  'hint.clock.between': 'The short hand is between {h} and {next}, so the hour is still {h}.',
+  'hint.clock.later': (p) =>
+    ({
+      15: `A quarter of an hour is 15 minutes: add them to ${p.time}.`,
+      30: `Half an hour is 30 minutes: add them to ${p.time}.`,
+      60: 'In an hour, the minutes stay the same and the hour goes up by 1.',
+      120: 'In two hours, the minutes stay the same and the hour goes up by 2.',
+    })[p.minutes],
+  'hint.clock.afterTwelve': "After 12 o'clock comes 1 o'clock again.",
 }

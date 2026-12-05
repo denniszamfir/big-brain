@@ -7,7 +7,7 @@ import { GENERATORS, generate } from './registry.js'
 import { createRng } from './rng.js'
 import { buildSeries } from './series.js'
 
-const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'none'])
+const BODY_KINDS = new Set(['expr', 'compare', 'places', 'number', 'text', 'clock', 'none'])
 // Fără parametri lipsă și fără acorduri greșite de tipul „1 zeci”, „1 mere” (sau „1 tens”, „1 apples”).
 const clean = (text) => {
   expect(text).not.toMatch(/undefined|NaN|\{|\}/)

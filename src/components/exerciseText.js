@@ -5,7 +5,7 @@ import { optionLabel } from './optionLabel.js'
 
 const OPS = { '+': '+', '-': '−', '=': '=' }
 
-// „47 + 38 = ?”, „45 ? 54”, „3 sute, 4 zeci, 7 unități”, „21”, textul problemei.
+// „47 + 38 = ?”, „45 ? 54”, „3 sute, 4 zeci, 7 unități”, „21”, textul problemei, „ceasul arată 3:15”.
 export function exerciseText(body) {
   switch (body.kind) {
     case 'expr':
@@ -25,6 +25,8 @@ export function exerciseText(body) {
       return String(body.value)
     case 'text':
       return t(body.key, body.params)
+    case 'clock':
+      return t('body.clockText', { time: `${body.h}:${String(body.m).padStart(2, '0')}` })
     default:
       return ''
   }
