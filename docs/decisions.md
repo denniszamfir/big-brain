@@ -15,6 +15,11 @@ termină de construit setul.
 - Serie = 20 de exerciții; un set = ~60–80 de exerciții (3–4 serii). Seturi de 600–1000 de piese.
 - Fără limită zilnică: Sof poate termina un set într-o zi dacă vrea.
 - Răspuns: tastatură fizică **sau** numpad pe ecran pentru calcule; 4 variante pentru ceas/figuri.
+  **Cifrele în orice ordine** (decizia utilizatorului, 05.12.2026, după sesiunea cu Sof): răspunsul cu
+  numere are câte o căsuță pentru fiecare cifră (S Z U, câte cifre are răspunsul), la toate
+  exercițiile cu numere. Fără nicio alegere, scrie de la stânga, ca înainte. Apăsând pe căsuța
+  unităților, scrie spre stânga (de la unități, ca pe coloane); poate apăsa oricând pe orice căsuță,
+  iar săgețile ← → mută căsuța activă. „Verifică” merge cu toate căsuțele pline.
 - Greșeală: animație blândă („încearcă din nou”) + indiciu pe ecran + încă o încercare.
   Fără „vieți”. Răspuns corect din prima = piesă strălucitoare.
 - Fără mascotă și fără personaje ilustrate. Stil gamificat inspirat **doar de Duolingo**

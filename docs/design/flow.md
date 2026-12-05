@@ -55,6 +55,8 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design-system.md`).
 
 - Numpad pe ecran **și** tastatura; 2–4 variante pentru exercițiile cu alegere.
+- Răspunsul cu numere se scrie în **căsuțe** (S Z U): de la stânga, implicit, sau de la unități, dacă
+  Sof apasă pe căsuța din dreapta; poate apăsa oricând pe orice căsuță (și săgețile ← →).
 - Greșeală: animație blândă + **indiciile apar pe rând** (prima greșeală: primul pas; a doua:
   toată rezolvarea) + încă o încercare. Fără „vieți”. **Nu treci mai departe până nu răspunzi
   corect**, deci casa se termină după exact 80 de exerciții (4 serii).

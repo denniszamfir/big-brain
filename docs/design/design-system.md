@@ -81,7 +81,7 @@ etichete `0.75rem` majuscule, cu spațiere `0.06em`. Cifrele aliniate folosesc `
 | Buton principal | `--primary`, text alb, majuscule, lat cât coloana; dezactivat = gri (`--line`) |
 | Buton indiciu | alb cu contur, becul galben; stă în stânga butonului principal |
 | Tastă numpad | 3 coloane, `0` ocupă 2 coloane, `⌫` pentru ștergere; tastatura fizică merge în paralel |
-| Câmp de răspuns | contur punctat cât e gol, contur plin `--primary` după ce are cifre |
+| Căsuțele răspunsului (`AnswerBoxes`) | câte o căsuță pe cifră, cu ordinul scris mic dedesubt (S Z U / H T O); goală = contur punctat `--line`, plină = contur plin, activă = contur `--primary` și cursor care clipește (oprit la `prefers-reduced-motion`); se pot apăsa |
 | Panou feedback | urcă de jos peste butoane; „Corect” (verde) sau „Mai încearcă” (portocaliu, cu indiciu) |
 | Bara seriei | 20 de exerciții, gradient `--primary` → `--secondary`, eticheta „N la rând” deasupra |
 | Progresul setului | „Exercițiul 34 din 80”, bară `--accent`, „Pasul 116 din 272” |
