@@ -5,9 +5,8 @@
 import { render, t } from '../i18n/index.js'
 import ClockFace from './ClockFace.jsx'
 import MoneyPile from './MoneyPile.jsx'
+import { isOp, opText } from './ops.js'
 import './ExerciseBody.css'
-
-const OPS = { '+': '+', '-': '−', '=': '=' }
 
 function Slot({ text, shake }) {
   return (
@@ -18,8 +17,8 @@ function Slot({ text, shake }) {
   )
 }
 
-// Numerele, semnele (+ − =) și unitățile de măsură („cm”, „kg”) arată diferit.
-const isUnit = (token) => typeof token === 'string' && !OPS[token]
+// Numerele, semnele (+ − × : =) și unitățile de măsură („cm”, „kg”) arată diferit.
+const isUnit = (token) => typeof token === 'string' && !isOp(token)
 const tokenClass = (token) => (typeof token === 'number' ? 'body-number' : isUnit(token) ? 'body-unit' : 'body-op')
 
 // O unitate stă lipită de ce e înaintea ei („34 cm”, „? kg”), ca rândul să nu se rupă între ele.
@@ -56,7 +55,7 @@ function BodyContent({ body, answerText, choiceText, shake }) {
           <Slot key={i} text={answerText} shake={shake} />
         ) : (
           <span key={i} className={tokenClass(token)}>
-            {OPS[token] ?? token}
+            {isOp(token) ? opText(token) : token}
           </span>
         )
       return (

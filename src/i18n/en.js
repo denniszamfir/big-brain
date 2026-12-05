@@ -150,6 +150,8 @@ export const en = {
   'exercise.exitConfirm': "I'll stop",
   'exercise.exitCancel': 'Keep practising',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+  // Semnul împărțirii în calcule (components/ops.js).
+  'op.divide': '÷',
   'body.clock': 'Clock with hands',
   'body.clockText': 'the clock shows {time}',
   'body.money': 'Money on the table',

@@ -1,16 +1,15 @@
 // Un exercițiu salvat, scris pe un singur rând (pentru greșelile din panoul părinților).
 // ExerciseBody desenează același exercițiu mare, pentru ecranul de exerciții.
 import { render, t } from '../i18n/index.js'
+import { isOp, opText } from './ops.js'
 import { optionLabel } from './optionLabel.js'
-
-const OPS = { '+': '+', '-': '−', '=': '=' }
 
 // „47 + 38 = ?”, „45 ? 54”, „3 sute, 4 zeci, 7 unități”, „21”, textul problemei, „ceasul arată 3:15”,
 // „50 de lei + 1 leu”.
 export function exerciseText(body) {
   switch (body.kind) {
     case 'expr':
-      return body.tokens.map((token) => (token === null ? '?' : (OPS[token] ?? String(token)))).join(' ')
+      return body.tokens.map((token) => (token === null ? '?' : isOp(token) ? opText(token) : String(token))).join(' ')
     case 'compare':
       return `${body.left} ? ${body.right}`
     case 'places':

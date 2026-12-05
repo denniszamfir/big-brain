@@ -154,6 +154,8 @@ export const ro = {
   'exercise.exitConfirm': 'Mă opresc',
   'exercise.exitCancel': 'Mai exersez',
   'body.place': (p) => countNoun(p.n, PLACE_NOUNS[p.which]),
+  // Semnul împărțirii în calcule (components/ops.js).
+  'op.divide': ':',
   'body.clock': 'Ceas cu ace',
   'body.clockText': 'ceasul arată {time}',
   'body.money': 'Banii de pe masă',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { generate } from '../exercises/registry.js'
 import { createRng } from '../exercises/rng.js'
+import { setLanguage } from '../i18n/index.js'
 import { SKILLS } from '../skills/taxonomy.js'
 import { answerText, correctText, describeMistake, exerciseText } from './exerciseText.js'
 
@@ -9,6 +10,11 @@ describe('exercițiul pe un rând', () => {
     expect(exerciseText({ kind: 'expr', tokens: [47, '+', 38, '=', null] })).toBe('47 + 38 = ?')
     expect(exerciseText({ kind: 'expr', tokens: [63, '-', null, '=', 46] })).toBe('63 − ? = 46')
     expect(exerciseText({ kind: 'expr', tokens: [34, 'cm', '+', 25, 'cm', '=', null, 'cm'] })).toBe('34 cm + 25 cm = ? cm')
+    expect(exerciseText({ kind: 'expr', tokens: [7, '*', 8, '=', null] })).toBe('7 × 8 = ?')
+    expect(exerciseText({ kind: 'expr', tokens: [56, '/', 8, '=', null] })).toBe('56 : 8 = ?')
+    setLanguage('en')
+    expect(exerciseText({ kind: 'expr', tokens: [56, '/', 8, '=', null] })).toBe('56 ÷ 8 = ?')
+    setLanguage('ro')
   })
 
   it('comparație, ordine, număr, ceas, bani', () => {
