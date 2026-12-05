@@ -16,13 +16,12 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 | Nume pentru personajele-surpriză | #24 | 05.12.2026 |
 | Istoricul pe zile în panoul pentru părinți | #26 | 05.12.2026 |
 | Viață de zi cu zi: ceasul, banii, măsurătorile, calendarul | #28 | 05.12.2026 |
+| Înmulțirea, împărțirea și capitolele de calcul comasate | #30 | 05.12.2026 |
 
 ## Urmează (de la cel mai mic la cel mai mare)
 
 | Feature | Scor | Pe scurt |
 |---|---|---|
-| Înmulțirea | 3 | Tabla înmulțirii până la 10 × 10, ca adunare repetată (3 × 4 = 4 + 4 + 4), factorul necunoscut, probleme. Ca la adunare: generatoare, texte, teste. Rămâne cu lacăt până o face Sof la școală. |
-| Împărțirea | 3 | După înmulțire: tabla împărțirii, legătura cu înmulțirea (12 : 3 = 4, pentru că 3 × 4 = 12), probleme. Tot cu lacăt până la școală. |
 | Cifrele de la unități | 4 | Din sesiunea cu Sof: la calcule voia să scrie întâi unitățile, nu sutele (ca la calculul pe coloane). |
 | Dark mode | 4 | Culorile stau aproape toate în `tokens.css`, deci e mai ales o paletă nouă, de noapte, cu contrastul verificat; plus scena 3D (își citește culorile din tokeni), banii și ceasul. Diploma rămâne deschisă la print. De decis: urmează setarea calculatorului sau are buton. |
 | Sesiuni mai scurte | ? | Din sesiunea cu Sof: 80 de exerciții au durat o oră și jumătate; vrem cam jumătate. Întâi o sesiune de idei despre cum arată o sesiune de exerciții, apoi scorul. |
@@ -36,8 +35,7 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 
 ## Puse deoparte
 
-- Nimic acum. Înmulțirea și împărțirea au trecut la „Urmează”, dar în aplicație rămân cu lacăt până
-  le face Sof la școală (decizia utilizatorului, 30.11.2026).
+- Nimic acum.
 
 ## Idei de proces (pentru noi, nu pentru Sof)
 
