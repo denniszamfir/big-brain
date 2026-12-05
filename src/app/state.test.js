@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { defaultProgress, setProgressOf } from '../storage/progress.js'
 import { currentExercise } from './session.js'
-import { initialState, reducer } from './state.js'
+import { cleanName, initialState, reducer } from './state.js'
 
 const fresh = () => initialState(defaultProgress())
 const run = (state, ...actions) => actions.reduce(reducer, state)
@@ -39,6 +39,49 @@ function answerWrong(state, at = 5000) {
   const actions = [...answer, { type: 'check', at }, { type: 'retry', at }]
   return run(state, ...actions.map((action) => ({ type: 'session', action })))
 }
+
+describe('numele surprizelor', () => {
+  // Seria 1 terminată cu tasta „=”: apare surpriza (femeia).
+  const atSurprise = () => {
+    let state = complete()
+    for (let i = 0; i < 20; i++) state = reducer(state, { type: 'session', action: { type: 'skip' } })
+    return state
+  }
+  const names = (state) => house(state).surpriseNames
+
+  it('cleanName: fără spații la capete sau duble, cel mult 20 de caractere', () => {
+    expect(cleanName('  Ana  ')).toBe('Ana')
+    expect(cleanName('Ana   Maria')).toBe('Ana Maria')
+    expect(cleanName('   ')).toBe('')
+    expect(cleanName(undefined)).toBe('')
+    expect(cleanName('Abcdefghijklmnopqrstuvwxyz')).toBe('Abcdefghijklmnopqrst')
+    expect(cleanName('Abcdefghijklmnopqrs tuv')).toBe('Abcdefghijklmnopqrs')
+  })
+
+  it('numele se salvează pentru surpriza abia câștigată', () => {
+    const state = atSurprise()
+    expect(state.screen).toBe('surprise')
+    const named = reducer(state, { type: 'nameSurprise', name: '  Ana  ' })
+    expect(names(named)).toEqual({ woman: 'Ana' })
+  })
+
+  it('un nume gol nu se salvează, iar un nume dat nu se mai schimbă', () => {
+    const state = atSurprise()
+    expect(reducer(state, { type: 'nameSurprise', name: '   ' })).toBe(state)
+    const named = reducer(state, { type: 'nameSurprise', name: 'Ana' })
+    expect(reducer(named, { type: 'nameSurprise', name: 'Maria' })).toBe(named)
+  })
+
+  it('fără surpriză abia câștigată, numele e ignorat', () => {
+    const state = complete()
+    expect(reducer(state, { type: 'nameSurprise', name: 'Ana' })).toBe(state)
+  })
+
+  it('„Construiește-o din nou” golește numele, ca Sof să aleagă altele', () => {
+    const named = reducer(atSurprise(), { type: 'nameSurprise', name: 'Ana' })
+    expect(names(reducer(named, { type: 'rebuildSet' }))).toEqual({})
+  })
+})
 
 describe('greșelile concrete (pentru panoul părinților)', () => {
   it('un răspuns greșit salvează exercițiul și ce a tastat Sof', () => {

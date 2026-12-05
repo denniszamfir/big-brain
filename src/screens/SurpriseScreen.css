@@ -43,6 +43,45 @@
   z-index: 6; /* deasupra confetti-ului */
 }
 
+/* Numele surprizei: întrebarea, câmpul mare și butonul, pe fundalul întunecat. */
+.surprise__name {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  width: min(420px, 100%);
+}
+
+.surprise__name-label {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.5rem;
+}
+
+.surprise__name-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 3px solid var(--night-muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.surprise__name-input::placeholder {
+  color: var(--muted);
+}
+
+.surprise__name-input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
 .surprise__sound {
   position: absolute;
   top: var(--space-4);

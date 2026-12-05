@@ -144,6 +144,8 @@ Decizii luate:
 - **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
 - **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
   bărbatul → casa completă.
+  Sof dă un nume fiecărei surprize înainte s-o pună în casă (obligatoriu, cel mult 20 de caractere,
+  nu se schimbă, apare doar pe ecranul surprizei; nume noi la „Construiește-o din nou”; 05.12.2026).
 - **Limba** (decizia utilizatorului, 30.11.2026): română și engleză britanică, cu tot cu exercițiile.
   Link discret „English” / „Română” jos, pe Clasa și Continuă. Un vizitator nou pornește în limba
   browserului (română doar dacă browserul o are); progresul salvat înainte de engleză rămâne în română.

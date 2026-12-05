@@ -11,11 +11,12 @@ export function countNoun(n, noun) {
   return `${n} ${needsDe ? 'de ' : ''}${noun.many}`
 }
 
-// Surprizele setului: numele afișat și pronumele din „Pune-o / Pune-l în casă”.
+// Surprizele setului: numele afișat, pronumele din „Pune-o / Pune-l în casă” și din
+// „Cum o / îl cheamă?”.
 const SURPRISES = {
-  woman: { name: 'Femeia', pronoun: 'o' },
-  parrot: { name: 'Papagalul', pronoun: 'l' },
-  man: { name: 'Bărbatul', pronoun: 'l' },
+  woman: { name: 'Femeia', pronoun: 'o', ask: 'o' },
+  parrot: { name: 'Papagalul', pronoun: 'l', ask: 'îl' },
+  man: { name: 'Bărbatul', pronoun: 'l', ask: 'îl' },
 }
 
 // Doar substantive cu plural la care „câte” e corect (neutre și feminine).
@@ -119,6 +120,9 @@ export const ro = {
   'surprise.place': (p) => `Pune-${SURPRISES[p.id].pronoun} în casă`,
   'surprise.continue': 'Continuă',
   'surprise.stage': (p) => `${SURPRISES[p.id].name}, în 3D`,
+  'surprise.nameQuestion': (p) => `Cum ${SURPRISES[p.id].ask} cheamă?`,
+  'surprise.namePlaceholder': 'Scrie un nume',
+  'surprise.movingIn': '{name} se mută în casă!',
 
   // ⑥ Rezumatul seriei (titlul depinde de cât a rezolvat din prima; mereu încurajator)
   'summary.title.perfect': 'Perfect!',

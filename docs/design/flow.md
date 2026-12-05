@@ -72,6 +72,10 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
 - Full screen, fundal întunecat, **confetti**, animație fină.
 - Surpriza **în 3D, rotindu-se**: seria 1 femeia, seria 2 papagalul, seria 3 bărbatul.
 - Mesaj: „Ai deblocat: Papagalul!” + sunet de sclipici.
+- **Numele:** sub surpriză, „Cum o / îl cheamă?” și un câmp de text (cel mult 20 de caractere).
+  Butonul de mai jos merge **doar după ce e scris un nume**; numele nu se mai schimbă. Apoi titlul
+  devine „Ana se mută în casă!”. Numele apare doar aici. La „Construiește-o din nou”, Sof alege
+  nume noi. Dacă pagina se închide înainte de nume, surpriza rămâne fără nume.
 - Butonul **„Pune-o / Pune-l în casă”**: surpriza zboară la locul ei pe model; dacă acolo încă
   nu e construit, stă pe cea mai înaltă piesă de sub locul ei (sau pe sol) și urcă singură când
   casa crește. Apoi **„Continuă”** → ⑥.
