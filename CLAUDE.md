@@ -29,8 +29,19 @@ Fără reclame, fără monetizare, fără clasamente. Site-ul e public (link de 
 - `main` trebuie să funcționeze mereu. Nu lucrăm direct pe `main`.
 - Un branch per feature, cu prefix: `feat/…`, `fix/…`, `docs/…`, `chore/…`, `spike/…`.
 - Mesaje de commit clare, în română, la imperativ sau descriptiv („Adaugă generatorul de adunări”).
-- După commit: push pe GitHub. Branch-ul ajunge în `main` prin merge (de preferat prin pull request).
 - Repository: `github.com/denniszamfir/big-brain` (public).
+- **Regula pe `main`** (GitHub): merge doar prin pull request cu verificarea CI `check` verde și cu
+  branch-ul la zi cu `main`. Branch-ul de pe GitHub se șterge singur după merge.
+
+Fluxul unui feature (decizia utilizatorului, 05.12.2026):
+1. Feature mare → întrebări de produs + plan mode; apoi branch nou din `main` actualizat.
+2. Cod + teste; înainte de commit: `npm test`, `npm run lint`, `npm run build`, plus verificare
+   în browser dacă se vede pe ecran.
+3. Un singur buton **„Commit, push și PR”**: commit-urile (câte o idee fiecare), push, pull request
+   cu **auto-merge** și Auto-fix pornite. PR-ul face merge singur când CI-ul trece.
+4. După merge: `main` local la zi, branch-ul local șters, verificarea deploy-ului pe GitHub Pages.
+   Testele nu se mai rulează din nou după merge: CI-ul le-a rulat deja pe exact același cod.
+5. `docs/roadmap.md` se actualizează când un feature e gata sau e cerut unul nou.
 
 ## Tech stack și comenzi
 
@@ -165,6 +176,7 @@ versiune de telefon.
 - `docs/design/duolingo-patterns.md`: tiparele de UI preluate din Duolingo, adaptate pentru web.
 - `docs/design/design-system.md`: culori, fonturi, componente, sunete. Sursa de adevăr pentru UI.
 - `docs/design/flow.md`: ecranele în ordine și ce urmează după fiecare (PR A–D).
+- `docs/roadmap.md`: feature-urile gata, cele care urmează (cu scor de mărime) și cele puse deoparte.
 
 ## Constrângeri
 
