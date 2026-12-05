@@ -1,0 +1,79 @@
+/* Căsuțele răspunsului: câte una pe cifră, cu ordinul (S Z U) scris mic dedesubt. */
+.answer-boxes {
+  display: inline-flex;
+  gap: 0.12em;
+  vertical-align: middle;
+}
+
+.answer-boxes--shake {
+  animation: slot-shake 320ms ease;
+}
+
+.answer-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.35em;
+  padding: 0;
+  border: 4px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--primary);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--pop-ms) ease;
+}
+
+.answer-box:disabled {
+  cursor: default;
+}
+
+.answer-box--filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+/* Căsuța în care intră cifra următoare: contur violet și un cursor care clipește. */
+.answer-box--active {
+  border-style: solid;
+  border-color: var(--primary);
+}
+
+.answer-box--active:not(.answer-box--filled)::after {
+  content: '';
+  width: 0.08em;
+  height: 0.75em;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  animation: answer-caret 1s steps(1) infinite;
+}
+
+.answer-box__digit:empty {
+  display: none;
+}
+
+.answer-box__place {
+  position: absolute;
+  bottom: -1.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+@keyframes answer-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-box--active:not(.answer-box--filled)::after {
+    animation: none;
+  }
+}

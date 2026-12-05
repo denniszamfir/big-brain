@@ -1,6 +1,6 @@
 // ④ Exerciții: în stânga exercițiul, în dreapta casa (docs/design/flow.md).
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { currentExercise, hasAnswer, seriesExercises, typedAnswer } from '../app/session.js'
+import { answerBoxes, currentExercise, hasAnswer, seriesExercises } from '../app/session.js'
 import { stepsForSolved } from '../build/steps.js'
 import { getSet } from '../catalog/catalog.js'
 import BrickButton from '../components/BrickButton.jsx'
@@ -58,7 +58,7 @@ export default function ExerciseScreen({ state, dispatch }) {
     sounds.build(steps(builtForSounds) - steps(previous))
   }, [builtForSounds, regularStepCount, setForSounds])
 
-  // Tastatura: cifre, Backspace, Enter, 1–4 pentru variante, Esc pentru ieșire.
+  // Tastatura: cifre, Backspace, săgețile ← → (căsuța activă), Enter, 1–4 pentru variante, Esc pentru ieșire.
   useEffect(() => {
     if (!session || confirmExit) return undefined
     const send = (action) => dispatch({ type: 'session', action: { ...action, at: Date.now() } })
@@ -90,6 +90,9 @@ export default function ExerciseScreen({ state, dispatch }) {
         } else if (e.key === 'Backspace') {
           send({ type: 'erase' })
           flash('⌫')
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault()
+          send({ type: 'move', delta: e.key === 'ArrowLeft' ? -1 : 1 })
         }
       } else if (/^[1-9]$/.test(e.key)) {
         send({ type: 'choose', index: Number(e.key) - 1 })
@@ -157,10 +160,17 @@ export default function ExerciseScreen({ state, dispatch }) {
         <div className="exercise__body" key={`${session.index}-${session.attempts}`}>
           <ExerciseBody
             body={exercise.body}
-            answerText={isNumber ? typedAnswer(session) : ''}
+            answer={
+              isNumber
+                ? {
+                    ...answerBoxes(session),
+                    active: session.phase === 'answering',
+                    onSelect: session.phase === 'correct' ? null : (index) => send({ type: 'select', index }),
+                  }
+                : null
+            }
             choiceText={choiceText}
             shake={session.phase === 'wrong'}
-            numeric={isNumber}
           />
         </div>
 
