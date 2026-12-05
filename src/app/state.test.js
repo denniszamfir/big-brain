@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { dayKey } from '../skills/history.js'
 import { defaultProgress, setProgressOf } from '../storage/progress.js'
 import { currentExercise } from './session.js'
 import { cleanName, initialState, reducer } from './state.js'
@@ -423,6 +424,7 @@ describe('flow-ul de alegere', () => {
     const reset = reducer(played, { type: 'resetAnalytics' })
     expect(reset.progress.skills).toEqual({})
     expect(reset.progress.mistakes).toEqual({})
+    expect(reset.progress.days).toEqual({})
     expect(reset.progress.sets).toEqual(played.progress.sets)
     expect(reset.progress.currentSeries).toEqual(played.progress.currentSeries)
     expect(reset.screen).toBe(played.screen)
@@ -439,5 +441,50 @@ describe('flow-ul de alegere', () => {
     const state = fresh()
     expect(reducer(state, { type: 'nimic' })).toBe(state)
     expect(reducer(state, { type: 'goTo', screen: 'nimic' })).toBe(state)
+  })
+})
+
+describe('istoricul pe zile', () => {
+  const local = (d, h, min = 0) => new Date(2026, 11, d, h, min).getTime()
+  // Rezolvă corect exercițiul curent, cu toate acțiunile la momentul `at`.
+  function solveAt(state, at) {
+    const ex = currentExercise(state.progress.currentSeries)
+    const answer =
+      ex.answer.kind === 'number'
+        ? [...String(ex.answer.value)].map((digit) => ({ type: 'type', digit, at }))
+        : [{ type: 'choose', index: ex.answer.correct, at }]
+    const actions = [...answer, { type: 'check', at }, { type: 'next', at }]
+    return run(state, ...actions.map((action) => ({ type: 'session', action })))
+  }
+
+  it('un exercițiu rezolvat din prima intră la ziua lui, cu timpul de lucru', () => {
+    const at = local(5, 10)
+    const state = solveAt(complete(), at)
+    const day = state.progress.days[dayKey(at)]
+    expect(day).toMatchObject({ solved: 1, firstTry: 1 })
+    expect(day.activeMs).toBeGreaterThan(0)
+    expect(Object.keys(state.progress.days)).toEqual([dayKey(at)])
+  })
+
+  it('după o greșeală, exercițiul se numără, dar nu din prima', () => {
+    const at = local(5, 10)
+    const state = solveAt(answerWrong(complete(), at), at + 3000)
+    expect(state.progress.days[dayKey(at)]).toMatchObject({ solved: 1, firstTry: 0 })
+  })
+
+  it('exercițiile de după miezul nopții intră în ziua următoare', () => {
+    const state = solveAt(solveAt(complete(), local(5, 23, 59)), local(6, 0, 1))
+    expect(state.progress.days[dayKey(local(5, 12))]).toMatchObject({ solved: 1 })
+    expect(state.progress.days[dayKey(local(6, 12))]).toMatchObject({ solved: 1, firstTry: 1, activeMs: 2 * 60 * 1000 })
+  })
+
+  it('exercițiile sărite cu tasta „=” nu intră, nici cu timpul lor', () => {
+    const skipped = run(complete(), ...[1, 2, 3].map((i) => ({ type: 'session', action: { type: 'skip', at: local(5, 10, i) } })))
+    expect(house(skipped).exercisesDone).toBe(3)
+    expect(skipped.progress.days).toEqual({})
+  })
+
+  it('acțiunile fără moment (date vechi) nu scriu nimic în istoric', () => {
+    expect(solve(complete()).progress.days).toEqual({})
   })
 })

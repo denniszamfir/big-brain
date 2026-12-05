@@ -117,10 +117,12 @@ de unde ai venit. Apar **doar subiectele deblocate**. Calculele sunt în `src/sk
 - De sus în jos: data și **scorul general**; 4 carduri (exerciții rezolvate, din prima, timp de
   lucru, case terminate); **matricea**: barele pe domenii și **radarul cu 5 axe** (câte una pe
   capitol, linii drepte, procentul scris la fiecare axă, bulă la hover); **Merge bine / De exersat**
-  (câte 3 skill-uri); **Progres în timp** cu lacăt („În curând”: nu salvăm încă istoric pe zile);
+  (câte 3 skill-uri); **Progres în timp**: ultimele 14 zile din calendar, două grafice pe aceleași
+  zile (bare = exerciții rezolvate, linie = % din prima, de la 5 exerciții pe zi), zilele libere
+  rămân goale, bulă la hover / focus; istoricul se adună de la 05.12.2026, fără exercițiile sărite cu „=”;
   **toate skill-urile** pe capitole, cu **ultimele 5 greșeli** (cerința, exercițiul, ce a răspuns
   Sof, răspunsul corect, data).
-- Jos, **Resetează statisticile** (cu confirmare): șterge scorurile pe skill-uri și greșelile;
+- Jos, **Resetează statisticile** (cu confirmare): șterge scorurile pe skill-uri, greșelile și istoricul pe zile;
   casa, piesele, surprizele, timpul și casele terminate rămân.
 
 ## Ordinea de construire (PR-uri)

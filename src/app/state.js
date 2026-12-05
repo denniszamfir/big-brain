@@ -1,6 +1,7 @@
 // Starea aplicației: progresul salvat + ecranul curent. Reducer pur, ușor de testat.
 import { getSet, getTopic, isAvailableGrade } from '../catalog/catalog.js'
 import { LANGUAGES } from '../i18n/index.js'
+import { recordDay } from '../skills/history.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
 import { currentExercise, newSession, sessionReducer } from './session.js'
 
@@ -141,20 +142,30 @@ function applySession(state, sessionAction) {
   const after = sessionReducer(before, sessionAction)
   if (after === before) return state
 
+  const at = sessionAction.at
   let progress = { ...state.progress, currentSeries: after }
+  // Timpul de lucru adăugat de acțiune intră la ziua ei (istoricul pe zile); tasta „=” nu contează.
+  const addedMs = (after.activeMs ?? 0) - (before.activeMs ?? 0)
+  if (addedMs > 0 && sessionAction.type !== 'skip') progress = { ...progress, days: recordDay(progress.days, at, { activeMs: addedMs }) }
   // Un răspuns verificat și greșit: îl ținem minte, ca părintele să vadă ce a greșit Sof.
   if (after.phase === 'wrong' && after.attempts > before.attempts) {
     const exercise = currentExercise(before)
     const given = exercise.answer.kind === 'number' ? before.input : before.choice
-    progress = { ...progress, mistakes: recordMistake(progress.mistakes, exercise, given, sessionAction.at ?? null) }
+    progress = { ...progress, mistakes: recordMistake(progress.mistakes, exercise, given, at ?? null) }
   }
   // Un exercițiu nou rezolvat (răspuns corect sau sărit în modul de test) adaugă un rezultat.
   if (after.results.length > before.results.length) {
     const total = getSet(after.setId).exercises
     const result = after.results.at(-1)
     progress = updateSet(progress, after.setId, (p) => ({ exercisesDone: Math.min(total, p.exercisesDone + 1) }))
-    // Exercițiile sărite nu intră în statisticile pe skill-uri (pentru panoul părinților).
-    if (!result.skipped) progress = { ...progress, skills: recordSkill(progress.skills, result) }
+    // Exercițiile sărite nu intră în statisticile pe skill-uri și nici în istoricul pe zile.
+    if (!result.skipped) {
+      progress = {
+        ...progress,
+        skills: recordSkill(progress.skills, result),
+        days: recordDay(progress.days, at, { solved: 1, firstTry: result.firstTry ? 1 : 0 }),
+      }
+    }
   }
   if (after.phase === 'done') return finishSeries(state, progress, after)
   return { ...state, progress }
@@ -279,10 +290,10 @@ export function reducer(state, action) {
     case 'nameSurprise':
       return nameSurprise(state, action.name)
 
-    // Panoul părinților: statisticile pe skill-uri și greșelile pornesc de la zero.
+    // Panoul părinților: statisticile pe skill-uri, greșelile și istoricul pe zile pornesc de la zero.
     // Casa (piese, surprize, timp, case terminate) nu se atinge.
     case 'resetAnalytics':
-      return { ...state, progress: { ...state.progress, skills: {}, mistakes: {} } }
+      return { ...state, progress: { ...state.progress, skills: {}, mistakes: {}, days: {} } }
 
     case 'setLanguage': {
       if (!LANGUAGES.includes(action.language)) return state

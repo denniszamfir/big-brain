@@ -1,16 +1,18 @@
 // Panoul părinților („Progresul lui Sof”): scorul general, cardurile, matricea (bare pe domenii +
 // radar pe capitole), ce merge bine / ce e de exersat și toate skill-urile cu ultimele greșeli.
 // Apar doar subiectele deblocate (calculele din skills/scores.js). Fără PIN, pe același laptop.
-// Jos, „Resetează statisticile” (cu confirmare) șterge scorurile pe skill-uri și greșelile, nu casa.
+// „Progres în timp”: ultimele 14 zile (skills/history.js), bare cu exerciții și linie cu % din prima.
+// Jos, „Resetează statisticile” (cu confirmare) șterge scorurile, greșelile și istoricul, nu casa.
 import { useState } from 'react'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
+import DailyChart from '../components/DailyChart.jsx'
 import DomainBars from '../components/DomainBars.jsx'
-import PickCard from '../components/PickCard.jsx'
 import RadarChart from '../components/RadarChart.jsx'
 import SkillRow from '../components/SkillRow.jsx'
 import StatCard from '../components/StatCard.jsx'
 import TopBar from '../components/TopBar.jsx'
 import { t } from '../i18n/index.js'
+import { lastDays } from '../skills/history.js'
 import { chapterScores, domainScores, parentStats, skillScores, strongAndWeak, visibleChapters } from '../skills/scores.js'
 import './Screen.css'
 import './ParentsScreen.css'
@@ -117,7 +119,13 @@ export default function ParentsScreen({ state, dispatch }) {
         />
       </div>
 
-      <PickCard locked className="parents__locked" title={t('parents.timeline.title')} subtitle={t('parents.timeline.text')} />
+      <section className="parents__panel">
+        <div>
+          <h3 className="parents__panel-title">{t('parents.timeline.title')}</h3>
+          <p className="parents__subtitle">{t('parents.timeline.text')}</p>
+        </div>
+        <DailyChart days={lastDays(progress.days, openedAt)} />
+      </section>
 
       <section className="parents__panel">
         <h3 className="parents__panel-title">{t('parents.skills.title')}</h3>

@@ -258,7 +258,20 @@ export const ro = {
   'parents.radar.label': 'Scorul din prima pe capitole',
   'parents.radar.empty': 'Radarul se umple după câteva serii.',
   'parents.timeline.title': 'Progres în timp',
-  'parents.timeline.text': 'Exercițiile și scorul, zi de zi.',
+  'parents.timeline.text': 'Ultimele 14 zile: câte exerciții a rezolvat și cât de multe din prima.',
+  'parents.timeline.label': 'Exercițiile rezolvate și scorul din prima, în ultimele 14 zile',
+  'parents.timeline.empty': 'Istoricul pornește de acum: apare după primele exerciții.',
+  'parents.timeline.solved': 'Exerciții rezolvate',
+  'parents.timeline.firstTry': 'Din prima',
+  'parents.timeline.day': 'Ziua',
+  'parents.timeline.today': 'azi',
+  'parents.timeline.weekday': (p) =>
+    new Intl.DateTimeFormat('ro-RO', { weekday: 'short' }).format(p.at).replace('.', ''),
+  'parents.timeline.date': (p) =>
+    new Intl.DateTimeFormat('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' }).format(p.at),
+  'parents.timeline.percent': '{n}% din prima',
+  'parents.timeline.noPercent': 'Procentul apare de la 5 exerciții',
+  'parents.timeline.none': 'Niciun exercițiu',
   'parents.strong.title': 'Merge bine',
   'parents.weak.title': 'De exersat',
   'parents.lists.empty': 'Apare după cel puțin 5 exerciții la un skill.',
@@ -280,7 +293,7 @@ export const ro = {
   'parents.reset': 'Resetează statisticile',
   'parents.resetTitle': 'Resetezi statisticile?',
   'parents.resetText':
-    'Scorurile pe skill-uri și greșelile salvate se șterg, iar panoul pornește de la zero. Casa, piesele și surprizele rămân.',
+    'Scorurile pe skill-uri, greșelile salvate și istoricul pe zile se șterg, iar panoul pornește de la zero. Casa, piesele și surprizele rămân.',
   'parents.resetConfirm': 'Da, resetează',
   'parents.resetCancel': 'Nu acum',
 

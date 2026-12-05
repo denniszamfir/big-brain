@@ -36,6 +36,7 @@ describe('progresul', () => {
     expect(progress.selection).toEqual({ grade: 2, setId: null, chapterId: null })
     expect(progress.settings.sound).toBe(true)
     expect(progress.mistakes).toEqual({})
+    expect(progress.days).toEqual({})
   })
 
   it('limba: un vizitator nou urmează browserul (null); progresul vechi, fără limbă, rămâne în română', () => {

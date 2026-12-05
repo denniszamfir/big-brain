@@ -111,8 +111,10 @@
   font-weight: 700;
 }
 
-.parents__locked {
-  padding: var(--space-4) var(--space-5);
+.parents__subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .parents__chapter {

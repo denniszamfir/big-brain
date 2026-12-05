@@ -1,0 +1,133 @@
+/* „Progres în timp”: barele în indigo, linia în pepene (verificate pentru daltonism și contrast),
+   grila fină și discretă, textul doar în culorile de text. */
+.daily {
+  position: relative;
+  margin: 0;
+}
+
+.daily__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.daily__title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--muted);
+}
+
+.daily__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.daily__tick {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily__cursor {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.daily__bar {
+  fill: var(--primary);
+  transition: fill var(--pop-ms) var(--ease-out);
+}
+
+.daily__bar--active {
+  fill: var(--primary-dark);
+}
+
+.daily__line {
+  stroke: var(--secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.daily__dot {
+  fill: var(--secondary);
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r var(--pop-ms) var(--ease-out);
+}
+
+.daily__day {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily__day--today {
+  fill: var(--primary-dark);
+}
+
+.daily__weekday {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+.daily__hit {
+  fill: transparent;
+  outline: none;
+}
+
+.daily__hit:focus-visible {
+  stroke: var(--secondary);
+  stroke-width: 3;
+}
+
+/* Bula: cifra întâi (mare), apoi procentul și data. */
+.daily__tooltip {
+  position: absolute;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--on-primary);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - var(--space-2)));
+}
+
+.daily__tooltip--start {
+  transform: translate(-12%, calc(-100% - var(--space-2)));
+}
+
+.daily__tooltip--end {
+  transform: translate(-88%, calc(-100% - var(--space-2)));
+}
+
+.daily__tooltip-value {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.daily__tooltip-percent {
+  font-weight: 800;
+}
+
+.daily__tooltip-date {
+  color: var(--night-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.daily__empty {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}

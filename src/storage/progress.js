@@ -17,6 +17,9 @@ export function defaultProgress() {
     // ultimele greșeli per skill (cele mai noi primele), pentru panoul părinților:
     // { [skillId]: [{ prompt, body, answer, given, at }] }
     mistakes: {},
+    // istoricul pe zile (skills/history.js): { '2026-12-05': { solved, firstTry, activeMs } };
+    // se adună doar de când există (progresul vechi pornește fără zile)
+    days: {},
   }
 }
 
@@ -60,6 +63,7 @@ export function loadProgress(storage = globalThis.localStorage) {
       currentSeries: saved.currentSeries ?? null,
       skills: { ...saved.skills },
       mistakes: { ...saved.mistakes },
+      days: { ...saved.days },
     }
   } catch {
     return fresh
