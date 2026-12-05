@@ -15,14 +15,16 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 | „Înapoi” pe Continuă, „Resetează statisticile” în panou | #23 | 01.12.2026 |
 | Nume pentru personajele-surpriză | #24 | 05.12.2026 |
 | Istoricul pe zile în panoul pentru părinți | #26 | 05.12.2026 |
+| Viață de zi cu zi: ceasul, banii, măsurătorile, calendarul | #28 | 05.12.2026 |
 
 ## Urmează (de la cel mai mic la cel mai mare)
 
 | Feature | Scor | Pe scurt |
 |---|---|---|
+| Cifrele de la unități | 4 | Din sesiunea cu Sof: la calcule voia să scrie întâi unitățile, nu sutele (ca la calculul pe coloane). |
+| Sesiuni mai scurte | ? | Din sesiunea cu Sof: 80 de exerciții au durat o oră și jumătate; vrem cam jumătate. Întâi o sesiune de idei despre cum arată o sesiune de exerciții, apoi scorul. |
 | Mai multe seturi | 5 | Model LDraw bun, surprizele ascunse după nume, reglarea camerei. |
 | Versiune de telefon | 6 | Alt layout, atingere, performanța 3D pe telefon. |
-| Viață de zi cu zi | 6 | Ceas, bani, măsurători, calendar. |
 | Subiecte Comper | 7 | Exerciții fixe din PDF-uri, cu figuri. |
 | Engleză (materie) | 7 | Vocabular cu imagini sau sunet (interfața în engleză e gata). |
 | Clasele 1, 3, 4 | 8 | Toate trei; o singură clasă ar fi cam 5. |
@@ -30,8 +32,9 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 
 ## Puse deoparte
 
-- **Înmulțirea, împărțirea, ceasul, banii** (clasa a II-a): rămân cu lacăt pe ecranul de subiecte
-  până le face Sof la școală (decizia utilizatorului, 30.11.2026). Fiecare cam 3–4; ceasul cam 5.
+- **Înmulțirea și împărțirea** (clasa a II-a): rămân cu lacăt pe ecranul de subiecte până le face
+  Sof la școală (decizia utilizatorului, 30.11.2026). Fiecare cam 3–4. Ceasul și banii s-au deschis
+  pe 05.12.2026, cu Viață de zi cu zi.
 
 ## Idei de proces (pentru noi, nu pentru Sof)
 

@@ -28,13 +28,15 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 ## ③ Subiectul
 
 - Maximum **3 carduri pe rând** (2 rânduri pline).
-- Primul: **„Toate subiectele”** (cărămida galbenă „1–5”): fiecare serie are exact 4 exerciții din
-  fiecare capitol, deci cele 80 de exerciții ale casei acoperă toate cele 5 subiecte.
-- Apoi cele **5 capitole** din programa clasei a II-a, în ordinea de la școală:
+- Primul: **„Toate subiectele”** (cărămida galbenă „Tot”): fiecare serie are câte 2–3 exerciții din
+  fiecare subiect, deci cele 80 de exerciții ale casei le acoperă pe toate cele 9.
+- Apoi cele **5 capitole** din programa clasei a II-a, cu număr, în ordinea de la școală:
   Numerele 0–100 · Adunarea și scăderea 0–100 · Numerele 100–1000 ·
   Adunarea și scăderea 100–1000 · Scăderea cu împrumut, numărul necunoscut, probleme.
-- Sub ele, cu lacăt, **„În curând”**: Înmulțirea, Împărțirea, Ceasul, Banii.
+- Apoi **viața de zi cu zi**, cu iconiță în loc de număr: Ceasul · Banii · Măsurători · Calendarul.
+- Sub ele, cu lacăt, **„În curând”**: Înmulțirea, Împărțirea.
 - Cu un capitol ales, seria amestecă ~60% capitolul și ~40% recapitulare din capitolele anterioare.
+  Un subiect de viață de zi cu zi are doar exerciții din el (fără recapitulare).
 - **Casa crește la fel, indiferent de subiect**: progresul ține de set, nu de subiect.
 
 ## Continuă (de la a doua vizită)

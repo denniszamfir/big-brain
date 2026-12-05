@@ -30,23 +30,26 @@ src/
                 HouseDone, Diploma, Parents) + Screen.css
   components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
                 FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
-                RadarChart, DailyChart, DomainBars, SkillRow, MistakeItem, LevelBadge, icons (fiecare cu
-                CSS-ul ei); calcule pure: radarGeometry.js, dailyChartGeometry.js, exerciseText.js, optionLabel.js
+                RadarChart, DailyChart, DomainBars, SkillRow, MistakeItem, LevelBadge, ClockFace,
+                MoneyPile, icons (fiecare cu CSS-ul ei); calcule pure: radarGeometry.js,
+                dailyChartGeometry.js, clockGeometry.js, exerciseText.js, optionLabel.js
   catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
   exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
-  skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei;
+  skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei, apoi
+                subiectele de viață de zi cu zi (`review: false`, fără recapitulare);
                 scores.js: scorurile pentru panoul părinților (doar subiectele deblocate);
                 history.js: istoricul pe zile (`progress.days`) și ultimele 14 zile pentru grafic
   i18n/         index.js (t, render, setLanguage, detectLanguage) + ro.js și en.js (toate textele,
-                aceleași chei, cu gramatica fiecărei limbi) + shared.js (numele și obiectele din probleme)
+                aceleași chei, cu gramatica fiecărei limbi) + shared.js (numele, obiectele din probleme,
+                cumpărăturile și lucrurile de măsurat)
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
   build/        ldrawViewer.js (three.js), BuildStage.jsx (casa), SurpriseStage.jsx (surpriza) și
                 HousePhoto.jsx (poza casei pentru diplomă), încărcate separat;
                 calcule pure: steps.js, framing.js, landing.js
   sound/        sounds.js: sunetele generate în cod
   spike/        pagina de test 3D, la #spike (folosește viewer-ul din build/)
-scripts/        unelte de dezvoltare (sample-series.mjs)
+scripts/        unelte de dezvoltare (sample-series.mjs, scrie exercițiile cu exerciseText.js)
 public/models/  modelele LDraw ale seturilor
 public/sets/    imaginile seturilor
 docs/           concept, flow, design, spike-uri
@@ -55,6 +58,8 @@ docs/           concept, flow, design, spike-uri
 ## Exerciții: cum adaugi un skill nou
 
 1. Skill-ul în `src/skills/taxonomy.js` (în capitolul potrivit) și eticheta `skill.<id>` în `ro.js` și `en.js`.
+   Un subiect nou din afara programei pe capitole primește `review: false` și o iconiță în
+   `TOPIC_ICONS` (`catalog.js`), desenată în `icons.jsx`.
 2. Generatorul în `src/exercises/math/grade2/…`: primește `rng`, întoarce un exercițiu prin
    `makeExercise` (`prompt`, `body`, `answer`, `hint` = listă de pași `{ key, params }`).
 3. Textele noi în `src/i18n/ro.js` **și** `src/i18n/en.js` (gramatică → funcție, nu text simplu).
@@ -63,4 +68,8 @@ docs/           concept, flow, design, spike-uri
    (și `--lang en`).
 
 Exercițiile sunt date simple (fără UI). `body.kind`: `expr`, `compare`, `places`, `number`,
-`text`, `none`; `answer.kind`: `number` (numpad) sau `choice` (variante).
+`text`, `clock` (`{ h, m }`, desenat de `ClockFace`), `money` (`{ items, caption? }`, desenat de
+`MoneyPile`), `none`; `answer.kind`: `number` (numpad) sau `choice` (variante).
+În `expr`, un text care nu e semn (`'cm'`, `'kg'`) e o unitate de măsură, lipită de ce e înaintea ei.
+O variantă de răspuns poate fi un text tradus `{ key, params }` (zilele, lunile); atunci butoanele
+se pun câte două pe rând.
