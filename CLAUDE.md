@@ -43,79 +43,46 @@ Fluxul unui feature (decizia utilizatorului, 05.12.2026):
    Testele nu se mai rulează din nou după merge: CI-ul le-a rulat deja pe exact același cod.
 5. `docs/roadmap.md` se actualizează când un feature e gata sau e cerut unul nou.
 
-## Tech stack și comenzi
+## Comenzi
 
-- React 19 + Vite, JavaScript (fără TypeScript, deocamdată).
+React 19 + Vite, JavaScript; datele în `localStorage`; casa 3D cu three.js; site-ul pe GitHub Pages.
+Detaliile (3D, sunete, deploy, CI) sunt în `docs/architecture.md`.
+
 - `npm run dev` – dev server local pe http://localhost:5173
 - `npm run build` – build de producție în `dist/`
 - `npm run lint` – verificare cod (oxlint)
 - `npm test` – testele automate (Vitest); `npm run test:watch` le rulează la fiecare salvare
 - `npm run sample -- --chapter g2.ch4 [--seed 7] [--lang en]` – afișează o serie de exerciții în terminal,
   ca să citim formulările (testele prind matematica, nu și gramatica ciudată)
-- **Tasta secretă =** (doar pentru părinte, mereu pornită, fără nimic pe ecran): pe ecranul de
-  exerciții sare exercițiul curent (contează pentru casă, nu și în statisticile pe skill-uri), ca să
-  ajungi repede la surpriză/rezumat/casa terminată. Codul: acțiunea `skip` din `session.js`.
-  Decizia utilizatorului (29.11.2026), știind că `=` stă lângă Backspace.
-- CI: `.github/workflows/ci.yml` rulează lint + teste + build la fiecare pull request
-- Datele (progres, scoruri) se țin în `localStorage`, în browser. Fără backend până nu e nevoie.
-- Construcția 3D: modele LDraw afișate cu three.js (`LDrawLoader`), pas cu pas.
-  Viewer-ul e în `src/build/ldrawViewer.js`; surprizele (minifigurine, papagal) se ascund după
-  numele sub-modelului (`catalog.js`), iar casa arată doar pașii obișnuiți (`src/build/steps.js`).
-  O surpriză câștigată stă la locul ei sau pe cea mai înaltă piesă de sub el (`landing.js`);
-  camera se încadrează pe piesele construite (`framing.js`). Culorile scenei vin din tokeni (`tokens.js`).
-- Sunete: generate în cod cu Web Audio (`src/sound/sounds.js`), fără fișiere audio.
-- Hosting: **GitHub Pages**, la https://denniszamfir.github.io/big-brain/ (public). Deploy automat
-  la fiecare push pe `main` (`.github/workflows/pages.yml`); site-ul stă la `/big-brain/`, deci
-  fișierele din `public/` se folosesc prin `assetUrl()` din `catalog.js`, nu cu căi absolute.
+- **Tasta secretă =** (doar pentru părinte): pe ecranul de exerciții sare exercițiul curent, ca să
+  ajungi repede la surpriză/rezumat/casa terminată (detalii în `docs/decisions.md`).
 
 ## Structura
 
 ```
 src/
-  App.jsx       starea (useReducer) + ecranul afișat; salvează progresul la fiecare schimbare
-  app/          state.js: reducer pur pentru flow și progres; session.js: reducer pur pentru o serie;
-                diploma.js: ce scrie pe diplomă
-  screens/      un fișier per ecran (Grade, Set, Topic, Continue, Exercise, Surprise, SeriesSummary,
-                HouseDone, Diploma, Parents) + Screen.css
-  components/   UI refolosibil: BrickButton, PickCard, TopBar, Numpad, ChoiceButtons, ExerciseBody,
-                FeedbackSheet, SeriesBar, PieceTray, ConfirmDialog, SetSilhouette, Confetti, StatCard,
-                RadarChart, DailyChart, DomainBars, SkillRow, MistakeItem, LevelBadge, icons (fiecare cu
-                CSS-ul ei); calcule pure: radarGeometry.js, dailyChartGeometry.js, exerciseText.js, optionLabel.js
-  catalog/      catalog.js: clasele, seturile, subiectele (ce e disponibil, ce e „în curând”)
+  App.jsx       starea (useReducer) + ecranul afișat
+  app/          reducerii puri: state.js (flow și progres), session.js (o serie), diploma.js
+  screens/      un fișier per ecran + Screen.css
+  components/   UI refolosibil, fiecare cu CSS-ul ei; calculele pure în fișiere .js separate
+  catalog/      clasele, seturile, subiectele
   styles/       tokens.css (singura sursă de culori/fonturi/durate) + base.css
-  exercises/    rng (seed), build (funcții comune), registry, series, check + math/grade2/*
-  skills/       taxonomy.js: materie → domeniu → skill, capitolele în ordinea programei;
-                scores.js: scorurile pentru panoul părinților (doar subiectele deblocate);
-                history.js: istoricul pe zile (`progress.days`) și ultimele 14 zile pentru grafic
-  i18n/         index.js (t, render, setLanguage, detectLanguage) + ro.js și en.js (toate textele,
-                aceleași chei, cu gramatica fiecărei limbi) + shared.js (numele și obiectele din probleme)
+  exercises/    generatoarele de exerciții (math/grade2/*) și uneltele lor
+  skills/       taxonomia, scorurile și istoricul pe zile (panoul părinților)
+  i18n/         textele: ro.js și en.js (aceleași chei) + shared.js
   storage/      progress.js: progresul în localStorage (cheia big-brain:v1, versionat)
-  build/        ldrawViewer.js (three.js), BuildStage.jsx (casa), SurpriseStage.jsx (surpriza) și
-                HousePhoto.jsx (poza casei pentru diplomă), încărcate separat;
-                calcule pure: steps.js, framing.js, landing.js
-  sound/        sounds.js: sunetele generate în cod
-  spike/        pagina de test 3D, la #spike (folosește viewer-ul din build/)
-scripts/        unelte de dezvoltare (sample-series.mjs)
-public/models/  modelele LDraw ale seturilor
-public/sets/    imaginile seturilor
-docs/           concept, flow, design, spike-uri
+  build/        construcția 3D (three.js), încărcată separat
+  sound/        sunetele generate în cod
+  spike/        pagina de test 3D, la #spike
+scripts/        unelte de dezvoltare
+public/         modelele LDraw și imaginile seturilor
+docs/           deciziile, arhitectura, design-ul, roadmap-ul
 ```
+
+Lista completă a fișierelor: `docs/architecture.md`.
 
 Testele stau lângă cod (`*.test.js`). Componentele folosesc doar tokenii din `styles/tokens.css`
 și textele din `i18n/ro.js` + `i18n/en.js` (niciun text sau culoare scrise direct).
-
-## Exerciții: cum adaugi un skill nou
-
-1. Skill-ul în `src/skills/taxonomy.js` (în capitolul potrivit) și eticheta `skill.<id>` în `ro.js` și `en.js`.
-2. Generatorul în `src/exercises/math/grade2/…`: primește `rng`, întoarce un exercițiu prin
-   `makeExercise` (`prompt`, `body`, `answer`, `hint` = listă de pași `{ key, params }`).
-3. Textele noi în `src/i18n/ro.js` **și** `src/i18n/en.js` (gramatică → funcție, nu text simplu).
-4. Legătura în `src/exercises/registry.js`.
-5. Teste pe 10.000 de seed-uri care recalculează răspunsul independent; apoi `npm run sample`
-   (și `--lang en`).
-
-Exercițiile sunt date simple (fără UI). `body.kind`: `expr`, `compare`, `places`, `number`,
-`text`, `none`; `answer.kind`: `number` (numpad) sau `choice` (variante).
 
 ## Convenții de cod
 
@@ -128,57 +95,34 @@ Exercițiile sunt date simple (fără UI). `body.kind`: `expr`, `compare`, `plac
   copil (scor general). Structura de date le suportă pe toate de la început.
 - Accesibilitate: corect/greșit nu se arată doar prin culoare (și iconiță + mișcare);
   text mare, butoane mari, o acțiune principală pe ecran.
+- Fișierele din `public/` se folosesc prin `assetUrl()` din `catalog.js`, nu cu căi absolute
+  (site-ul stă la `/big-brain/`).
+- Un skill nou de exerciții urmează pașii din `docs/architecture.md`.
 
-## Produs
+## Produs pe scurt
 
 **Prima versiune e gata când:** Sof alege un set, rezolvă exerciții de matematică din
 programa clasei a II-a (adunări, scăderi, înmulțiri etc., amestecate), câștigă piese și
 termină de construit setul.
-
-Decizii luate:
-- Unitatea de recompensă = un **pas de construcție** din instrucțiuni (~2–3 pași/exercițiu).
-- Serie = 20 de exerciții; un set = ~60–80 de exerciții (3–4 serii). Seturi de 600–1000 de piese.
-- Fără limită zilnică: Sof poate termina un set într-o zi dacă vrea.
-- Răspuns: tastatură fizică **sau** numpad pe ecran pentru calcule; 4 variante pentru ceas/figuri.
-- Greșeală: animație blândă („încearcă din nou”) + indiciu pe ecran + încă o încercare.
-  Fără „vieți”. Răspuns corect din prima = piesă strălucitoare.
-- Fără mascotă și fără personaje ilustrate. Stil gamificat inspirat **doar de Duolingo**
-  (via Mobbin): preluăm tipare, structură și animații (`docs/design/duolingo-patterns.md`),
-  dar **paleta de culori e proprie**, nu verdele/albastrul Duolingo. Ilustrațiile vin mai târziu.
-- Panou părinți pe același laptop, fără PIN: scor per skill, unde a greșit, unde merge bine
-  (`docs/design/flow.md`). Scor = % din prima, fără procent sub 5 exerciții; niveluri Nou / În lucru
-  (sub 60%) / Bine (60–84%) / Stăpânit (de la 85%). Radar cu 5 axe = capitolele. Apar doar subiectele
-  deblocate. Se păstrează ultimele 5 greșeli per skill. **Istoricul pe zile** (05.12.2026): ultimele
-  14 zile din calendar, bare cu exerciții + linie cu % din prima (de la 5 exerciții pe zi), fără
-  exercițiile sărite cu `=`; „Resetează statisticile” îl șterge și pe el.
-- **Design system: „Curcubeu de cărămizi”** (`docs/design/design-system.md`): indigo, pepene și
-  galben, fonturi Baloo 2 ExtraBold + Nunito, butoane-cărămidă. Text alb doar pe nuanțele `-strong`.
-  Orice font nou trebuie să aibă ă, ș, ț (vezi `src/styles/fonts.test.js`).
-- **Layout pe laptop:** exercițiul în stânga, casa 3D în dreapta (recompensă imediată).
-- **Primul set: 31153 Modern House.** Surprize la final de serie: femeia → papagalul →
-  bărbatul → casa completă.
-  Sof dă un nume fiecărei surprize înainte s-o pună în casă (obligatoriu, cel mult 20 de caractere,
-  nu se schimbă, apare doar pe ecranul surprizei; nume noi la „Construiește-o din nou”; 05.12.2026).
-- **Limba** (decizia utilizatorului, 30.11.2026): română și engleză britanică, cu tot cu exercițiile.
-  Link discret „English” / „Română” jos, pe Clasa și Continuă. Un vizitator nou pornește în limba
-  browserului (română doar dacă browserul o are); progresul salvat înainte de engleză rămâne în română.
-- **Diploma** (după casa terminată, din ⑦): card modern cu medalie, poza casei lui Sof din modelul 3D,
-  ștampila „Big Brain”, buton „Printează” (A4 orizontal / PDF din dialogul de print), fără bibliotecă
-  (decizia utilizatorului, 30.11.2026).
-- **Sunete** scurte și blânde (corect, mai încearcă, click de cărămidă, combo, final, surpriză),
-  cu buton de oprire mereu vizibil, fără muzică de fundal.
-
-Mai târziu (nu în prima versiune): mai multe seturi de ales, subiecte Comper 2025-2026
-(etapa 1, 2, națională, din PDF-uri), clasele 1/3/4, română, engleză, viață de zi cu zi,
-versiune de telefon.
+Fără mascotă; stil Duolingo, dar cu paleta proprie „Curcubeu de cărămizi”; casa 3D lângă exercițiu.
+Toate deciziile de produs, cu date, sunt în `docs/decisions.md`: citește-l înainte de o întrebare
+de produs și scrie acolo orice decizie nouă.
 
 ## Documente
 
-- `docs/spikes/ldraw.md`: rezultatele spike-ului 3D, ce e posibil și limitele.
-- `docs/design/duolingo-patterns.md`: tiparele de UI preluate din Duolingo, adaptate pentru web.
-- `docs/design/design-system.md`: culori, fonturi, componente, sunete. Sursa de adevăr pentru UI.
-- `docs/design/flow.md`: ecranele în ordine și ce urmează după fiecare (PR A–D).
-- `docs/roadmap.md`: feature-urile gata, cele care urmează (cu scor de mărime) și cele puse deoparte.
+Harta documentelor: pe săgeată, când îl citești (GitHub o desenează ca diagramă).
+
+```mermaid
+flowchart LR
+  C["CLAUDE.md<br/>reguli, comenzi, structura"]
+  C -->|întrebare de produs| D["docs/decisions.md<br/>toate deciziile de produs, cu data lor"]
+  C -->|cod 3D, sunete, deploy, skill nou| A["docs/architecture.md<br/>cum e construit, structura completă"]
+  C -->|feature gata sau cerut| R["docs/roadmap.md<br/>gata, următoare (cu scor de mărime), puse deoparte"]
+  C -->|ecran nou sau schimbat| F["docs/design/flow.md<br/>ecranele în ordine și ce urmează după fiecare (PR A–D)"]
+  C -->|UI: culori, fonturi, componente| S["docs/design/design-system.md<br/>culori, fonturi, componente, sunete; sursa de adevăr pentru UI"]
+  S -->|tipar nou de UI| P["docs/design/duolingo-patterns.md<br/>tiparele de UI preluate din Duolingo, adaptate pentru web"]
+  A -->|limitele 3D| L["docs/spikes/ldraw.md<br/>rezultatele spike-ului 3D, ce e posibil și limitele"]
+```
 
 ## Constrângeri
 
