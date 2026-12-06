@@ -87,7 +87,7 @@ describe('buildSeries', () => {
   it('are 20 de exerciții unice (fiecare capitol și „Toate subiectele”)', () => {
     for (const chapterId of [...CHAPTERS.map((c) => c.id), MIXED_ID]) {
       for (let seed = 1; seed <= 200; seed++) {
-        const series = buildSeries({ seed, chapterId })
+        const series = buildSeries({ seed, chapterId, count: 20 })
         expect(series).toHaveLength(20)
         expect(new Set(series.map((e) => e.id)).size).toBe(20)
       }
@@ -95,12 +95,12 @@ describe('buildSeries', () => {
   })
 
   it('capitolul 1 are doar exerciții din capitolul 1', () => {
-    const series = buildSeries({ seed: 1, chapterId: 'g2.to100' })
+    const series = buildSeries({ seed: 1, chapterId: 'g2.to100', count: 20 })
     expect(series.every((e) => e.chapterId === 'g2.to100')).toBe(true)
   })
 
   it('capitolul 3 (împrumut): 12 din capitolul curent, 8 recapitulare din capitolele 1–2', () => {
-    const series = buildSeries({ seed: 7, chapterId: 'g2.borrow' })
+    const series = buildSeries({ seed: 7, chapterId: 'g2.borrow', count: 20 })
     const current = series.filter((e) => e.chapterId === 'g2.borrow')
     const review = series.filter((e) => e.chapterId !== 'g2.borrow')
     expect(current).toHaveLength(12)
@@ -109,28 +109,50 @@ describe('buildSeries', () => {
   })
 
   it('capitolul curent își folosește toate skill-urile (capitolul comasat 100–1000 are 12)', () => {
-    const series = buildSeries({ seed: 3, chapterId: 'g2.to1000' })
+    const series = buildSeries({ seed: 3, chapterId: 'g2.to1000', count: 20 })
     const used = new Set(series.filter((e) => e.chapterId === 'g2.to1000').map((e) => e.skillId))
     expect(used.size).toBe(12)
   })
 
-  it('„Toate subiectele”: număr egal din fiecare capitol (restul la primele), cu skill-uri variate', () => {
+  it('„Toate subiectele”: număr egal din fiecare capitol (restul la capitole alese la întâmplare)', () => {
     const perChapter = Math.floor(20 / CHAPTERS.length)
-    const extra = 20 % CHAPTERS.length
     for (let seed = 1; seed <= 200; seed++) {
-      const series = buildSeries({ seed, chapterId: MIXED_ID })
+      const series = buildSeries({ seed, chapterId: MIXED_ID, count: 20 })
+      const counts = CHAPTERS.map((chapter) => series.filter((e) => e.chapterId === chapter.id).length)
+      expect(counts.every((n) => n === perChapter || n === perChapter + 1), `seed ${seed}`).toBe(true)
+      expect(counts.reduce((a, b) => a + b, 0)).toBe(20)
       CHAPTERS.forEach((chapter, i) => {
-        const expected = perChapter + (i < extra ? 1 : 0)
-        const fromChapter = series.filter((e) => e.chapterId === chapter.id)
-        expect(fromChapter, `${chapter.id}, seed ${seed}`).toHaveLength(expected)
         // n exerciții dintr-un capitol cu ≥ n skill-uri → n skill-uri diferite.
-        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(expected, chapter.skills.length))
+        const fromChapter = series.filter((e) => e.chapterId === chapter.id)
+        expect(new Set(fromChapter.map((e) => e.skillId)).size).toBe(Math.min(counts[i], chapter.skills.length))
       })
     }
   })
 
+  it('„Toate subiectele” cu mai puține exerciții decât subiecte: subiecte diferite, iar în timp apar toate', () => {
+    const seen = new Set()
+    for (let seed = 1; seed <= 200; seed++) {
+      const series = buildSeries({ seed, chapterId: MIXED_ID, count: 8 })
+      expect(series).toHaveLength(8)
+      const chapters = series.map((e) => e.chapterId)
+      expect(new Set(chapters).size).toBe(8)
+      chapters.forEach((id) => seen.add(id))
+    }
+    expect(seen.size).toBe(CHAPTERS.length)
+  })
+
+  it('seria de 8 dintr-un capitol din programă: 5 din capitol, 3 recapitulare', () => {
+    const series = buildSeries({ seed: 4, chapterId: 'g2.borrow', count: 8 })
+    expect(series).toHaveLength(8)
+    expect(series.filter((e) => e.chapterId === 'g2.borrow')).toHaveLength(5)
+  })
+
+  it('fără lungime, seria nu se poate construi', () => {
+    expect(() => buildSeries({ seed: 1, chapterId: 'g2.to100' })).toThrow()
+  })
+
   it('același seed → aceeași serie; alt seed → altă serie', () => {
-    const ids = (seed) => buildSeries({ seed, chapterId: 'g2.borrow' }).map((e) => e.id)
+    const ids = (seed) => buildSeries({ seed, chapterId: 'g2.borrow', count: 20 }).map((e) => e.id)
     expect(ids('a')).toEqual(ids('a'))
     expect(ids('a')).not.toEqual(ids('b'))
   })

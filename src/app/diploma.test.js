@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { getSet } from '../catalog/catalog.js'
 import { defaultProgress } from '../storage/progress.js'
 import { diplomaData } from './diploma.js'
 
@@ -10,7 +11,7 @@ describe('datele diplomei', () => {
     expect(diplomaData(progress, '31153', {}, 9999)).toEqual({
       name: 'Sof',
       setId: '31153',
-      exercises: 80,
+      exercises: getSet('31153').exercises,
       firstTryPercent: 93,
       pieces: null,
       minutes: 130,

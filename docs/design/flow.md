@@ -28,8 +28,8 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 ## ③ Subiectul
 
 - Maximum **3 carduri pe rând** (2 rânduri pline).
-- Primul: **„Toate subiectele”** (cărămida galbenă „Tot”): fiecare serie are câte 2–3 exerciții din
-  fiecare subiect, deci cele 80 de exerciții ale casei le acoperă pe toate cele 9.
+- Primul: **„Toate subiectele”** (cărămida galbenă „Tot”): fiecare serie de 8 are câte un exercițiu
+  din 8 subiecte diferite, alese la întâmplare, deci cele 32 de exerciții ale casei le acoperă pe toate cele 9.
 - Apoi cele **5 capitole** din programa clasei a II-a, cu număr, în ordinea de la școală:
   Numerele și calculele 0–100 · Numerele și calculele 100–1000 ·
   Scăderea cu împrumut, numărul necunoscut, probleme · Înmulțirea · Împărțirea.
@@ -45,7 +45,7 @@ După 80:          ⑦ Casa terminată → Continuă („Casa e gata!”: Vezi c
 - **Înapoi** în bara de sus (→ ① Alege clasa).
 - Linkuri mici: **Schimbă subiectul** (→ ③) și **Schimbă setul** (→ ②).
 - Scopul: primul exercițiu la un singur clic distanță, în fiecare zi.
-- **Casa gata** (80/80): „Casa e gata!” (+ „Ai terminat-o de N ori” de la a doua oară),
+- **Casa gata** (32/32): „Casa e gata!” (+ „Ai terminat-o de N ori” de la a doua oară),
   butonul **Vezi casa** (→ ⑦) și linkul **Construiește-o din nou** (cu confirmare: casa pornește
   de la zero; skill-urile și numărul de case terminate rămân). Pe o casă gata nu mai pornesc
   serii noi; doar o serie deja deschisă (ex. ultimul exercițiu rezolvat, fără „Continuă”) se termină.
@@ -59,7 +59,7 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
   Sof apasă pe căsuța din dreapta; poate apăsa oricând pe orice căsuță (și săgețile ← →).
 - Greșeală: animație blândă + **indiciile apar pe rând** (prima greșeală: primul pas; a doua:
   toată rezolvarea) + încă o încercare. Fără „vieți”. **Nu treci mai departe până nu răspunzi
-  corect**, deci casa se termină după exact 80 de exerciții (4 serii).
+  corect**, deci casa se termină după exact 32 de exerciții (4 serii de 8).
 - „N la rând” crește doar la răspunsuri corecte din prima, fără indiciu (★ în cutie).
 - Răspuns corect: sunet + piesele câștigate „zboară” într-o **cutie cu piese** sub casă.
 - Butonul **„Construiește!”** (sau tasta **B**) pune piesele pe casă, cu animația de cădere și
@@ -95,7 +95,7 @@ Layout pe laptop: **exercițiul în stânga, casa 3D în dreapta** (vezi `design
   (timpul dintre acțiuni; o pauză contează cel mult 2 minute).
 - **Încă o serie** sau **Gata pe azi**.
 
-## ⑦ Casa terminată (după 80 de exerciții)
+## ⑦ Casa terminată (după 32 de exerciții)
 
 - Casa completă, cu toate surprizele la locurile lor, **rotire de sărbătoare**, confetti și
   sunet de sărbătoare (fanfara + sclipici). Casa în stânga, restul în dreapta.

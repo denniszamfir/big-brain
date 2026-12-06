@@ -1,7 +1,6 @@
 // Casa 3D: arată exact câte exerciții sunt construite, plus surprizele deja câștigate.
 // Se încarcă separat (React.lazy), ca three.js să nu încetinească restul aplicației.
 import { useEffect, useRef, useState } from 'react'
-import { SERIES_LENGTH } from '../exercises/series.js'
 import { createLDrawViewer } from './ldrawViewer.js'
 import { glowingSteps, stepsForSolved } from './steps.js'
 import { tokenColor } from './tokens.js'
@@ -85,7 +84,7 @@ export default function BuildStage({
     const total = stepCountRef.current
     if (!ready || !viewer || !replayKey) return undefined
     const surprisesAt = set.surprises
-      .map((s, i) => ({ id: s.id, name: s.submodel, count: stepsForSolved((i + 1) * SERIES_LENGTH, total, set.exercises) }))
+      .map((s, i) => ({ id: s.id, name: s.submodel, count: stepsForSolved((i + 1) * set.seriesLength, total, set.exercises) }))
       .filter((s) => unlocked.includes(s.id))
     let cancelled = false
     viewer.replay({ surprisesAt }).then(() => {

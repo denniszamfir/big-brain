@@ -13,11 +13,13 @@ import { buildSeries } from '../exercises/series.js'
 
 export const IDLE_CAP_MS = 2 * 60 * 1000
 
-// Exercițiile seriei se reconstruiesc din seed (nu se salvează); le ținem minte.
+// Exercițiile seriei se reconstruiesc din seed, capitol și lungime (nu se salvează); le ținem minte.
+// O serie salvată înainte să existe `count` avea 20 de exerciții.
+export const LEGACY_SERIES_LENGTH = 20
 const seriesCache = new Map()
-export function seriesExercises({ seed, chapterId }) {
-  const key = `${seed}|${chapterId}`
-  if (!seriesCache.has(key)) seriesCache.set(key, buildSeries({ seed, chapterId }))
+export function seriesExercises({ seed, chapterId, count = LEGACY_SERIES_LENGTH }) {
+  const key = `${seed}|${chapterId}|${count}`
+  if (!seriesCache.has(key)) seriesCache.set(key, buildSeries({ seed, chapterId, count }))
   return seriesCache.get(key)
 }
 
@@ -33,8 +35,8 @@ const freshExercise = { ...freshAnswer, choice: null, attempts: 0, hintsShown: 0
 // Câmpul vechi `input` (răspunsul scris înainte de căsuțe) dispare.
 export const restartExercise = ({ input: _legacy, ...session }) => ({ ...session, ...freshExercise })
 
-export function newSession({ seed, chapterId, setId, at = null }) {
-  return { seed: String(seed), chapterId, setId, index: 0, combo: 0, results: [], activeMs: 0, lastAt: at, ...freshExercise }
+export function newSession({ seed, chapterId, setId, count, at = null }) {
+  return { seed: String(seed), chapterId, setId, count, index: 0, combo: 0, results: [], activeMs: 0, lastAt: at, ...freshExercise }
 }
 
 const startCursor = (count, direction) => (direction < 0 ? count - 1 : 0)

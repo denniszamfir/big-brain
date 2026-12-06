@@ -3,7 +3,6 @@
 import { useEffect } from 'react'
 import { stepsForSolved } from '../build/steps.js'
 import { getSet } from '../catalog/catalog.js'
-import { SERIES_LENGTH } from '../exercises/series.js'
 import BrickButton from '../components/BrickButton.jsx'
 import Confetti from '../components/Confetti.jsx'
 import StatCard from '../components/StatCard.jsx'
@@ -47,7 +46,7 @@ export default function SeriesSummaryScreen({ state, dispatch }) {
       <header className="summary__head">
         <h2 className="summary__title">{t(`summary.title.${titleTier(percent)}`)}</h2>
         <p className="summary__text">
-          {t('summary.text', { n: progress.seriesDone, total: Math.round(set.exercises / SERIES_LENGTH) })}
+          {t('summary.text', { n: progress.seriesDone, total: Math.round(set.exercises / set.seriesLength) })}
         </p>
       </header>
 

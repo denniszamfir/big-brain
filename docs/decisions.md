@@ -12,7 +12,14 @@ termină de construit setul.
 ## Decizii luate
 
 - Unitatea de recompensă = un **pas de construcție** din instrucțiuni (~2–3 pași/exercițiu).
-- Serie = 20 de exerciții; un set = ~60–80 de exerciții (3–4 serii). Seturi de 600–1000 de piese.
+- **Serie = 8 exerciții; Casa modernă = 32 de exerciții (4 serii)**, ca o casă să dureze ~30 de minute
+  (decizia utilizatorului, 06.12.2026, după sesiunea cu Sof: 80 de exerciții au durat o oră și jumătate,
+  „pur și simplu sunt multe”; înainte: serii de 20, casa de 80). Numărul de exerciții și lungimea seriei
+  sunt setări ale setului (`exercises`, `seriesLength` în `catalog.js`). Casa începută înainte și-a păstrat
+  proporția (40 din 80 → 16 din 32), cu surprizele, casele terminate și scorurile neschimbate.
+  „Toate subiectele” cu 8 exerciții: câte unul din 8 subiecte diferite, alese la întâmplare.
+  **Seturile mari** (de făcut la „Mai multe seturi”): o sesiune ≈ 30 de minute (~30 de exerciții), iar un
+  set mare se împarte în mai multe sesiuni. Seturi de 600–1000 de piese.
 - Fără limită zilnică: Sof poate termina un set într-o zi dacă vrea.
 - Răspuns: tastatură fizică **sau** numpad pe ecran pentru calcule; 4 variante pentru ceas/figuri.
   **Cifrele în orice ordine** (decizia utilizatorului, 05.12.2026, după sesiunea cu Sof): răspunsul cu
