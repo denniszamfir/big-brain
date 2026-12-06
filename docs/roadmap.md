@@ -18,15 +18,15 @@ Deciziile de produs detaliate stau în `CLAUDE.md` (Produs) și în `docs/design
 | Viață de zi cu zi: ceasul, banii, măsurătorile, calendarul | #28 | 05.12.2026 |
 | Înmulțirea, împărțirea și capitolele de calcul comasate | #30 | 05.12.2026 |
 | Cifrele în orice ordine: căsuțe S Z U, de la sute sau de la unități | #31 | 05.12.2026 |
+| Sesiuni mai scurte: Casa modernă în 32 de exerciții (4 serii de 8) | #32 | 06.12.2026 |
 
 ## Urmează (de la cel mai mic la cel mai mare)
 
 | Feature | Scor | Pe scurt |
 |---|---|---|
 | Dark mode | 4 | Culorile stau aproape toate în `tokens.css`, deci e mai ales o paletă nouă, de noapte, cu contrastul verificat; plus scena 3D (își citește culorile din tokeni), banii și ceasul. Diploma rămâne deschisă la print. De decis: urmează setarea calculatorului sau are buton. |
-| Sesiuni mai scurte | ? | Din sesiunea cu Sof: 80 de exerciții au durat o oră și jumătate; vrem cam jumătate. Întâi o sesiune de idei despre cum arată o sesiune de exerciții, apoi scorul. |
 | Design pentru prima pagină | 5 | Ecranul de la intrare (acum „Alege clasa” sau „Continuă”): cum arată și ce vede un vizitator nou, fiindcă site-ul e public. Întâi întrebări de design și o schiță, apoi codul. |
-| Mai multe seturi | 5 | Model LDraw bun, surprizele ascunse după nume, reglarea camerei. |
+| Mai multe seturi | 5 | Model LDraw bun, surprizele ascunse după nume, reglarea camerei. Un set mare se împarte în sesiuni de ~30 de minute (`exercises` și `seriesLength` din catalog). |
 | Versiune de telefon | 6 | Alt layout, atingere, performanța 3D pe telefon. |
 | Subiecte Comper | 7 | Exerciții fixe din PDF-uri, cu figuri. |
 | Engleză (materie) | 7 | Vocabular cu imagini sau sunet (interfața în engleză e gata). |
