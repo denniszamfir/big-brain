@@ -1,5 +1,6 @@
 // Afișează în terminal o serie de exerciții, ca s-o putem citi.
-// Folosire: npm run sample -- --chapter g2.to1000 [--seed 7] [--lang en]   (sau --chapter g2.all: toate subiectele)
+// Folosire: npm run sample -- --chapter g2.to1000 [--seed 7] [--lang en] [--count 20]   (sau --chapter g2.all: toate subiectele)
+// --count = lungimea seriei (implicit cea a setului de acum).
 import { exerciseText } from '../src/components/exerciseText.js'
 import { optionLabel } from '../src/components/optionLabel.js'
 import { buildSeries } from '../src/exercises/series.js'
@@ -15,6 +16,7 @@ const option = (name, fallback) => {
 const chapterId = option('chapter', 'g2.to100')
 const seed = option('seed', String(Date.now()))
 const language = option('lang', 'ro')
+const count = Number(option('count', '20'))
 
 if (!LANGUAGES.includes(language)) {
   console.error(`Limbă necunoscută: ${language}. Limbi: ${LANGUAGES.join(', ')}`)
@@ -34,7 +36,7 @@ function showAnswer(answer) {
 }
 
 console.log(`\n${t(`chapter.${chapterId}`)}  (seed: ${seed})\n`)
-buildSeries({ seed, chapterId }).forEach((ex, i) => {
+buildSeries({ seed, chapterId, count }).forEach((ex, i) => {
   // Același text ca în greșelile din panoul părinților (ceasul, banii, problema etc.).
   const body = exerciseText(ex.body)
   console.log(`${String(i + 1).padStart(2)}. ${render(ex.prompt)}   ·   ${t(`skill.${ex.skillId}`)}`)

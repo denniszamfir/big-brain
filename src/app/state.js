@@ -96,7 +96,7 @@ function ensureSeries(progress, seed) {
   const current = progress.currentSeries
   if (current && current.setId === setId && current.chapterId === chapterId) return progress
   const at = typeof seed === 'number' ? seed : null
-  return { ...progress, currentSeries: newSession({ seed, chapterId, setId, at }) }
+  return { ...progress, currentSeries: newSession({ seed, chapterId, setId, count: getSet(setId).seriesLength, at }) }
 }
 
 function updateSet(progress, setId, change) {

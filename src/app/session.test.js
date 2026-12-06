@@ -15,7 +15,7 @@ const run = (session, ...actions) => actions.reduce(sessionReducer, session)
 // cu `digits`, răspunsul are exact atâtea cifre (căsuțe).
 function numericSession(digits = null) {
   for (let seed = 1; seed < 500; seed++) {
-    const s = newSession({ seed, chapterId: 'g2.to1000', setId: '31153' })
+    const s = newSession({ seed, chapterId: 'g2.to1000', setId: '31153', count: 20 })
     const { answer } = currentExercise(s)
     if (answer.kind === 'number' && (digits === null || String(answer.value).length === digits)) return s
   }
@@ -24,7 +24,7 @@ function numericSession(digits = null) {
 
 function choiceSession() {
   for (let seed = 1; seed < 500; seed++) {
-    const s = newSession({ seed, chapterId: 'g2.to100', setId: '31153' })
+    const s = newSession({ seed, chapterId: 'g2.to100', setId: '31153', count: 20 })
     if (currentExercise(s).answer.kind === 'choice') return s
   }
   throw new Error('nu am găsit')
@@ -39,6 +39,13 @@ describe('o serie', () => {
     const s = numericSession()
     expect(seriesExercises(s)).toHaveLength(20)
     expect(seriesExercises({ ...s })).toBe(seriesExercises(s))
+  })
+
+  it('are atâtea exerciții câte spune `count`; o serie veche, fără `count`, are 20', () => {
+    const short = newSession({ seed: 3, chapterId: 'g2.to100', setId: '31153', count: 8 })
+    expect(seriesExercises(short)).toHaveLength(8)
+    const { count: _count, ...legacy } = short
+    expect(seriesExercises(legacy)).toHaveLength(20)
   })
 
   it('câte o căsuță pentru fiecare cifră a răspunsului, toate goale la început, prima activă', () => {
@@ -218,7 +225,7 @@ describe('timpul de lucru', () => {
   const digit = (s, at) => sessionReducer(s, { type: 'type', digit: '1', at })
 
   it('adună timpul dintre acțiuni, de la pornirea seriei', () => {
-    const s = newSession({ seed: 1, chapterId: 'g2.to1000', setId: '31153', at: 1000 })
+    const s = newSession({ seed: 1, chapterId: 'g2.to1000', setId: '31153', count: 20, at: 1000 })
     const after = run(s, { type: 'type', digit: '1', at: 4000 }, { type: 'erase', at: 6000 })
     expect(after.activeMs).toBe(5000)
     expect(after.lastAt).toBe(6000)
