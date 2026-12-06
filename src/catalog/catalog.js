@@ -19,9 +19,10 @@ export const SETS = [
     available: true,
     image: assetUrl('sets/31153.jpg'),
     model: assetUrl('models/31153-1-ModernHouse.mpd_Packed.mpd'),
-    exercises: 80,
+    // 32 de exerciții în 4 serii de 8: o casă în ~30 de minute (decizia din 06.12.2026; înainte 80 / 20).
+    exercises: 32,
     // Câte exerciții are o serie; seriile = exercises / seriesLength (o surpriză după fiecare, în afară de ultima).
-    seriesLength: 20,
+    seriesLength: 8,
     // Surprizele, în ordinea seriilor 1–3; `submodel` e numele sub-modelului din fișierul LDraw.
     surprises: [
       { id: 'woman', submodel: '31153 - minifigure woman.ldr' },

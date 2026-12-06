@@ -16,7 +16,7 @@ const option = (name, fallback) => {
 const chapterId = option('chapter', 'g2.to100')
 const seed = option('seed', String(Date.now()))
 const language = option('lang', 'ro')
-const count = Number(option('count', '20'))
+const count = Number(option('count', '8'))
 
 if (!LANGUAGES.includes(language)) {
   console.error(`Limbă necunoscută: ${language}. Limbi: ${LANGUAGES.join(', ')}`)

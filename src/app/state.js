@@ -4,7 +4,14 @@ import { LANGUAGES } from '../i18n/index.js'
 import { recordDay } from '../skills/history.js'
 import { RENAMED_CHAPTERS } from '../skills/taxonomy.js'
 import { emptySetProgress, setProgressOf } from '../storage/progress.js'
-import { currentExercise, newSession, restartExercise, sessionReducer, typedAnswer } from './session.js'
+import {
+  currentExercise,
+  LEGACY_SERIES_LENGTH,
+  newSession,
+  restartExercise,
+  sessionReducer,
+  typedAnswer,
+} from './session.js'
 
 export const SCREENS = [
   'grade',
@@ -71,8 +78,46 @@ export function migrateChapters(progress) {
   }
 }
 
+// Progresul unui set numărat cu serii de altă lungime (până la 06.12.2026: casa de 80, serii de 20)
+// trece pe lungimea de acum, păstrând proporția. Seriile terminate rămân (deci și surprizele și ordinea
+// lor); exercițiile din seria începută și piesele de pe casă scad în aceeași proporție (40 din 80 →
+// 16 din 32). Seria începută trece la noua lungime, cu ultimele ei rezultate; exercițiul curent pornește curat.
+export function migrateSeriesLength(progress) {
+  const sets = { ...progress.sets }
+  let series = progress.currentSeries
+  let changed = false
+  for (const [setId, saved] of Object.entries(progress.sets)) {
+    const set = getSet(setId)
+    const oldLength = saved.seriesLength ?? LEGACY_SERIES_LENGTH
+    if (!set || oldLength === set.seriesLength) continue
+    changed = true
+    const ratio = set.seriesLength / oldLength
+    const p = setProgressOf(progress, setId)
+    const inSeries = Math.max(0, p.exercisesDone - p.seriesDone * oldLength)
+    const within = Math.min(set.seriesLength - 1, Math.round(inSeries * ratio))
+    const exercisesDone = Math.min(set.exercises, p.seriesDone * set.seriesLength + within)
+    const built = Math.min(exercisesDone, Math.round(p.built * ratio))
+    sets[setId] = { ...saved, exercisesDone, built, seriesLength: set.seriesLength }
+    if (series?.setId === setId) series = resizeSeries(series, set.seriesLength, within)
+  }
+  // O serie veche al cărei set n-avea încă progres salvat (ex. abia pornită).
+  const seriesSet = series && getSet(series.setId)
+  if (seriesSet && (series.count ?? LEGACY_SERIES_LENGTH) !== seriesSet.seriesLength) {
+    changed = true
+    const ratio = seriesSet.seriesLength / (series.count ?? LEGACY_SERIES_LENGTH)
+    const solved = series.results?.length ?? 0
+    series = resizeSeries(series, seriesSet.seriesLength, Math.min(seriesSet.seriesLength - 1, Math.round(solved * ratio)))
+  }
+  return changed ? { ...progress, sets, currentSeries: series } : progress
+}
+
+function resizeSeries(series, count, done) {
+  const results = series.results ?? []
+  return restartExercise({ ...series, count, index: done, results: done === 0 ? [] : results.slice(-done) })
+}
+
 export function initialState(saved) {
-  const progress = migrateChapters(saved)
+  const progress = migrateSeriesLength(migrateChapters(saved))
   const cleaned = validSeries(progress.currentSeries) ? progress : { ...progress, currentSeries: null }
   return {
     progress: cleaned,
@@ -99,9 +144,11 @@ function ensureSeries(progress, seed) {
   return { ...progress, currentSeries: newSession({ seed, chapterId, setId, count: getSet(setId).seriesLength, at }) }
 }
 
+// Progresul setului ține minte și lungimea seriei cu care a fost numărat (vezi migrateSeriesLength).
 function updateSet(progress, setId, change) {
   const current = setProgressOf(progress, setId)
-  return { ...progress, sets: { ...progress.sets, [setId]: { ...current, ...change(current) } } }
+  const seriesLength = getSet(setId)?.seriesLength
+  return { ...progress, sets: { ...progress.sets, [setId]: { ...current, ...change(current), seriesLength } } }
 }
 
 function recordSkill(skills, result) {
@@ -237,7 +284,10 @@ function rebuildSet(state, setId) {
     screen: 'continue',
     progress: {
       ...state.progress,
-      sets: { ...state.progress.sets, [setId]: { ...emptySetProgress(), completed, completedAt } },
+      sets: {
+        ...state.progress.sets,
+        [setId]: { ...emptySetProgress(), completed, completedAt, seriesLength: getSet(setId).seriesLength },
+      },
       currentSeries,
     },
   }
